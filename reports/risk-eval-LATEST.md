@@ -1,6 +1,6 @@
-# ThePickLog — H-RISK1 / H-RISK2 forward evaluation · 2026-11-29
+# ThePickLog — H-RISK1 / H-RISK2 forward evaluation · 2026-11-30
 
-Pre-registered **2026-07-29** (HYPOTHESES.md batch #6). Only picks with `trading_date` strictly after that date are counted. Snapshot week: **2026-W48**.
+Pre-registered **2026-07-29** (HYPOTHESES.md batch #6). Only picks with `trading_date` strictly after that date are counted. Snapshot week: **2026-W49**.
 
 **H-RISK1** — the composite score ranks *magnitude* (drawdown depth, total range), not *direction*. The claim has two halves and BOTH must hold: the magnitude correlations are positive and clear the ticker-clustered 95% CI, **and** the signed-return correlation stays non-significant — at **both** horizons, same-day and 5-day (enforced in code since the 2026-09-25 amendment; before that only same-day was checked, though both were always labelled *must stay ns*).
 
@@ -10,7 +10,7 @@ Pre-registered **2026-07-29** (HYPOTHESES.md batch #6). Only picks with `trading
 - score -> range (MFE-MAE): rho=+0.287 CI[+0.167,+0.393] n=792 tickers=16 SIG
 - score -> same-day return *(must stay ns)*: rho=-0.035 CI[-0.154,+0.077] n=792 tickers=16 ns
 - score -> 5-day return *(must stay ns)*: rho=-0.063 CI[-0.171,+0.032] n=792 tickers=16 ns
-- consecutive weekly snapshots with positive |MAE| rho: **16** (need >= 3)
+- consecutive weekly snapshots with positive |MAE| rho: **17** (need >= 3)
 
 **v0.2-yf verdict: PASSES all H-RISK1 criteria**
 
@@ -20,7 +20,7 @@ Pre-registered **2026-07-29** (HYPOTHESES.md batch #6). Only picks with `trading
 - score -> range (MFE-MAE): rho=+0.297 CI[+0.226,+0.368] n=691 tickers=474 SIG
 - score -> same-day return *(must stay ns)*: rho=+0.016 CI[-0.063,+0.091] n=691 tickers=474 ns
 - score -> 5-day return *(must stay ns)*: rho=-0.215 CI[-0.287,-0.141] n=691 tickers=474 SIG
-- consecutive weekly snapshots with positive |MAE| rho: **16** (need >= 3)
+- consecutive weekly snapshots with positive |MAE| rho: **17** (need >= 3)
 
 **v0.3-yf verdict: not yet established** — score -> 5-day return is significant (rho -0.215), so the score also carries DIRECTION information; that fails H-RISK1 as registered
 

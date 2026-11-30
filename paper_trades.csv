@@ -968,3 +968,13 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-11-28T02:11:36+00:00,manage,,,noop,,,,,nothing due
 2026-11-28T11:00:48+00:00,enter,,,noop,,,,,no new v0.3 picks today
 2026-11-29T11:00:46+00:00,enter,,,noop,,,,,no new v0.3 picks today
+2026-11-30T11:02:08+00:00,enter,5977214e-e138-4660-858f-1b2ad798832d,PBK,entry_reject,103,,,,"HTTP 422: {""code"":40010001,""message"":""asset PBK is not active""}"
+2026-11-30T11:02:08+00:00,enter,ad4063c0-801b-4cd8-bedd-cc8a22b0329d,CHAI,entry_reject,108,,,,"HTTP 422: {""code"":42210000,""message"":""market order rejected due to trading halt on symbol: \""CHAI\"", please place a limit order instead""}"
+2026-11-30T11:02:08+00:00,enter,350ca251-4d40-4ee0-9f3e-b721795b970e,MTEN,entry_reject,180,,,,"HTTP 422: {""code"":42210000,""message"":""market order rejected due to trading halt on symbol: \""MTEN\"", please place a limit order instead""}"
+2026-11-30T11:02:08+00:00,enter,92762151-5a55-4b1d-9fed-fd4c6d3cd59f,DCX,entry_submitted,198,,68a3c206-972c-4f6e-b296-0747389867e8,pending_new,
+2026-11-30T11:02:08+00:00,enter,da82a227-c7ec-4eb3-8b3b-b0cae77f3057,POM,entry_submitted,84,,c47c71de-da2a-4da6-9a16-3c1f76bba2ee,pending_new,
+2026-11-30T11:02:08+00:00,enter,edbb1fdc-e05b-4cd9-9e00-afd80d6d1892,MNDR,entry_submitted,150,,b84959e9-c47f-49a2-8930-0e56beef6650,pending_new,
+2026-11-30T11:02:08+00:00,enter,bf17cf4a-ab14-4011-a3e8-5634b3234f02,KIDZ,entry_submitted,204,,98dac225-3c5e-43c3-b9be-c797c7f2364f,pending_new,
+2026-11-30T11:02:08+00:00,enter,ccc31a14-88c3-4326-b995-226a0ad0daeb,XCUR,entry_submitted,133,,e1e049ef-46e7-43ad-8426-cd2a9ee1e30b,pending_new,
+2026-11-30T11:02:08+00:00,enter,bed9b31b-053f-4e7d-a2b8-77aa9a249851,KYNB,entry_skip,,,,,symbol already held (no overlapping holds)
+2026-11-30T11:02:08+00:00,enter,fa409e2e-cada-4fcd-9499-4377edfe8edb,UFG,entry_submitted,97,,5950521d-ce30-48c2-a0c1-083dd599aef7,pending_new,
