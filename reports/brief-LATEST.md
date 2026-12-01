@@ -1,36 +1,29 @@
-# ThePickLog — Morning Brief · 2026-11-30
+# ThePickLog — Morning Brief · 2026-12-01
 
 _Impersonal, educational watchlist — identical for all readers. Market regime: **risk-on**. Nothing here is a recommendation to buy, sell, or hold; it describes how names rank on objective, published criteria. Low-float / low-priced stocks are highly volatile._
 
 ## What stands out today
 - **PBK** (tier A, score 100.0) — very high relative volume (35×); large up-gap (+2240%). Watch level (reference only, +20%): $2.3112.  ⚠️ **Finding A — runs hot:** highest-momentum tier; historically the *deepest* drawdowns. Hardest to hold.
-- **CHAI** (tier A, score 100.0) — very high relative volume (13×); thin float (0.6M); large up-gap (+1778%). Watch level (reference only, +20%): $2.208.  ⚠️ **Finding A — runs hot:** highest-momentum tier; historically the *deepest* drawdowns. Hardest to hold.
-- **MTEN** (tier A, score 100.0) — very high relative volume (52×); thin float (1.1M); large up-gap (+308%). Watch level (reference only, +20%): $1.329.  ⚠️ **Finding A — runs hot:** highest-momentum tier; historically the *deepest* drawdowns. Hardest to hold.
-- **DCX** (tier A, score 100.0) — very high relative volume (48×); thin float (2.1M); large up-gap (+109%). Watch level (reference only, +20%): $1.212.  ⚠️ **Finding A — runs hot:** highest-momentum tier; historically the *deepest* drawdowns. Hardest to hold.
-- **POM** (tier A, score 100.0) — very high relative volume (17×); thin float (1.5M); large up-gap (+47%). Watch level (reference only, +20%): $2.844.  ⚠️ **Finding A — runs hot:** highest-momentum tier; historically the *deepest* drawdowns. Hardest to hold.
+- **DDC** (tier A, score 100.0) — very high relative volume (11×); thin float (2.7M); large up-gap (+74%). Watch level (reference only, +20%): $1.4396.  ⚠️ **Finding A — runs hot:** highest-momentum tier; historically the *deepest* drawdowns. Hardest to hold.
+- **APUS** (tier A, score 85.9) — elevated relative volume (6.0×); thin float (1.8M); large up-gap (+80%). Watch level (reference only, +20%): $5.052.  ⚠️ **Finding A — runs hot:** highest-momentum tier; historically the *deepest* drawdowns. Hardest to hold.
+- **SEER** (tier A, score 76.1) — very high relative volume (62×); large up-gap (+27%). Watch level (reference only, +20%): $2.184.  ⚠️ **Finding A — runs hot:** highest-momentum tier; historically the *deepest* drawdowns. Hardest to hold.
+- **JAGX** (tier B, score 67.4) — thin float (0.5M); large down-gap (-37%). Watch level (reference only, +20%): $9.252.  ⚠️ **Finding A — runs hot:** highest-momentum tier; historically the *deepest* drawdowns. Hardest to hold.
 
 ## Risk area — read before anything
 - **PBK**: already extended pre-market — chasing buys the top.
-- **CHAI**: already extended pre-market — chasing buys the top.
-- **CHAI**: ultra-thin float — spreads and slippage can be severe.
-- **MTEN**: already extended pre-market — chasing buys the top.
-- **DCX**: already extended pre-market — chasing buys the top.
-- **POM**: already extended pre-market — chasing buys the top.
-- **MNDR**: already extended pre-market — chasing buys the top.
-- **MNDR**: ultra-thin float — spreads and slippage can be severe.
-- **KIDZ**: already extended pre-market — chasing buys the top.
-- **KIDZ**: sub-$1 — heightened manipulation / delisting risk.
-- **XCUR**: already extended pre-market — chasing buys the top.
-- **UFG**: ultra-thin float — spreads and slippage can be severe.
+- **DDC**: already extended pre-market — chasing buys the top.
+- **APUS**: already extended pre-market — chasing buys the top.
+- **SEER**: already extended pre-market — chasing buys the top.
+- **JAGX**: ultra-thin float — spreads and slippage can be severe.
 - **NCT**: ultra-thin float — spreads and slippage can be severe.
+- **PW**: ultra-thin float — spreads and slippage can be severe.
 - **CODX**: ultra-thin float — spreads and slippage can be severe.
+- **MASK**: ultra-thin float — spreads and slippage can be severe.
+- **VMAR**: ultra-thin float — spreads and slippage can be severe.
 - **SUGP**: ultra-thin float — spreads and slippage can be severe.
 - **SUGP**: sub-$1 — heightened manipulation / delisting risk.
-- **ATPC**: ultra-thin float — spreads and slippage can be severe.
-- **VMAR**: ultra-thin float — spreads and slippage can be severe.
-- **PW**: ultra-thin float — spreads and slippage can be severe.
-- **MASK**: ultra-thin float — spreads and slippage can be severe.
 - **IOTR**: ultra-thin float — spreads and slippage can be severe.
+- **ATPC**: ultra-thin float — spreads and slippage can be severe.
 
 ## Finding A — the one edge that holds (from your own log)
 - Across **2182** graded picks, the **hottest momentum tier (A/B) draws down deeper**: median worst-dip **-21%** (rug rate 30%) vs **-12%** (rug 13%) for C/D.

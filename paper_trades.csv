@@ -1045,3 +1045,7 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-01T09:05:20+00:00,manage,d174686d-e7d1-4cfc-a1be-858ebd24910a,UONE,time_exit,,,,,session 5: no position left (target filled or entry never filled)
 2026-12-01T09:05:20+00:00,manage,144f34be-bfb5-41a5-80ce-0ef81f2d2c87,LVWR,time_exit,,,,,session 5: no position left (target filled or entry never filled)
 2026-12-01T09:05:20+00:00,manage,847c23eb-e75e-4211-a16e-6b1541ce28d6,KYNB,tp_filled,112,2.2,,,
+2026-12-01T11:02:07+00:00,enter,705e7fe8-038e-4b89-b746-9ea030533ef0,PBK,entry_reject,103,,,,"HTTP 422: {""code"":40010001,""message"":""asset PBK is not active""}"
+2026-12-01T11:02:07+00:00,enter,5abafa40-9196-4bb6-b3da-8b3c4f6755e3,DDC,entry_submitted,166,,ffadb8b2-e1fb-4f6d-a5e9-7acec05bc5dc,pending_new,
+2026-12-01T11:02:07+00:00,enter,1a6d28a9-03e9-4d78-89f6-a53e2cd4a794,APUS,entry_submitted,47,,5dcc86e0-950f-4a0c-ae01-f8f07941e8f9,pending_new,
+2026-12-01T11:02:07+00:00,enter,55d06a2e-8787-4324-8772-c22275efd3e6,SEER,entry_submitted,109,,19542943-0c45-4f3a-baa4-ad58f851ca26,pending_new,
