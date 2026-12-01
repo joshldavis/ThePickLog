@@ -1,4 +1,4 @@
-# ThePickLog — experiments under test · 2026-11-30
+# ThePickLog — experiments under test · 2026-12-01
 
 Every experiment below is forward-only from its registration date, scored as an **excess over a day-matched control** (the equal-weight return of its own frozen universe over the identical window), net of a declared cost. Mean, median and a ticker-clustered 95% CI are reported together, because a mean on financial data can be a single lucky trade. **Win rate is reported but is never a pass criterion.**
 
@@ -31,10 +31,10 @@ Every experiment below is forward-only from its registration date, scored as an 
 ## EXP07-SMAPULL — The moving-average pullback (buy the dip in an uptrend)
 
 - status: **registered**, registered 2026-08-06, universe 40 names, hold 5 sessions, cost 0.1% round trip
-- graded signals: **180** (need 30) over **33** distinct names (need 20); single pre-declared verdict date **2026-11-02**
-- day-matched excess, 1 session: mean **-0.010%**, median **+0.067%**, 10% trimmed **+0.028%**, clustered 95% CI [-0.235, +0.208] over 33 names
-- same, date-clustered 95% CI [-0.237, +0.217] over 59 dates *(reported beside the registered interval; no verdict reads it)*
-- day-matched excess, 5 sessions: mean **+0.583%**, median **+0.674%**
+- graded signals: **183** (need 30) over **34** distinct names (need 20); single pre-declared verdict date **2026-11-02**
+- day-matched excess, 1 session: mean **+0.013%**, median **+0.074%**, 10% trimmed **+0.045%**, clustered 95% CI [-0.200, +0.229] over 34 names
+- same, date-clustered 95% CI [-0.215, +0.241] over 60 dates *(reported beside the registered interval; no verdict reads it)*
+- day-matched excess, 5 sessions: mean **+0.544%**, median **+0.596%**
 - win rate 48% *(reported only — not a pass criterion)*
 - **read: **NO EDGE DETECTED — the excess is indistinguishable from zero** *(locked 2026-11-02 at n=138 over 31 names — computed once, at the pre-declared verdict date, and never recomputed)***
 
@@ -43,11 +43,11 @@ Every experiment below is forward-only from its registration date, scored as an 
 ## EXP08-BOLLREVERT — Bollinger Band mean reversion
 
 - status: **registered**, registered 2026-08-06, universe 40 names, hold 5 sessions, cost 0.1% round trip
-- graded signals: **51** (need 30) over **21** distinct names (need 20); single pre-declared verdict date **2026-11-02**
-- day-matched excess, 1 session: mean **-0.256%**, median **-0.043%**, 10% trimmed **-0.158%**, clustered 95% CI [-0.689, +0.169] over 21 names
-- same, date-clustered 95% CI [-0.753, +0.241] over 29 dates *(reported beside the registered interval; no verdict reads it)*
-- day-matched excess, 5 sessions: mean **-0.621%**, median **-0.486%**
-- win rate 35% *(reported only — not a pass criterion)*
+- graded signals: **54** (need 30) over **21** distinct names (need 20); single pre-declared verdict date **2026-11-02**
+- day-matched excess, 1 session: mean **-0.190%**, median **-0.026%**, 10% trimmed **-0.089%**, clustered 95% CI [-0.601, +0.225] over 21 names
+- same, date-clustered 95% CI [-0.681, +0.302] over 30 dates *(reported beside the registered interval; no verdict reads it)*
+- day-matched excess, 5 sessions: mean **-0.578%**, median **-0.244%**
+- win rate 33% *(reported only — not a pass criterion)*
 - **read: **NO EDGE DETECTED — the excess is indistinguishable from zero** *(locked 2026-11-17 at n=47 over 20 names — computed once, at the pre-declared verdict date, and never recomputed)***
 
 > Registered prior: The same high-win-rate sales pitch as Experiment 02's RSI(2), through a different mechanism: the band adapts to volatility. Win-rate-flattering by construction — many small reverts punctuated by occasional large losses — which is precisely the shape the mean/median/clustered-CI reporting exists to expose. Registered expectation: excess indistinguishable from zero; ~1 in 6 it clears.
@@ -55,10 +55,10 @@ Every experiment below is forward-only from its registration date, scored as an 
 ## EXP09-NR7 — Volatility contraction (NR7) in an uptrend
 
 - status: **registered**, registered 2026-08-06, universe 40 names, hold 5 sessions, cost 0.1% round trip
-- graded signals: **196** (need 30) over **35** distinct names (need 20); single pre-declared verdict date **2026-11-02**
-- day-matched excess, 1 session: mean **-0.067%**, median **-0.018%**, 10% trimmed **-0.023%**, clustered 95% CI [-0.263, +0.117] over 35 names
-- same, date-clustered 95% CI [-0.262, +0.129] over 59 dates *(reported beside the registered interval; no verdict reads it)*
-- day-matched excess, 5 sessions: mean **+0.394%**, median **+0.429%**
+- graded signals: **198** (need 30) over **35** distinct names (need 20); single pre-declared verdict date **2026-11-02**
+- day-matched excess, 1 session: mean **-0.039%**, median **-0.013%**, 10% trimmed **-0.007%**, clustered 95% CI [-0.239, +0.153] over 35 names
+- same, date-clustered 95% CI [-0.241, +0.163] over 60 dates *(reported beside the registered interval; no verdict reads it)*
+- day-matched excess, 5 sessions: mean **+0.370%**, median **+0.423%**
 - win rate 42% *(reported only — not a pass criterion)*
 - **read: **NO EDGE DETECTED — the excess is indistinguishable from zero** *(locked 2026-11-02 at n=140 over 33 names — computed once, at the pre-declared verdict date, and never recomputed)***
 

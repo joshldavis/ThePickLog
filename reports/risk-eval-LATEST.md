@@ -1,43 +1,43 @@
-# ThePickLog — H-RISK1 / H-RISK2 forward evaluation · 2026-11-30
+# ThePickLog — H-RISK1 / H-RISK2 forward evaluation · 2026-12-01
 
 Pre-registered **2026-07-29** (HYPOTHESES.md batch #6). Only picks with `trading_date` strictly after that date are counted. Snapshot week: **2026-W49**.
 
 **H-RISK1** — the composite score ranks *magnitude* (drawdown depth, total range), not *direction*. The claim has two halves and BOTH must hold: the magnitude correlations are positive and clear the ticker-clustered 95% CI, **and** the signed-return correlation stays non-significant — at **both** horizons, same-day and 5-day (enforced in code since the 2026-09-25 amendment; before that only same-day was checked, though both were always labelled *must stay ns*).
 
-### v0.2-yf — n_post = 792
+### v0.2-yf — n_post = 810
 
-- score -> |MAE| (drawdown depth): rho=+0.176 CI[+0.059,+0.282] n=792 tickers=16 SIG
-- score -> range (MFE-MAE): rho=+0.287 CI[+0.167,+0.393] n=792 tickers=16 SIG
-- score -> same-day return *(must stay ns)*: rho=-0.035 CI[-0.154,+0.077] n=792 tickers=16 ns
-- score -> 5-day return *(must stay ns)*: rho=-0.063 CI[-0.171,+0.032] n=792 tickers=16 ns
+- score -> |MAE| (drawdown depth): rho=+0.181 CI[+0.070,+0.281] n=810 tickers=16 SIG
+- score -> range (MFE-MAE): rho=+0.289 CI[+0.172,+0.393] n=810 tickers=16 SIG
+- score -> same-day return *(must stay ns)*: rho=-0.045 CI[-0.161,+0.069] n=810 tickers=16 ns
+- score -> 5-day return *(must stay ns)*: rho=-0.061 CI[-0.167,+0.031] n=810 tickers=16 ns
 - consecutive weekly snapshots with positive |MAE| rho: **17** (need >= 3)
 
 **v0.2-yf verdict: PASSES all H-RISK1 criteria**
 
-### v0.3-yf — n_post = 691
+### v0.3-yf — n_post = 710
 
-- score -> |MAE| (drawdown depth): rho=+0.239 CI[+0.168,+0.311] n=691 tickers=474 SIG
-- score -> range (MFE-MAE): rho=+0.297 CI[+0.226,+0.368] n=691 tickers=474 SIG
-- score -> same-day return *(must stay ns)*: rho=+0.016 CI[-0.063,+0.091] n=691 tickers=474 ns
-- score -> 5-day return *(must stay ns)*: rho=-0.215 CI[-0.287,-0.141] n=691 tickers=474 SIG
+- score -> |MAE| (drawdown depth): rho=+0.238 CI[+0.167,+0.309] n=710 tickers=478 SIG
+- score -> range (MFE-MAE): rho=+0.305 CI[+0.234,+0.375] n=710 tickers=478 SIG
+- score -> same-day return *(must stay ns)*: rho=+0.019 CI[-0.058,+0.091] n=710 tickers=478 ns
+- score -> 5-day return *(must stay ns)*: rho=-0.208 CI[-0.284,-0.133] n=710 tickers=478 SIG
 - consecutive weekly snapshots with positive |MAE| rho: **17** (need >= 3)
 
-**v0.3-yf verdict: not yet established** — score -> 5-day return is significant (rho -0.215), so the score also carries DIRECTION information; that fails H-RISK1 as registered
+**v0.3-yf verdict: not yet established** — score -> 5-day return is significant (rho -0.208), so the score also carries DIRECTION information; that fails H-RISK1 as registered
 
 ---
 
 **H-RISK2** — is the gauge *calibrated*, not merely correlated? v0.2 cohort only; the frozen probabilities are explicitly NOT transferable to v0.3 (different score distributions — see H-STR3).
 
-- Brier (frozen model) **0.2064** vs no-skill baseline **0.2102** -> BEATS baseline
-- realised P(MAE <= -20%): Q1 24.2% vs Q5 52.5%
-- Q5-Q1 gap: 28.2% (need >= 15%) -> OK
+- Brier (frozen model) **0.2067** vs no-skill baseline **0.2102** -> BEATS baseline
+- realised P(MAE <= -20%): Q1 24.1% vs Q5 51.2%
+- Q5-Q1 gap: 27.1% (need >= 15%) -> OK
 - per-quintile realised / predicted / n:
 
-  - Q1: realised 24.2% · predicted 20.2% · n=165
-  - Q2: realised 18.8% · predicted 39.6% · n=144
-  - Q3: realised 25.3% · predicted 34.9% · n=170
-  - Q4: realised 27.7% · predicted 38.2% · n=191
-  - Q5: realised 52.5% · predicted 48.3% · n=122
+  - Q1: realised 24.1% · predicted 20.2% · n=166
+  - Q2: realised 19.0% · predicted 39.6% · n=147
+  - Q3: realised 25.7% · predicted 34.9% · n=175
+  - Q4: realised 27.7% · predicted 38.2% · n=195
+  - Q5: realised 51.2% · predicted 48.3% · n=127
 
 **H-RISK2 verdict: PASSES**
 
