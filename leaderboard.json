@@ -2,10 +2,10 @@
   "generated_at": "2026-12-02",
   "log": {
     "picks": 1349,
-    "graded": 1235
+    "graded": 1244
   },
   "baseline": {
-    "n_post": 1128,
+    "n_post": 1137,
     "win_post": 30,
     "avg_post": -1.9,
     "since": "2026-06-22"
@@ -19,13 +19,62 @@
   },
   "rows": [
     {
+      "id": "H-DIL2",
+      "title": "skip names with an active offering or shelf (EDGAR dilution_flag)",
+      "author": "house",
+      "registered_at": "2026-07-29",
+      "kind": "filter",
+      "rule_str": "keep: dilution_flag = none",
+      "n_post": 212,
+      "win_post": 42,
+      "avg_post": -0.6,
+      "median_post": -1.5,
+      "baseline_avg_post": -1.5,
+      "delta_post": 0.9,
+      "ci95": [
+        -1.5,
+        3.4
+      ],
+      "significant": false,
+      "state": "ranked",
+      "stability": "stable",
+      "weeks_live": 18.0,
+      "caveats": [],
+      "rule_spec": {
+        "kind": "filter",
+        "exit": "same_day_close",
+        "registered_at": "2026-07-29",
+        "op": "and",
+        "predicates": [
+          {
+            "field": "dilution_flag",
+            "cmp": "==",
+            "value": "none"
+          }
+        ]
+      },
+      "cluster_ci95": [
+        -0.9,
+        2.8
+      ],
+      "cluster_significant": false,
+      "n_tickers": 160,
+      "ticker_favor": 4,
+      "ticker_against": 5,
+      "ticker_majority": false,
+      "established": false,
+      "kept_n_all": 238,
+      "cohort": "v0.3-yf",
+      "rank": 1
+    },
+    {
       "id": "H-CLEAN",
       "title": "all four filters combined",
       "author": "house",
       "registered_at": "2026-06-22",
       "kind": "filter",
       "rule_str": "keep: price_at_screen ≥ 1.0 ∧ float_shares < 3,000,000 ∧ gap_pct < 20 ∧ tier ∉ {A, B}",
-      "n_post": 750,
+      "n_post": 758,
       "win_post": 31,
       "avg_post": -1.1,
       "median_post": -2.3,
@@ -33,7 +82,7 @@
       "delta_post": 0.8,
       "ci95": [
         -2.4,
-        4.9
+        4.8
       ],
       "significant": false,
       "state": "ranked",
@@ -81,57 +130,8 @@
       "ticker_against": 7,
       "ticker_majority": false,
       "established": false,
-      "kept_n_all": 815,
+      "kept_n_all": 823,
       "cohort": "v0.2",
-      "rank": 1
-    },
-    {
-      "id": "H-DIL2",
-      "title": "skip names with an active offering or shelf (EDGAR dilution_flag)",
-      "author": "house",
-      "registered_at": "2026-07-29",
-      "kind": "filter",
-      "rule_str": "keep: dilution_flag = none",
-      "n_post": 208,
-      "win_post": 42,
-      "avg_post": -1.1,
-      "median_post": -1.5,
-      "baseline_avg_post": -1.7,
-      "delta_post": 0.5,
-      "ci95": [
-        -1.8,
-        2.9
-      ],
-      "significant": false,
-      "state": "ranked",
-      "stability": "stable",
-      "weeks_live": 18.0,
-      "caveats": [],
-      "rule_spec": {
-        "kind": "filter",
-        "exit": "same_day_close",
-        "registered_at": "2026-07-29",
-        "op": "and",
-        "predicates": [
-          {
-            "field": "dilution_flag",
-            "cmp": "==",
-            "value": "none"
-          }
-        ]
-      },
-      "cluster_ci95": [
-        -1.1,
-        2.4
-      ],
-      "cluster_significant": false,
-      "n_tickers": 157,
-      "ticker_favor": 4,
-      "ticker_against": 5,
-      "ticker_majority": false,
-      "established": false,
-      "kept_n_all": 234,
-      "cohort": "v0.3-yf",
       "rank": 2
     },
     {
@@ -141,15 +141,15 @@
       "registered_at": "2026-06-22",
       "kind": "filter",
       "rule_str": "keep: float_shares < 3,000,000",
-      "n_post": 971,
+      "n_post": 980,
       "win_post": 31,
       "avg_post": -1.6,
       "median_post": -2.3,
       "baseline_avg_post": -1.9,
       "delta_post": 0.3,
       "ci95": [
-        -2.6,
-        3.6
+        -2.5,
+        3.7
       ],
       "significant": false,
       "state": "ranked",
@@ -179,7 +179,7 @@
       "ticker_against": 2,
       "ticker_majority": false,
       "established": false,
-      "kept_n_all": 1062,
+      "kept_n_all": 1071,
       "cohort": "v0.2",
       "rank": 3
     },
@@ -190,14 +190,14 @@
       "registered_at": "2026-06-22",
       "kind": "filter",
       "rule_str": "keep: tier ∉ {A, B}",
-      "n_post": 1020,
+      "n_post": 1028,
       "win_post": 30,
-      "avg_post": -1.7,
+      "avg_post": -1.6,
       "median_post": -2.4,
       "baseline_avg_post": -1.9,
       "delta_post": 0.3,
       "ci95": [
-        -2.7,
+        -2.6,
         3.3
       ],
       "significant": false,
@@ -231,7 +231,7 @@
       "ticker_against": 9,
       "ticker_majority": false,
       "established": false,
-      "kept_n_all": 1106,
+      "kept_n_all": 1114,
       "cohort": "v0.2",
       "rank": 4
     },
@@ -242,10 +242,10 @@
       "registered_at": "2026-06-22",
       "kind": "filter",
       "rule_str": "keep: price_at_screen ≥ 1.0",
-      "n_post": 896,
+      "n_post": 905,
       "win_post": 30,
       "avg_post": -1.7,
-      "median_post": -2.5,
+      "median_post": -2.4,
       "baseline_avg_post": -1.9,
       "delta_post": 0.2,
       "ci95": [
@@ -280,7 +280,7 @@
       "ticker_against": 3,
       "ticker_majority": true,
       "established": false,
-      "kept_n_all": 985,
+      "kept_n_all": 994,
       "cohort": "v0.2",
       "rank": 5
     },
@@ -291,15 +291,15 @@
       "registered_at": "2026-06-22",
       "kind": "filter",
       "rule_str": "keep: gap_pct < 20",
-      "n_post": 1107,
+      "n_post": 1116,
       "win_post": 30,
-      "avg_post": -2.0,
+      "avg_post": -1.9,
       "median_post": -2.5,
       "baseline_avg_post": -1.9,
       "delta_post": -0.0,
       "ci95": [
-        -2.7,
-        2.8
+        -2.9,
+        2.9
       ],
       "significant": false,
       "state": "ranked",
@@ -329,7 +329,7 @@
       "ticker_against": 6,
       "ticker_majority": false,
       "established": false,
-      "kept_n_all": 1208,
+      "kept_n_all": 1217,
       "cohort": "v0.2",
       "rank": 6
     },
@@ -340,15 +340,15 @@
       "registered_at": "2026-07-13",
       "kind": "exit",
       "rule_str": "exit: mfe_5d ≥ +5% → +3% net, else 5d close",
-      "n_post": 810,
-      "win_post": 76,
+      "n_post": 823,
+      "win_post": 77,
       "avg_post": -3.8,
       "median_post": 3.0,
-      "baseline_avg_post": -2.1,
-      "delta_post": -1.7,
+      "baseline_avg_post": -2.0,
+      "delta_post": -1.8,
       "ci95": [
-        -3.1,
-        -0.3
+        -3.2,
+        -0.4
       ],
       "significant": true,
       "state": "ranked",
@@ -365,61 +365,17 @@
         "predicates": []
       },
       "cluster_ci95": [
-        -3.1,
-        -0.4
+        -3.2,
+        -0.5
       ],
       "cluster_significant": true,
-      "n_tickers": 526,
-      "ticker_favor": 269,
-      "ticker_against": 256,
+      "n_tickers": 534,
+      "ticker_favor": 273,
+      "ticker_against": 260,
       "ticker_majority": true,
       "established": true,
       "cohort": "v0.3",
       "rank": 7
-    },
-    {
-      "id": "H-V3-EX1",
-      "title": "v0.3 cohort: +10% limit over 5-day hold",
-      "author": "house",
-      "registered_at": "2026-07-13",
-      "kind": "exit",
-      "rule_str": "exit: mfe_5d ≥ +10% → +8% net, else 5d close",
-      "n_post": 810,
-      "win_post": 61,
-      "avg_post": -4.9,
-      "median_post": 8.0,
-      "baseline_avg_post": -2.1,
-      "delta_post": -2.8,
-      "ci95": [
-        -4.2,
-        -1.4
-      ],
-      "significant": true,
-      "state": "ranked",
-      "stability": "stable",
-      "weeks_live": 20.3,
-      "caveats": [
-        "slippage: +T% fills assumed exact; on thin floats limits gap through, so live results run worse than this proxy"
-      ],
-      "rule_spec": {
-        "kind": "exit",
-        "exit": "target_10",
-        "registered_at": "2026-07-13",
-        "op": "and",
-        "predicates": []
-      },
-      "cluster_ci95": [
-        -4.2,
-        -1.4
-      ],
-      "cluster_significant": true,
-      "n_tickers": 526,
-      "ticker_favor": 248,
-      "ticker_against": 277,
-      "ticker_majority": false,
-      "established": true,
-      "cohort": "v0.3",
-      "rank": 8
     },
     {
       "id": "H-EX1",
@@ -428,12 +384,12 @@
       "registered_at": "2026-06-23",
       "kind": "exit",
       "rule_str": "exit: mfe_5d ≥ +10% → +8% net, else 5d close",
-      "n_post": 1113,
+      "n_post": 1122,
       "win_post": 47,
       "avg_post": -4.9,
       "median_post": -2.0,
       "baseline_avg_post": -1.9,
-      "delta_post": -3.0,
+      "delta_post": -2.9,
       "ci95": [
         -5.4,
         -1.3
@@ -453,7 +409,7 @@
         "predicates": []
       },
       "cluster_ci95": [
-        -6.4,
+        -6.3,
         -0.9
       ],
       "cluster_significant": true,
@@ -463,6 +419,50 @@
       "ticker_majority": false,
       "established": true,
       "cohort": "v0.2",
+      "rank": 8
+    },
+    {
+      "id": "H-V3-EX1",
+      "title": "v0.3 cohort: +10% limit over 5-day hold",
+      "author": "house",
+      "registered_at": "2026-07-13",
+      "kind": "exit",
+      "rule_str": "exit: mfe_5d ≥ +10% → +8% net, else 5d close",
+      "n_post": 823,
+      "win_post": 61,
+      "avg_post": -4.9,
+      "median_post": 8.0,
+      "baseline_avg_post": -2.0,
+      "delta_post": -2.9,
+      "ci95": [
+        -4.3,
+        -1.6
+      ],
+      "significant": true,
+      "state": "ranked",
+      "stability": "stable",
+      "weeks_live": 20.3,
+      "caveats": [
+        "slippage: +T% fills assumed exact; on thin floats limits gap through, so live results run worse than this proxy"
+      ],
+      "rule_spec": {
+        "kind": "exit",
+        "exit": "target_10",
+        "registered_at": "2026-07-13",
+        "op": "and",
+        "predicates": []
+      },
+      "cluster_ci95": [
+        -4.3,
+        -1.5
+      ],
+      "cluster_significant": true,
+      "n_tickers": 534,
+      "ticker_favor": 250,
+      "ticker_against": 283,
+      "ticker_majority": false,
+      "established": true,
+      "cohort": "v0.3",
       "rank": 9
     },
     {
@@ -472,15 +472,15 @@
       "registered_at": "2026-07-13",
       "kind": "exit",
       "rule_str": "exit: mfe_5d ≥ +20% → +18% net, else 5d close",
-      "n_post": 810,
+      "n_post": 823,
       "win_post": 45,
       "avg_post": -5.4,
-      "median_post": -3.3,
-      "baseline_avg_post": -2.1,
-      "delta_post": -3.3,
+      "median_post": -3.4,
+      "baseline_avg_post": -2.0,
+      "delta_post": -3.4,
       "ci95": [
-        -4.8,
-        -1.7
+        -4.9,
+        -1.8
       ],
       "significant": true,
       "state": "ranked",
@@ -497,13 +497,13 @@
         "predicates": []
       },
       "cluster_ci95": [
-        -4.8,
-        -1.8
+        -4.9,
+        -1.9
       ],
       "cluster_significant": true,
-      "n_tickers": 526,
-      "ticker_favor": 222,
-      "ticker_against": 303,
+      "n_tickers": 534,
+      "ticker_favor": 225,
+      "ticker_against": 308,
       "ticker_majority": false,
       "established": true,
       "cohort": "v0.3",
@@ -516,15 +516,15 @@
       "registered_at": "2026-07-13",
       "kind": "exit",
       "rule_str": "exit: mfe_5d ≥ +15% → +13% net, else 5d close",
-      "n_post": 810,
+      "n_post": 823,
       "win_post": 50,
       "avg_post": -5.7,
       "median_post": -0.1,
-      "baseline_avg_post": -2.1,
-      "delta_post": -3.6,
+      "baseline_avg_post": -2.0,
+      "delta_post": -3.8,
       "ci95": [
-        -5.1,
-        -2.2
+        -5.2,
+        -2.3
       ],
       "significant": true,
       "state": "ranked",
@@ -541,13 +541,13 @@
         "predicates": []
       },
       "cluster_ci95": [
-        -5.1,
-        -2.2
+        -5.2,
+        -2.3
       ],
       "cluster_significant": true,
-      "n_tickers": 526,
-      "ticker_favor": 225,
-      "ticker_against": 300,
+      "n_tickers": 534,
+      "ticker_favor": 229,
+      "ticker_against": 304,
       "ticker_majority": false,
       "established": true,
       "cohort": "v0.3",
@@ -560,15 +560,15 @@
       "registered_at": "2026-07-13",
       "kind": "exit",
       "rule_str": "exit: mfe_5d ≥ +10% → +8% net; else mae_5d ≤ −20% → −22% net; else 5d close",
-      "n_post": 810,
+      "n_post": 823,
       "win_post": 34,
-      "avg_post": -10.0,
+      "avg_post": -10.1,
       "median_post": -22.0,
-      "baseline_avg_post": -2.1,
-      "delta_post": -7.9,
+      "baseline_avg_post": -2.0,
+      "delta_post": -8.1,
       "ci95": [
-        -9.3,
-        -6.6
+        -9.6,
+        -6.9
       ],
       "significant": true,
       "state": "ranked",
@@ -586,13 +586,13 @@
         "predicates": []
       },
       "cluster_ci95": [
-        -9.2,
-        -6.7
+        -9.5,
+        -6.9
       ],
       "cluster_significant": true,
-      "n_tickers": 526,
+      "n_tickers": 534,
       "ticker_favor": 164,
-      "ticker_against": 361,
+      "ticker_against": 369,
       "ticker_majority": false,
       "established": true,
       "cohort": "v0.3",
