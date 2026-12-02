@@ -1107,3 +1107,13 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-02T11:58:43+00:00,arm,44067d5c-1986-4b61-aca1-fc86a5cb49ef,TRUG,entry_status,,,,new,not filled yet — will retry next run
 2026-12-02T11:58:43+00:00,arm,3b94363d-f52c-4b7d-976d-6dffcbdb0d1c,STEM,entry_status,,,,new,not filled yet — will retry next run
 2026-12-02T11:58:43+00:00,arm,91cb277c-208b-43f1-92fd-5d5def2e5db0,SCLX,entry_status,,,,new,not filled yet — will retry next run
+2026-12-02T15:46:53+00:00,manage,469d95a4-6c03-4a3c-979a-8515199e1966,BNAI,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-02T15:46:53+00:00,manage,13329748-31ed-4873-91f1-d6e5393b35c7,ITP,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-02T15:46:53+00:00,manage,75d86d0e-c6de-4aba-abcc-2799b89a1073,CUE,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-02T15:46:53+00:00,manage,4c756043-292a-4f99-aef0-46cd191b0d1b,PAAI,time_exit,309,,,,session 5 time exit
+2026-12-02T15:46:53+00:00,manage,3e8047a4-bddf-43b6-9225-2535890fcb20,WETO,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-02T15:46:53+00:00,manage,352bffd0-b3a3-4a34-8d87-6af86ad31648,SCAG,time_exit,105,,,,session 5 time exit
+2026-12-02T15:46:53+00:00,manage,0b069343-a919-4425-9522-794916f1c521,JUNS,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-02T15:46:53+00:00,manage,473ee29b-6072-4249-8bc9-ae34a0f1202d,FFR,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-02T15:46:53+00:00,manage,3546c4e5-a502-4909-a18f-b33214135648,MEDS,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-02T15:46:53+00:00,manage,8c81ba89-19be-48f0-ae42-e710331b7288,RSSS,time_exit,,,,,session 5: no position left (target filled or entry never filled)
