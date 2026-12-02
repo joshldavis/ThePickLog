@@ -1053,3 +1053,13 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-02T06:40:21+00:00,enter,,,noop,,,,,no new v0.3 picks today
 2026-12-02T07:32:27+00:00,enter,,,noop,,,,,no new v0.3 picks today
 2026-12-02T08:18:56+00:00,enter,,,noop,,,,,no new v0.3 picks today
+2026-12-02T11:02:10+00:00,enter,9f516d50-f838-4ab4-b271-f783dba8d1e8,PBK,entry_reject,103,,,,"HTTP 422: {""code"":40010001,""message"":""asset PBK is not active""}"
+2026-12-02T11:02:10+00:00,enter,15507660-b4b1-43a4-bc5f-741e699b9856,BIAF,entry_submitted,83,,a96eef5f-3810-41d6-856c-ff3662046374,pending_new,
+2026-12-02T11:02:10+00:00,enter,ba5ee3f1-a0cf-4bd0-b27e-6ef7fc7bb3cd,TDIC,entry_submitted,92,,4b6b56a7-7243-4d94-956b-e5601a75224f,pending_new,
+2026-12-02T11:02:10+00:00,enter,20cd8bee-6f0d-4071-80a1-ed20a992d799,AIRI,entry_submitted,67,,80fafd0a-2e96-40ed-99c4-d845c8cb1a86,pending_new,
+2026-12-02T11:02:10+00:00,enter,b3ac1e29-1164-4948-80d3-b70bebc8c1e2,PARA,entry_submitted,64,,3e9e151e-e9b9-4f5f-9761-853b210a4bf1,pending_new,
+2026-12-02T11:02:10+00:00,enter,1357807d-ed8a-4aae-b04f-f274cf893707,TWG,entry_submitted,77,,d1b5c366-8788-492c-af33-29a394db0b96,pending_new,
+2026-12-02T11:02:10+00:00,enter,7572c871-d96f-49f2-a3ef-d9f93054cd31,XCUR,entry_submitted,90,,b2c7f97a-3929-4c63-94db-bd95c645d7e4,pending_new,
+2026-12-02T11:02:10+00:00,enter,44067d5c-1986-4b61-aca1-fc86a5cb49ef,TRUG,entry_submitted,132,,cebe940a-7d37-44a2-bd7d-031f8a5deac8,pending_new,
+2026-12-02T11:02:10+00:00,enter,3b94363d-f52c-4b7d-976d-6dffcbdb0d1c,STEM,entry_submitted,149,,dbdb8f6c-d8bf-45a6-b547-f60b7d09d02d,pending_new,
+2026-12-02T11:02:10+00:00,enter,91cb277c-208b-43f1-92fd-5d5def2e5db0,SCLX,entry_submitted,131,,63b9bbc9-8d43-427c-b860-7f5bf90ec3d5,pending_new,
