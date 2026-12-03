@@ -1119,3 +1119,13 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-02T15:46:53+00:00,manage,8c81ba89-19be-48f0-ae42-e710331b7288,RSSS,time_exit,,,,,session 5: no position left (target filled or entry never filled)
 2026-12-03T08:43:10+00:00,enter,,,noop,,,,,no new v0.3 picks today
 2026-12-03T09:55:09+00:00,enter,,,noop,,,,,no new v0.3 picks today
+2026-12-03T11:02:13+00:00,enter,1ff430a8-e4c0-4571-9823-03a958771091,PBK,entry_reject,103,,,,"HTTP 422: {""code"":40010001,""message"":""asset PBK is not active""}"
+2026-12-03T11:02:13+00:00,enter,c48edabb-09c1-4837-9295-f7a8f81103c0,EZGO,entry_submitted,51,,c5cee6bd-e10e-4ab9-93f7-75e41599e854,pending_new,
+2026-12-03T11:02:13+00:00,enter,b9aeafb8-1a5a-4480-a03d-a32d8ef17dfe,TWG,entry_submitted,58,,fac3e3ab-7360-453e-8f63-412b060bd880,pending_new,
+2026-12-03T11:02:13+00:00,enter,aa7694be-e878-482b-83bc-c80384cb5880,BYAH,entry_submitted,84,,dec04b77-61b0-4254-adb3-90ea83227c44,pending_new,
+2026-12-03T11:02:13+00:00,enter,0e051c4a-9d59-4eae-9d99-001e480b1ef4,BFRG,entry_submitted,58,,80f2f064-18f9-4ec0-a5a0-f2b78539bbe6,pending_new,
+2026-12-03T11:02:13+00:00,enter,9d6ee5e8-b33f-48c3-8f25-f7344faaf58c,AIXI,entry_submitted,96,,c6ab93c7-f4e3-4049-806d-1779ecf609a5,pending_new,
+2026-12-03T11:02:13+00:00,enter,808ba7d7-a1fa-4227-853a-51178b77690f,VGAS,entry_submitted,69,,53a74add-268d-40ca-958f-ef9f1ec4b60e,pending_new,
+2026-12-03T11:02:13+00:00,enter,7a51017b-ddaf-4f48-abba-f3e13f2f078c,OXBR,entry_submitted,314,,30ab913c-69ee-40a6-a696-f82a4b606001,pending_new,
+2026-12-03T11:02:13+00:00,enter,f28117a8-dd13-43ce-b1df-116c4cfe59e9,STEM,entry_skip,,,,,symbol already held (no overlapping holds)
+2026-12-03T11:02:13+00:00,enter,aca70d26-af79-4ad0-be19-cdb27a268dc6,HHS,entry_submitted,45,,a7f4ca3c-156f-4676-885f-fe1f838883d5,pending_new,
