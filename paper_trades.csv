@@ -1183,3 +1183,13 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-03T20:18:15+00:00,manage,be292938-51d5-4268-96b0-07ba0456ebac,APUS,time_exit,,,,,session 5: no position left (target filled or entry never filled)
 2026-12-03T20:18:15+00:00,manage,3b94363d-f52c-4b7d-976d-6dffcbdb0d1c,STEM,tp_filled,149,1.69,,,
 2026-12-03T20:18:15+00:00,manage,c48edabb-09c1-4837-9295-f7a8f81103c0,EZGO,tp_filled,51,4.838235,,,
+2026-12-04T11:02:13+00:00,enter,9fd070d7-6a9a-4e90-826f-20e5aea71b8a,PBK,entry_reject,103,,,,"HTTP 422: {""code"":40010001,""message"":""asset PBK is not active""}"
+2026-12-04T11:02:13+00:00,enter,4e76ea66-3933-4570-9aba-8e3cad0d533e,FGL,entry_submitted,217,,87be7626-f984-46d7-8cc7-695d3dfc3993,pending_new,
+2026-12-04T11:02:13+00:00,enter,3baa9abc-bac3-44f2-bc20-495aecae137d,LICN,entry_submitted,100,,bd6c4c78-7b3d-482b-b410-9558cc94595a,pending_new,
+2026-12-04T11:02:13+00:00,enter,57d4ccc1-7c3e-48df-91e0-61f28b91e34b,GIXI,entry_submitted,52,,b28da32b-ccf2-458a-9dab-836b4ad5edc7,pending_new,
+2026-12-04T11:02:13+00:00,enter,2d7e7515-e4ca-4957-bbf3-66c9c1a9580e,LINK,entry_submitted,49,,ebc91f0d-65f2-4b63-b200-dcfe130ed386,pending_new,
+2026-12-04T11:02:13+00:00,enter,d1c409cc-52bc-44d0-ad7b-3fc1488247bd,QXL,entry_submitted,50,,1786a332-cd69-40a1-af62-27adbc7b1b9d,pending_new,
+2026-12-04T11:02:13+00:00,enter,fb4ab3a1-2f41-49f5-9679-bb301578edcf,CYAB,entry_submitted,97,,c8be2847-e53b-4f76-8525-92c2b5d4a36e,pending_new,
+2026-12-04T11:02:13+00:00,enter,a96dee33-4303-4469-b3ff-db276041877c,SMX,entry_submitted,44,,1f3514df-fbf1-4fad-8be8-3e5f9e73cdf5,pending_new,
+2026-12-04T11:02:13+00:00,enter,43d747c4-d7dc-4ccd-baae-61e41bbb2307,EDBL,entry_submitted,57,,841cc4c3-d01a-427e-b3f1-2e45c0fb8203,pending_new,
+2026-12-04T11:02:13+00:00,enter,a9da1826-6224-4de6-bf18-f99f67c98ff5,HMR,entry_submitted,105,,249f4ab7-c2aa-41a3-af28-e96561ffab87,pending_new,
