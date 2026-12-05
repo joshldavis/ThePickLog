@@ -1,5 +1,83 @@
 # ThePickLog — Audit Log
 
+## 2026-12-05 — Weekly verifiability audit — **✅ All claims verify**
+
+*Snapshot: live build `c4a255b` ("data: scan 2026-12-05"; build stamp `2026-12-05 06:03 ET · c4a255b`). Both served CSVs match `origin/main@c4a255b` byte for byte (SHA-256 `00c7844a…` picks, 428,384 B; `2960f9bf…` outcomes, 296,136 B). Latest cohort is 12-04.*
+
+Every Track-record number, chip, tier row, CI, calibration band and exclusion note re-derives from the CSVs. The new item this week is a new (eighth) frozen-quote ticker, **PBK** (5 rows, 11-30 → 12-04). The read-time seal catches all five and the site names them, so no figure is contaminated. But PBK got in through the v0.3 publish path, which has no per-ticker frozen-quote guard (see the observation below). **Owner actions:** (1) issue #39 "Primary scan trigger did not fire" looks like a **false alarm**: the primary dispatch ran and logged every cohort at 06:00–06:01 ET (details under trigger health). Its detector fires on the overnight backup rung, which runs before the 06:00 floor; fix the detector, then close the issue. (2) Issue #29 (the 11-21 audit) is still open. Its defect was fixed on 11-23 and has passed two audits since, so it can be closed.
+
+- **Primary trigger health.** One successful `workflow_dispatch` run every day from 11-29 through 12-05, all at 11:00:25–11:00:26 UTC (06:00 ET). No weekday missed.
+  - Issue #39 is open. It has 6 auto-comments from 12-02 and 12-03, each saying a "late GitHub backup rung had to log the cohort" at 01:40–06:05 ET.
+  - That claim is wrong. Run 46826405715 (schedule, 06:39 UTC) printed the warning and then "Too early — scan started 01:40:21 EST, before the 06:00 ET pre-market floor… Nothing logged."
+  - The 12-02 and 12-03 cohorts were both logged by the primary dispatch at 06:00–06:01 ET. The extra "data: scan 2026-12-03" commits (4462acf, 5941a53) only touch side files (`integrity_ledger.csv`, `paper_trades.csv`, experiment signal logs and reports), never `picks.csv`.
+  - So the trigger-health step fires whenever a backup rung runs before the floor, whether or not the primary already fired. **Fix:** run that check only after the floor, and only when today's cohort is absent from picks.csv. Then close #39.
+  - There is no open "Scan-trigger token expires soon" issue.
+- **Data served.**
+  - `/picks.csv` 200 (2,417 rows), `/outcomes.csv` 200 (2,278 rows), `skipped_sessions.csv` 200 (8 rows), `scale_preflight.csv` 200.
+  - All 28 sitemap pages return 200. 70 same-origin link targets were checked.
+  - The only non-200s aren't site links: the JS concatenation prefixes `/r/` and `/u/`, and an absolute web.archive.org "history" link in method.html that the crawler picked up because its target URL contains our domain.
+  - The receipt `/r/p-<latest pick_id>` returns 200.
+- **Real data shown.** `getTrackRecord().real === true`. The page reads "2221 picks across 110 trading days (2026-06-09 → 2026-12-04)": 111 distinct logged dates, minus the void 06-19. No "sample" badge.
+- **No silent gaps.** 118 distinct `trading_date`s, 06-09 → 12-04. This week (11-30 → 12-04) is complete.
+  - Missing sessions are only the closed history: 08-27 → 09-03, 09-14 and 10-19. All 8 are in `skipped_sessions.csv` and named in the Track-record sentence.
+  - 06-19 is still the only holiday cohort (VOID).
+  - Every cohort from 11-27 through 12-04 published at 06:00–06:01 ET, inside the 06:00–09:20 window.
+  - 12-01 is a short cohort (15). The run log shows the v0.2 path logged 11 after its frozen-quote guard dropped HKIT and BNZI, and the v0.3 path logged 4. It's a real session, not a gap.
+- **Claims == data** (independent Python recompute = `aggregateReal()` in-page = rendered page).
+  - Logged **2,221** (2,417 − 128 late − 31 frozen − 37 scale).
+  - Graded **2,072**. Win rate **34%** (33.83: 701 W / 1,371 M). Median **−2.6%** (−2.65). Mean **−1.9%** (−1.861) †. Avg worst dip **−19.5%** (−19.46). 5-day swing −6.67 (n 2,071).
+  - † JAGX 2026-09-22 (+1116%): "Without it: −2.4%" reproduces (−2.401; it was −2.5% last week).
+  - Tier table (n / tickers / mean / median / clustered CI), with CIs reproduced exactly under the double-emulated LCG:
+    - A 814 / 515 / −1.60 / −2.72 / [−2.57, −0.04]
+    - B 154 / 84 / −4.31 / −5.19 / [−6.20, −2.44]
+    - C 535 / 21 / −0.96† (−3.05 → "−3.1%" without JAGX) / −2.49 / [−3.42, +3.54]
+    - D 569 / 16 / −2.42 / −2.40 / [−2.91, −1.93]
+  - Win rate by tier: A 40 / B 28 / C 34 / D 27%.
+  - All 6 calibration bands match (n / %pos / mean), including their † notes: 45–55 JAGX "−2.9%" and 75–85 VCIG 11-02 "−2.5%" (−2.461).
+  - The computed sentence "Only A and B and D separate from zero" is right: A's upper bound is −0.04.
+  - **Observation:** that bound displays as "−0.0%". At display precision a reader can't confirm from the table that A excludes zero. Consider printing CIs to 2 dp when a bound is within 0.05 of zero.
+  - No "best pick" figure is published, which is correct.
+- **Exclusions reproduce from scratch.**
+  - Late: **128 across 7 cohorts**, unchanged.
+  - Frozen-quote: **31** = rule A 14 (BNZI 12, plus PBK 11-30/12-01 at an identical 4-tuple) + rule B only 17 (HKIT 7, PBK 12-02/03/04, MASK 2, PHGE 2, ATPC/GLMD/HWH 1 each). This equals `python quote_integrity.py report` (31 across 8 tickers). The on-site note lists PBK (5).
+  - Scale-mismatch: **37** (+1: SVRE 11-19, entry 2.6058 vs screen 0.879 = 2.96×). The on-site note's 15 tickers and counts match.
+- **Observation (not a FAIL): the v0.3 publish path has no per-ticker frozen-quote guard.**
+  - PBK screened tier A five sessions running at price 1.926, gap +2240.22% and float 3,006,793, byte-identical. Only RVOL drifted (35.27 → 38.74), which is the HKIT shape. Alpaca rejected the paper entry with "asset PBK is not active".
+  - The v0.2 path runs `is_stale_candidate` (on 12-01 it dropped HKIT and BNZI). The v0.3 path (`ignitionscan.py` ~L520–602) only has the cohort-level "stale/duplicate v0.3 feed" check, so a single dead ticker in a live cohort goes through.
+  - The read-time seal did its job. But four of the five rows would never have been published if the guard covered both paths.
+  - **Fix:** apply `is_stale_candidate(c["ticker"], c, read_rows(PICKS_CSV))` to `to_publish` in the v0.3 path, non-fatal and with the same log line as v0.2. Add a selftest with a v0.3-shaped candidate.
+- **Honest grading.**
+  - All **2,242** rows carrying data reproduce (close/open − 1) − 2% within 0.01pp. `win` agrees with the sign on every one.
+  - 0 duplicate `pick_id`s in either file, 0 orphans, 0 non-finite 5-day values.
+  - All 36 ungradeable rows carry a note: 14 Juneteenth VOID, 12 no entry bar, 6 HKIT unpriceable, 4 "only n of 6 sessions".
+  - `fix_window5d_2026_10_25.py --find` reports exactly the 2 known windows (HKIT and IPW 2026-09-16).
+  - Paths: `fix_paths5d_2026_11_23.py` reports 2,177 graded rows with 6 bars, 0 failing to recompute net, MFE or MAE, and 0 rows changed. It notes the same 4 NCT rows holding NCT's all-NaN 11-16 bar.
+  - **Overdue:** 2 picks, down from 4. TGL and KALA 11-16 graded on 12-02 (−16.71 and −0.94). NCT 11-09 (B) and NCT 11-16 (A) are still ungraded. They are in Pending and disclosed on-page ("2 picks… A: 1, B: 1").
+- **Chips reconcile.** Graded 2,072 + Pending 115 + Void 34 = All 2,221 ✓. Wins 701 + Misses 1,371 = Graded ✓.
+- **Disclaimers.** Educational / not investment advice / not a registered investment adviser / not a broker-dealer: present on index, method and disclaimer.
+- **Validity backing.**
+  - (a) Method §9 is unchanged (no HTML or code changed since 58bfa84). Its claims hold:
+    - Mean MAE A −24.60 / B −22.10 / C −16.29 / D −14.38: monotone, deepest at A.
+    - Mean MFE A 42.36 / B 43.81 vs C 21.44 / D 14.20, so min(A, B) > max(C, D). "Tier A still has the larger median run" holds (14.18 vs 12.47).
+    - All six tier CI pairs overlap, as stated. Tiers are framed as a heat scale, not a quality grade.
+    - **Watch:** the A–B overlap is down to **0.13 pp** (A lower −2.57 vs B upper −2.44; it was 0.97 pp last week). If it closes, §9's "the tiers' confidence intervals overlap one another" becomes false and needs rewording that week.
+  - (b) The "unvalidated" label is present on index and method (Gate-1 verdict is left to its own task).
+  - (c) The Messick Framework, Domain-Coverage Spec and Structural Justification docs return 200 and are linked from method.html.
+- **Scale pre-flight (shadow).** 559 checks, 439 scored, 120 ungraded, 0 with no reference close.
+  - TP 0 / FP 7 (NUWE 10-28, VCIG 11-02, PLCE 11-12, NCT 11-17, CYAB, SRTM and RIME 11-23; the last three are newly graded and scale-fine) / FN 13 (BJDX ×6, MASK ×5, ONCO ×1, plus SVRE 11-19 new at 0.984) / TN 419.
+  - Coverage: every one of the 559 picks since 10-26 has exactly one row; none missing, none duplicated.
+  - All 7 would-refuse picks are still in picks.csv.
+  - Promotion rule **not met** (FP 7 > 0, TP 0 < 10). Nothing was dropped.
+- **Grading in the coming week** (6th session after the trading date, evening ET; could slip a day if Yahoo is missing a session). Counts are picks.csv rows; PBK's 11-30 and 12-01 to 12-03 rows will grade but stay excluded.
+  - 11-27 (20) → Mon 12-07
+  - 11-30 (20) → Tue 12-08
+  - 12-01 (15) → Wed 12-09
+  - 12-02 (20) → Thu 12-10
+  - 12-03 (21) → Fri 12-11
+  - 12-04 (21) grades Mon 12-14.
+  - The 2 overdue NCT picks reach the 20-session terminal state from about 12-09 (11-09) and 12-16 (11-16).
+- **Housekeeping.** A stray iCloud duplicate ref `.git/refs/heads/main 2` (dated 11-28) made the clone's second `git fetch` fail with "bad object". This run moved it, not deleted it, to `.git/stray-refs-backup/`. It isn't a repo or site defect.
+
 ## 2026-11-28 — Weekly verifiability audit — **✅ All claims verify**
 
 *Snapshot: live build `4a8b5fe` ("data: scan 2026-11-28"; build stamp `2026-11-28 06:02 ET · 4a8b5fe`). Both served CSVs match `origin/main@4a8b5fe` byte for byte (SHA-256 `1b2cafd8…` picks, 411,055 B; `7b840f95…` outcomes, 284,132 B). Latest cohort is 11-27.*
