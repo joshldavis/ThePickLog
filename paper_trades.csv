@@ -1303,3 +1303,13 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-08T06:33:49+00:00,manage,5abafa40-9196-4bb6-b3da-8b3c4f6755e3,DDC,time_exit,,,,,session 5: no position left (target filled or entry never filled)
 2026-12-08T06:33:49+00:00,manage,1a6d28a9-03e9-4d78-89f6-a53e2cd4a794,APUS,time_exit,,,,,session 5: no position left (target filled or entry never filled)
 2026-12-08T06:33:49+00:00,manage,55d06a2e-8787-4324-8772-c22275efd3e6,SEER,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-08T11:02:28+00:00,enter,75ffc9c1-b4c6-4632-a599-cbb783889a48,CHGA,entry_submitted,160,,3820e325-7d38-4d94-8024-720e5703721a,pending_new,
+2026-12-08T11:02:28+00:00,enter,93c9c25b-d6dc-42ec-a7e5-fa5a97779b8c,WFF,entry_submitted,202,,ba7929b6-0a78-4c5f-8a69-3b6e41a2eb39,pending_new,
+2026-12-08T11:02:28+00:00,enter,f037b51f-b16a-4dfd-b152-dab82fd1607b,IZM,entry_reject,270,,,,"HTTP 422: {""code"":42210000,""message"":""asset \""IZM\"" is not tradable""}"
+2026-12-08T11:02:28+00:00,enter,1387389b-dda7-42c3-bde1-b16c4f29797d,POAS,entry_submitted,87,,991c42ab-6fef-44c5-a676-4e1ad206f1ac,pending_new,
+2026-12-08T11:02:28+00:00,enter,07ca27d4-91d2-4f58-adec-cdf53d55e1bb,TWG,entry_submitted,67,,356fb073-70b6-4e83-a3dc-566f9988e2e3,pending_new,
+2026-12-08T11:02:28+00:00,enter,5f1be315-94ae-4b38-9d05-445cb80508a4,UPLD,entry_submitted,140,,5cd01edd-0ecc-44db-a8a8-70256b65f21a,pending_new,
+2026-12-08T11:02:28+00:00,enter,17363127-f3fc-4c4a-bc4f-4b9c47af044b,MWG,entry_submitted,161,,e3fa238e-aa88-4ad6-9a26-e1798e69bec0,pending_new,
+2026-12-08T11:02:28+00:00,enter,6c60a14a-8c28-4b5c-8393-ac040766748e,ICCM,entry_submitted,162,,a07aec8d-974f-4712-ab53-ce27eefc3f79,pending_new,
+2026-12-08T11:02:28+00:00,enter,5a52c9d4-d656-4e0f-a7a3-f1940049b34e,XBP,entry_submitted,79,,4ab8f9a6-9908-4828-ad03-c8a32abbf630,pending_new,
+2026-12-08T11:02:28+00:00,enter,dcdb8eb2-6985-49c6-904c-47fcad898cef,PLYX,entry_submitted,126,,8537b316-099f-4d67-b155-95b4122eeb8f,pending_new,
