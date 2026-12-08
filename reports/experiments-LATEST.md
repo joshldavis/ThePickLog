@@ -1,4 +1,4 @@
-# ThePickLog — experiments under test · 2026-12-07
+# ThePickLog — experiments under test · 2026-12-08
 
 Every experiment below is forward-only from its registration date, scored as an **excess over a day-matched control** (the equal-weight return of its own frozen universe over the identical window), net of a declared cost. Mean, median and a ticker-clustered 95% CI are reported together, because a mean on financial data can be a single lucky trade. **Win rate is reported but is never a pass criterion.**
 
@@ -7,11 +7,11 @@ Every experiment below is forward-only from its registration date, scored as an 
 ## EXP03-MACD — The MACD bullish crossover
 
 - status: **registered**, registered 2026-07-31, universe 40 names, hold 5 sessions, cost 0.1% round trip
-- graded signals: **66** (need 30) over **31** distinct names (need 20); single pre-declared verdict date **2026-11-02**
-- day-matched excess, 1 session: mean **-0.020%**, median **-0.061%**, 10% trimmed **-0.017%**, clustered 95% CI [-0.329, +0.250] over 31 names
-- same, date-clustered 95% CI [-0.352, +0.313] over 41 dates *(reported beside the registered interval; no verdict reads it)*
-- day-matched excess, 5 sessions: mean **-0.059%**, median **-0.426%**
-- win rate 47% *(reported only — not a pass criterion)*
+- graded signals: **69** (need 30) over **33** distinct names (need 20); single pre-declared verdict date **2026-11-02**
+- day-matched excess, 1 session: mean **-0.046%**, median **-0.068%**, 10% trimmed **-0.049%**, clustered 95% CI [-0.338, +0.228] over 33 names
+- same, date-clustered 95% CI [-0.369, +0.277] over 42 dates *(reported beside the registered interval; no verdict reads it)*
+- day-matched excess, 5 sessions: mean **+0.000%**, median **-0.564%**
+- win rate 46% *(reported only — not a pass criterion)*
 - **read: **NO EDGE DETECTED — the excess is indistinguishable from zero** *(locked 2026-11-02 at n=58 over 30 names — computed once, at the pre-declared verdict date, and never recomputed)***
 
 > Registered prior: The most widely taught indicator signal in retail trading — on every platform, in every beginner course. Published, universally known, and therefore the least likely thing in the world to still contain an edge. Registered expectation: the day-matched excess is indistinguishable from zero. Estimated probability it clears the bar: ~1 in 6. Being widely believed is not evidence, which is the point of testing it.
@@ -31,11 +31,11 @@ Every experiment below is forward-only from its registration date, scored as an 
 ## EXP07-SMAPULL — The moving-average pullback (buy the dip in an uptrend)
 
 - status: **registered**, registered 2026-08-06, universe 40 names, hold 5 sessions, cost 0.1% round trip
-- graded signals: **194** (need 30) over **34** distinct names (need 20); single pre-declared verdict date **2026-11-02**
-- day-matched excess, 1 session: mean **-0.025%**, median **+0.067%**, 10% trimmed **+0.018%**, clustered 95% CI [-0.226, +0.173] over 34 names
-- same, date-clustered 95% CI [-0.263, +0.212] over 63 dates *(reported beside the registered interval; no verdict reads it)*
-- day-matched excess, 5 sessions: mean **+0.393%**, median **+0.559%**
-- win rate 48% *(reported only — not a pass criterion)*
+- graded signals: **197** (need 30) over **34** distinct names (need 20); single pre-declared verdict date **2026-11-02**
+- day-matched excess, 1 session: mean **-0.038%**, median **+0.039%**, 10% trimmed **+0.001%**, clustered 95% CI [-0.233, +0.159] over 34 names
+- same, date-clustered 95% CI [-0.274, +0.197] over 64 dates *(reported beside the registered interval; no verdict reads it)*
+- day-matched excess, 5 sessions: mean **+0.400%**, median **+0.594%**
+- win rate 47% *(reported only — not a pass criterion)*
 - **read: **NO EDGE DETECTED — the excess is indistinguishable from zero** *(locked 2026-11-02 at n=138 over 31 names — computed once, at the pre-declared verdict date, and never recomputed)***
 
 > Registered prior: The most widely taught swing entry in existence — nearly every course teaches some form of buying the pullback to the 20-day in an uptrend. The mechanism (short-term reversion inside medium-term momentum) is at least coherent, which earns it a slightly better prior than a raw indicator flip: call it ~1 in 5. Registered expectation is still that the day-matched excess is indistinguishable from zero — textbook status is exactly what arbitrages an edge away.
@@ -55,10 +55,10 @@ Every experiment below is forward-only from its registration date, scored as an 
 ## EXP09-NR7 — Volatility contraction (NR7) in an uptrend
 
 - status: **registered**, registered 2026-08-06, universe 40 names, hold 5 sessions, cost 0.1% round trip
-- graded signals: **204** (need 30) over **35** distinct names (need 20); single pre-declared verdict date **2026-11-02**
-- day-matched excess, 1 session: mean **-0.025%**, median **-0.013%**, 10% trimmed **+0.001%**, clustered 95% CI [-0.214, +0.153] over 35 names
-- same, date-clustered 95% CI [-0.225, +0.175] over 64 dates *(reported beside the registered interval; no verdict reads it)*
-- day-matched excess, 5 sessions: mean **+0.408%**, median **+0.429%**
+- graded signals: **209** (need 30) over **36** distinct names (need 20); single pre-declared verdict date **2026-11-02**
+- day-matched excess, 1 session: mean **-0.038%**, median **-0.023%**, 10% trimmed **-0.016%**, clustered 95% CI [-0.229, +0.137] over 36 names
+- same, date-clustered 95% CI [-0.236, +0.159] over 65 dates *(reported beside the registered interval; no verdict reads it)*
+- day-matched excess, 5 sessions: mean **+0.421%**, median **+0.432%**
 - win rate 43% *(reported only — not a pass criterion)*
 - **read: **NO EDGE DETECTED — the excess is indistinguishable from zero** *(locked 2026-11-02 at n=140 over 33 names — computed once, at the pre-declared verdict date, and never recomputed)***
 
