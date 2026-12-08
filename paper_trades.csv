@@ -1294,3 +1294,12 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-08T03:10:03+00:00,arm,d76320c6-4165-4b15-8329-2bdf0f608988,SXTC,entry_status,,,,expired,not filled yet — will retry next run
 2026-12-08T03:10:03+00:00,arm,fc91f5d3-0037-49bb-b036-1c662f62a079,ELPW,entry_status,,,,expired,not filled yet — will retry next run
 2026-12-08T03:10:03+00:00,arm,ccfa5d1c-3119-432e-aba1-ff38ad5eec25,GUER,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-08T06:33:49+00:00,manage,92762151-5a55-4b1d-9fed-fd4c6d3cd59f,DCX,time_exit,,,,,session 6: no position left (target filled or entry never filled)
+2026-12-08T06:33:49+00:00,manage,da82a227-c7ec-4eb3-8b3b-b0cae77f3057,POM,time_exit,,,,,session 6: no position left (target filled or entry never filled)
+2026-12-08T06:33:49+00:00,manage,edbb1fdc-e05b-4cd9-9e00-afd80d6d1892,MNDR,time_exit,,,,,session 6: no position left (target filled or entry never filled)
+2026-12-08T06:33:49+00:00,manage,bf17cf4a-ab14-4011-a3e8-5634b3234f02,KIDZ,time_exit,,,,,session 6: no position left (target filled or entry never filled)
+2026-12-08T06:33:49+00:00,manage,ccc31a14-88c3-4326-b995-226a0ad0daeb,XCUR,time_exit,,,,,session 6: no position left (target filled or entry never filled)
+2026-12-08T06:33:49+00:00,manage,fa409e2e-cada-4fcd-9499-4377edfe8edb,UFG,time_exit,,,,,session 6: no position left (target filled or entry never filled)
+2026-12-08T06:33:49+00:00,manage,5abafa40-9196-4bb6-b3da-8b3c4f6755e3,DDC,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-08T06:33:49+00:00,manage,1a6d28a9-03e9-4d78-89f6-a53e2cd4a794,APUS,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-08T06:33:49+00:00,manage,55d06a2e-8787-4324-8772-c22275efd3e6,SEER,time_exit,,,,,session 5: no position left (target filled or entry never filled)
