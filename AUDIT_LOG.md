@@ -1,5 +1,18 @@
 # ThePickLog — Audit Log
 
+## 2026-12-08 — Change: follow-ups to the 2026-12-05 audit (58310fd)
+
+- **Trigger alarm (issue #39, closed as a false alarm).** Two workflow bugs caused it:
+  - Pre-floor rungs (`gate=early`) kept `cmd=scan`, so the Primary-trigger alarm fired on them. It now skips early rungs. CMD is unchanged, so the side steps still run.
+  - A queued schedule run checked out its event-time SHA. It didn't see the cohort the dispatch had just pushed, so on 12-03 it rescanned the session and alarmed. Its duplicate cohort only failed to land because the rebase conflicted. The workflow now resets to the branch tip after checkout, so the same-day idempotency guard reads the current `picks.csv`.
+- **v0.3 frozen-quote guard.** The v0.3 publish path now runs `is_stale_candidate` per ticker against earlier sessions (not today's rows, because of H-UNIV1). It is non-fatal, doesn't backfill a dropped name, and writes `frozen-quote` into candidates.csv.
+  - Replayed over all 951 v0.3 picks, it drops exactly 8 rows: GLMD 09-11, PHGE 09-15 and 09-16, HWH 09-29, and PBK 12-01 to 12-04. All 8 are already excluded at read time, so there are zero false drops.
+  - A selftest for a v0.3-shaped candidate was added to `quote_integrity.py`.
+- **CI display.** Bounds within 0.05 of zero now print at 2 dp. Tier A shows `[-2.6%, -0.04%]` on the live build `58310fd`, so the table shows directly that A excludes zero.
+- **Issue #29 closed.** Its paths defect was fixed on 11-23 and has passed two audits since.
+- **Housekeeping.** The stray `.git/refs/heads/main 2` was moved to `.git/stray-refs-backup/` on 12-05.
+- **Open, not a defect.** The 12-07 grade never ran. All five scheduled runs that evening (20:30–00:05 UTC) were morning scan rungs delivered about 13 hours late, and the `0 21` grade cron didn't arrive. The 11-27 cohort (20) will grade together with 11-30 on the next grade run. No data is lost.
+
 ## 2026-12-05 — Weekly verifiability audit — **✅ All claims verify**
 
 *Snapshot: live build `c4a255b` ("data: scan 2026-12-05"; build stamp `2026-12-05 06:03 ET · c4a255b`). Both served CSVs match `origin/main@c4a255b` byte for byte (SHA-256 `00c7844a…` picks, 428,384 B; `2960f9bf…` outcomes, 296,136 B). Latest cohort is 12-04.*
