@@ -82,6 +82,22 @@ jobs:
     runs-on: ubuntu-24.04   # pinned 2026-10-07: ubuntu-latest moves to Ubuntu 26 on 2026-10-19
     steps:
       - uses: actions/checkout@v4
+      # SYNC TO THE BRANCH TIP (2026-12-08). actions/checkout checks out github.sha,
+      # the commit the triggering EVENT pointed at, not the branch as it is when the
+      # job starts. The concurrency group above queues a run behind one in flight,
+      # but the queued run still checks out its event-time SHA. On 2026-12-03 the
+      # 11:00 UTC schedule rung was created at 11:04:42, seven seconds before the
+      # Vercel dispatch pushed the 12-03 cohort (11:04:49). It waited in the queue,
+      # started after the push, and still saw a picks.csv with no 12-03 cohort. So
+      # it passed the idempotency guard, scanned the session a second time and fired
+      # a false "Primary scan trigger did not fire" alarm (issue #39). Its second
+      # cohort never landed only because the rebase conflicted on picks.csv. The
+      # guard is only sound if it reads the tip, so read the tip.
+      - name: Sync to branch tip
+        run: |
+          git fetch --no-tags --depth=1 origin "$GITHUB_REF_NAME"
+          git reset --hard FETCH_HEAD
+          git log -1 --format='Checked out %h (%ci) %s'
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -133,14 +149,23 @@ jobs:
           # is skipped exactly as it is for an already-logged cohort, and the lost
           # session is reported to healthchecks.io instead, where it reaches someone.
           REFUSED=0
+          EARLY=0
           if [ "$CMD" = "scan" ]; then
             GATE=$(python ignitionscan.py gate-check)
             echo "$GATE"
             case "$GATE" in
               gate=refused*) CMD=noop; REFUSED=1 ;;
+              # Before the 06:00 ET floor (2026-12-08). The scanner already logs nothing
+              # here, but the Primary-trigger alarm keyed only on cmd == scan, so it fired
+              # on every pre-floor rung: issue #39 got five false comments on 12-02/12-03
+              # at 01:40-04:55 ET (in winter the 07-10 UTC rungs are 02-05 ET). CMD stays
+              # "scan" so the side steps that ride on a scan run are unchanged; only the
+              # alarm learns that an early rung says nothing about the primary trigger.
+              gate=early*) EARLY=1 ;;
             esac
           fi
           echo "refused=$REFUSED" >> "$GITHUB_OUTPUT"
+          echo "early=$EARLY" >> "$GITHUB_OUTPUT"
           echo "cmd=$CMD" >> "$GITHUB_OUTPUT"
       # PRIMARY-TRIGGER ALARM (2026-10-25). The Vercel Cron → workflow_dispatch trigger
       # fires at ~11:56 UTC and normally logs the cohort before any GitHub rung arrives,
@@ -153,7 +178,7 @@ jobs:
       # primary trigger did not log the cohort. Say so on that first morning, while there
       # is still time to fix it before a session is lost. Never fails the run.
       - name: Primary-trigger alarm
-        if: github.event_name == 'schedule' && (steps.cmd.outputs.cmd == 'scan' || steps.cmd.outputs.refused == '1')
+        if: github.event_name == 'schedule' && steps.cmd.outputs.early != '1' && (steps.cmd.outputs.cmd == 'scan' || steps.cmd.outputs.refused == '1')
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -506,6 +506,21 @@ def _selftest():
           is_stale_candidate("ILLQ", {"price_at_screen": 2.24, "gap_pct": 0.0, "rvol": 0.5,
                                       "float_shares": 1000}, flat[:1]), False)
 
+    # v0.3-shaped candidate (2026-12-08, PBK). universe.discover() hands the v0.3 path
+    # dicts with float/int quote fields plus extra keys (eligible, score, tier, prev,
+    # vol...). The guard must read only the quote fields and still match a stored
+    # string row. Rule B shape: same price/gap/float, RVOL drifted.
+    pbk = [row("p1", "PBK", "2026-11-30", "1.926", "2240.22", "35.27", "3006793")]
+    pbk_cand = {"ticker": "PBK", "price_at_screen": 1.926, "gap_pct": 2240.22, "rvol": 34.62,
+                "float_shares": 3006793, "eligible": "", "score": 100.0, "tier": "A",
+                "prev": 0.0823, "vol": 512000}
+    check("guard blocks a v0.3-shaped PBK echo",
+          is_stale_candidate("PBK", pbk_cand, pbk), True)
+    check("guard passes a v0.3-shaped first screen (no prior session)",
+          is_stale_candidate("PBK", pbk_cand, []), False)
+    check("guard passes a v0.3-shaped candidate whose quote moved",
+          is_stale_candidate("PBK", {**pbk_cand, "price_at_screen": 1.98, "gap_pct": 2310.4}, pbk), False)
+
     # Scan-time guard.
     prior = [row("a", "DEAD", "2026-08-11", "1.91", "0.0")]
     check("guard blocks frozen",

@@ -540,6 +540,39 @@ def cmd_scan_market():
     # Dedupe within the v0.3 cohort only (see the v0.2 guard note above).
     already = {(r["ticker"], r["trading_date"]) for r in prior_v3}
     to_publish = [c for c in to_publish if (c["ticker"], today) not in already]
+
+    # PER-TICKER FROZEN-QUOTE GUARD, v0.3 PATH (2026-12-08). The cohort-level check
+    # above only catches a WHOLE feed that froze. It can't see one dead ticker inside a
+    # live cohort, and that is exactly how PBK got through: tier A five sessions running
+    # (2026-11-30 -> 12-04) at price 1.926, gap +2240.22%, float 3,006,793, all
+    # byte-identical, with only RVOL drifting (the HKIT shape, rule B). Alpaca rejected
+    # the paper entry with "asset PBK is not active". The v0.2 path has run
+    # is_stale_candidate since 2026-08-29 (on 12-01 it dropped HKIT and BNZI); this path
+    # never did. The read-time seal still caught all five rows, so no figure moved, but
+    # four of them should never have been published.
+    #
+    # Compared against EVERY earlier session in picks.csv, any model version, like
+    # v0.2, but NOT against today's rows. The v0.2 path has just logged today's cohort
+    # off the same quotes, and the same stock-day in both cohorts is by design
+    # (H-UNIV1), so matching today would wrongly drop live names. Applied after the
+    # top-N cut with no backfill, the same as v0.2: a frozen name is removed, never
+    # replaced by the next one down. Its candidates.csv row records why. Non-fatal for
+    # the same reason as the v0.2 guard: a hygiene filter must never cost a session.
+    try:
+        _prior_sessions = [r for r in read_rows(PICKS_CSV)
+                           if (r.get("trading_date") or "") < today]
+        frozen_v3 = [c for c in to_publish
+                     if is_stale_candidate(c["ticker"], c, _prior_sessions)]
+    except Exception as e:
+        frozen_v3 = []
+        print(f"WARNING: v0.3 frozen-quote guard failed ({type(e).__name__}: {e}) — "
+              f"cohort logged UNFILTERED; the read-time exclusion still applies.")
+    if frozen_v3:
+        for c in frozen_v3:
+            c["eligible"] = "frozen-quote"
+        to_publish = [c for c in to_publish if c not in frozen_v3]
+        print(f"Frozen-quote guard (v0.3): dropped {len(frozen_v3)} candidate(s) whose quote "
+              f"has not moved since an earlier screen: {', '.join(c['ticker'] for c in frozen_v3)}")
     cand_logged = {(r["ticker"], r["trading_date"]) for r in read_rows(CANDIDATES_CSV)}
 
     edgar_mod = None

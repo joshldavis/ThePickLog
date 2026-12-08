@@ -2663,7 +2663,12 @@ async function renderPerformance(){
     ["A","B","C","D"].forEach(t=>{
       const st=(g.tierStats||{})[t]||{n:0};
       if(!st.n){ rows+=`<tr><td><span class="tier ${t}">${t}</span></td><td class="num dim">0</td><td class="num dim">—</td><td class="num dim">—</td><td class="num dim">—</td><td class="num dim">—</td></tr>`; return; }
-      const ciTxt = st.ci ? `[${pc(st.ci[0])}, ${pc(st.ci[1])}]` : "—";
+      /* A bound that rounds to ±0.0% hides the one fact the interval exists to show:
+         which side of zero it is on. Tier A's upper bound was -0.04 on 2026-12-05 and
+         printed "-0.0%", so a reader could not check from the table the sentence below
+         it saying A separates from zero. Print such bounds to 2 dp. (Audit 2026-12-05.) */
+      const pcCI=(v)=> v!=null && Math.abs(v)<0.05 ? (v>=0?"+":"")+v.toFixed(2)+"%" : pc(v);
+      const ciTxt = st.ci ? `[${pcCI(st.ci[0])}, ${pcCI(st.ci[1])}]` : "—";
       const spans = st.ci ? (st.ci[0]<=0 && st.ci[1]>=0) : true;
       rows+=`<tr>
         <td><span class="tier ${t}">${t}</span></td>
