@@ -1351,3 +1351,12 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-09T00:18:28+00:00,arm,6c60a14a-8c28-4b5c-8393-ac040766748e,ICCM,entry_status,,,,expired,not filled yet — will retry next run
 2026-12-09T00:18:28+00:00,arm,5a52c9d4-d656-4e0f-a7a3-f1940049b34e,XBP,entry_status,,,,expired,not filled yet — will retry next run
 2026-12-09T00:18:28+00:00,arm,dcdb8eb2-6985-49c6-904c-47fcad898cef,PLYX,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-09T04:19:26+00:00,manage,15507660-b4b1-43a4-bc5f-741e699b9856,BIAF,time_exit,63,,,,session 5 time exit
+2026-12-09T04:19:26+00:00,manage,ba5ee3f1-a0cf-4bd0-b27e-6ef7fc7bb3cd,TDIC,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-09T04:19:26+00:00,manage,20cd8bee-6f0d-4071-80a1-ed20a992d799,AIRI,time_exit,67,,,,"session 5 time exit | close error: HTTP 403: {""available"":""0"",""code"":40310000,""existing_qty"":""67"",""held_for_orders"":""67"",""message"":""insufficient qty available for order (requested: 67, available: 0)"",""symbol"":""AIRI""}"
+2026-12-09T04:19:26+00:00,manage,b3ac1e29-1164-4948-80d3-b70bebc8c1e2,PARA,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-09T04:19:26+00:00,manage,1357807d-ed8a-4aae-b04f-f274cf893707,TWG,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-09T04:19:26+00:00,manage,7572c871-d96f-49f2-a3ef-d9f93054cd31,XCUR,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-09T04:19:26+00:00,manage,44067d5c-1986-4b61-aca1-fc86a5cb49ef,TRUG,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-09T04:19:26+00:00,manage,3b94363d-f52c-4b7d-976d-6dffcbdb0d1c,STEM,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-09T04:19:26+00:00,manage,91cb277c-208b-43f1-92fd-5d5def2e5db0,SCLX,time_exit,,,,,session 5: no position left (target filled or entry never filled)
