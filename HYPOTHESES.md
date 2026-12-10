@@ -1605,3 +1605,159 @@ Universe A is unchanged. Outputs go to `backtests/exp13-history/run2-filled/`. T
 outputs stay as published. Both runs are reported. The headline becomes run 2's universe B.
 Known limits: members that left before 2016 remain mostly missing; Alpaca's and Yahoo's opens
 and closes come from different vendors; label rules are the same.
+
+## Registration batch #13 — EXPERIMENT 14, income funds vs QQQ at matched risk, frozen on merge
+
+**Freeze date.** Written 2026-12-10. The rule is frozen on the date this entry is merged to `main`:
+the merge commit's date is the freeze date, and every date below that says "freeze date" means it.
+Nothing below may change after the merge; any change is a new dated entry. When this was written,
+no Experiment 14 price had been fetched, no week had been scored and no tracking error had been
+computed. The owner chose the 12-month design on 2026-12-10 ("Yes agreed. As long as we have
+historical record."), so the history run below is part of this registration's record, not an
+optional extra.
+
+**The claim under test, three times.** Nasdaq-100 "income" ETFs are sold as a way to keep most of
+the Nasdaq's return while paying a large monthly distribution with less volatility. Each fund's
+stated aim, from its issuer's page:
+
+| Arm | Fund | Stated aim | Started | Expense ratio |
+|---|---|---|---|---|
+| 14A | JEPQ (JPMorgan Nasdaq Equity Premium Income ETF) | monthly income and Nasdaq-100 exposure with less volatility, by writing calls on the Nasdaq-100 | 2022-05-03 | 0.35% |
+| 14B | QQQI (NEOS Nasdaq-100 High Income ETF) | "high monthly income in a tax efficient manner with the potential for equity appreciation" | 2024-01-29 | 0.68% |
+| 14C | QYLD (Global X Nasdaq 100 Covered Call ETF) | results that "correspond generally to the price and yield performance" of the Cboe Nasdaq-100 BuyWrite V2 Index | 2013-12-11 | 0.60% |
+
+Start dates and expense ratios were read on 2026-12-10 from the Global X and NEOS fund pages and,
+for JEPQ, a market-data profile page (the JPMorgan page did not load). They describe the funds;
+none of them enters the rule.
+
+A distribution rate is not a return: each payment comes out of the fund's own value, and its price
+drops by the payment on the ex-date. The question this experiment answers is the one an investor
+faces: **with every distribution reinvested, did the fund beat a plain QQQ position carrying the same
+market risk?**
+
+**Why "the same market risk".** These funds swing less than QQQ, so comparing them with 100% QQQ
+mostly measures how much less of the Nasdaq they own. The fair control holds QQQ in proportion to the
+fund's measured sensitivity to QQQ (its beta) and the rest in Treasury bills. A fund can trail 100% QQQ
+in a rally and still beat that control; a fund that trails the control gave up return its lower risk
+does not explain. The raw comparison with 100% QQQ is reported, because it is what most people ask,
+and it never decides the verdict.
+
+**Rule (frozen; every arm).**
+- **Assets:** JEPQ, QQQI, QYLD. Fixed list: adding or removing a fund voids the experiment. A fund
+  that closes or merges stops counting on its last trading day, and its scored weeks stand.
+- **Unit:** one week, from the last session of one calendar week to the last session of the next
+  (normally Friday close to Friday close). Weeks do not overlap.
+- **Return:** total return with every distribution reinvested at that day's close on its ex-date,
+  computed from unadjusted closes plus the distribution history, for the fund, QQQ and BIL alike.
+- **Control:** `beta × QQQ + (1 − beta) × BIL`, where BIL (the SPDR Bloomberg 1-3 Month T-Bill ETF)
+  stands in for cash and comes from the same data feed. **Beta** is the least-squares slope of the
+  fund's weekly total return on QQQ's over the **104 weeks ending with the week before** the week
+  being scored, re-estimated every week and clipped to [0, 1]. It uses past weeks only.
+- **Primary metric:** weekly **excess** = fund total return − control total return, reported weekly
+  and as an annual rate (mean weekly excess × 52).
+- **Secondary, reported and never deciding:** excess over 100% QQQ; beta over time; volatility of fund
+  vs QQQ; up- and down-capture against QQQ; distributions paid vs total return. A secondary cannot
+  rescue a fail.
+- **Costs:** none charged. Each fund's expenses are already in its price, as are QQQ's and BIL's. The
+  control's weekly rebalancing is treated as free, which flatters the control slightly; that is
+  disclosed, not modelled. Taxes are ignored, so QQQI's tax-efficiency claim is **not** tested.
+- **Window:** only weeks that **start after the freeze date** count.
+- **Data:** Yahoo daily bars and distributions through `yfinance` (as `data_provider.py` uses),
+  fetched in GitHub Actions. Nothing runs on Vercel. Weeks are derived from prices after the fact,
+  as in `calendar_eval.py`, so there is no signal to capture and a late first run loses nothing.
+
+**Planning (the power calculation the 2026-11-25 standard requires).** The precision of a mean return
+depends on how much calendar time it covers, not on how often it is sampled. With tracking error TE
+(the standard deviation of the weekly excess, × √52), the standard error of the annual excess after
+Y years is TE ÷ √Y. At 80% power and two-sided α = 0.05/3 (so a lone arm can survive the family
+correction), the smallest detectable gap is (2.394 + 0.842) × TE ÷ √Y ≈ **3.24 × TE ÷ √Y**.
+
+**SESOI, set by a formula fixed now, from data dated before the freeze.** For each arm,
+`TE_pre` = the standard deviation, × √52, of the weekly excess over the **104 weeks ending with the
+last week completed on or before the freeze date**, using a single beta fitted over those same 104
+weeks (clipped to [0, 1]). Then **SESOI = 3.24 × TE_pre, rounded up to the next whole percentage
+point a year**. It uses only prices dated on or before the freeze date, so computing it after the
+merge cannot see any scored week. It is written once to `experiments/EXP14-sesoi.csv` (with the
+weeks used and a SHA-256 of the prices) before the first forward week is graded, and never
+recomputed. TE_pre is an in-sample residual, so it may run a little below the forward TE; that would
+make the test slightly weaker than planned, and the realised TE is reported beside it at the verdict.
+
+**Choice made, said plainly.** The verdict comes after about one year, so the test is built to find
+only a large gap, about 3.24 times each fund's tracking error. An EQUIVALENT TO ZERO verdict would rule
+out only gaps that large, and a modest real gap would most likely come back UNDERPOWERED. The
+alternative considered was a fixed SESOI of ±4 pp a year, which at a TE near 5 pp would need about 16
+years of forward weeks. The history run below is the owner's condition for this choice and covers the
+smaller-gap question in the open, labelled as exploratory.
+
+**Verdict date and floor.** Each arm's verdict is read on the first weekly run after the window's
+**52nd week** ends (with a merge in December 2026, about 2027-12-10), provided that arm has at least
+**50 scored weeks**; a week with missing data for the fund, QQQ or BIL is not scored. An arm below the
+floor on that date reads on the first run where it reaches 50. A fund that closes before then reads
+UNDERPOWERED.
+
+**Interval.** Mean weekly excess with a **moving-block bootstrap, 4-week blocks, 10,000 draws, fixed
+seed**; 95% and 90% intervals, annualised × 52. Within an arm, weekly excesses are close to
+independent, but beta drift and volatility clustering carry over a few weeks, hence the blocks. Across
+arms the three funds share the same weeks and move together: they are correlated tests, not
+replications, and there is no pooled read.
+
+**Decision rule (four outcomes, frozen; per arm):**
+1. **CLEARS THE BAR:** the 95% interval of the annual excess is above zero, mean AND median weekly
+   excess are positive, and the direction held across the last 3 weekly snapshots.
+2. **SIGNIFICANTLY NEGATIVE:** the 95% interval is below zero.
+3. **EQUIVALENT TO ZERO:** the 90% interval lies inside (−SESOI, +SESOI).
+4. **UNDERPOWERED:** none of the above.
+
+Win rate (share of weeks the fund beat its control) is reported and never a criterion.
+
+**Family.** Three arms, **m = 3**, Benjamini–Hochberg at q = 0.05, unlocked arms counted as p = 1,
+appended to `experiments/EXP14-fdr.csv` at each lock. Separate from the EXP02–EXP09 and EXP13
+families.
+
+**One look.** Before the verdict date the page shows each fund's and QQQ's plain cumulative total
+return (public information anyone can look up) and the count of scored weeks, with no excess interval
+and no verdict language. On the verdict run each arm's verdict is computed once, appended to
+`experiments/EXP14-verdicts.csv`, and never recomputed.
+
+**Registered prior.** Covered-call returns are the equity return plus a volatility premium, minus an
+exposure to market reversals that research finds is not paid for (Israelov and Nielsen, "Covered
+Calls Uncovered", Financial Analysts Journal, 2015). Expected: **14C QYLD** (tracks a buy-write index
+that writes calls close to the money) below zero; **14A JEPQ** and **14B QQQI** near zero. Estimated
+chance that any arm CLEARS THE BAR: about 1 in 8. Most likely published outcome for 14A and 14B:
+UNDERPOWERED.
+
+**Scope limits.** A verdict describes these three funds against this control over this window. It is
+not a claim about JPMorgan, NEOS or Global X, about covered-call investing in general, or about taxes,
+and it is not advice. No trade is executed.
+
+**Runs.** Weekly, on the existing GitHub Actions workflow, after the week's last close. The evaluator
+(`income_eval.py`, modelled on `calendar_eval.py`, with a `--selftest`) ships in its own later PR,
+must implement this text exactly, and must exist before the first forward week is graded.
+
+## History run for Experiment 14 — plan fixed with batch #13 (exploratory, not a verdict)
+
+**What this is.** The same metric, control, beta rule and interval, replayed on each fund's past. The
+owner made it a condition of the 12-month design ("As long as we have historical record"), so it is
+part of this experiment's public record. It is **exploratory**: it does not count toward, change or
+stand in for the forward verdict, and per `ROADMAP.md` the forward log is the only judge.
+
+**Fixed now, before it has ever run.** This plan is frozen with batch #13. The script and its outputs
+come later; any change to the plan is a new dated entry, and the first run's outputs stay as published.
+
+**Window.** Each fund from its first trading day to the last week completed on or before the freeze
+date; a week is scored once 104 weeks of beta history exist. Roughly: QYLD from late 2015, JEPQ from
+mid-2024, QQQI from early 2026 (so QQQI's history is short and its interval will be wide).
+
+**Labels (never verdict language).** *above zero:* 95% interval above zero, mean and median above
+zero; *below zero:* 95% interval below zero; *inside ±SESOI:* 90% interval inside the arm's SESOI;
+*unclear:* none of these. For QYLD only, the same labels for the halves before and after
+2020-12-31, and against a fixed **±4 pp a year** bound, so the smaller-gap question gets an open,
+labelled answer.
+
+**When.** Published before the first forward week is graded, in `backtests/exp14-history/`:
+`summary.csv`, `by_year.csv`, `weeks.csv.gz` (every scored week) and `run.csv` (run metadata and a
+SHA-256 of the prices used), so every published number can be re-derived.
+
+**Known limits, stated now.** In-sample by definition; only three funds, all of which survived to
+today; the 2022 drawdown and the 2023–2026 rally weigh heavily in a short history; Yahoo data errors;
+the rebalancing and tax simplifications above.
