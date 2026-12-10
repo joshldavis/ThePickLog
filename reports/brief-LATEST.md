@@ -1,39 +1,38 @@
-# ThePickLog — Morning Brief · 2026-12-09
+# ThePickLog — Morning Brief · 2026-12-10
 
-_Impersonal, educational watchlist — identical for all readers. Market regime: **risk-on**. Nothing here is a recommendation to buy, sell, or hold; it describes how names rank on objective, published criteria. Low-float / low-priced stocks are highly volatile._
+_Impersonal, educational watchlist — identical for all readers. Market regime: **neutral**. Nothing here is a recommendation to buy, sell, or hold; it describes how names rank on objective, published criteria. Low-float / low-priced stocks are highly volatile._
 
 ## What stands out today
-- **MYND** (tier A, score 100.0) — very high relative volume (255×); thin float (0.5M); large up-gap (+112%). Watch level (reference only, +20%): $2.5439.  ⚠️ **Finding A — runs hot:** highest-momentum tier; historically the *deepest* drawdowns. Hardest to hold.
-- **SPWR** (tier A, score 100.0) — very high relative volume (16×); thin float (2.7M); large up-gap (+49%). Watch level (reference only, +20%): $6.408.  ⚠️ **Finding A — runs hot:** highest-momentum tier; historically the *deepest* drawdowns. Hardest to hold.
-- **CRE** (tier A, score 100.0) — very high relative volume (214×); thin float (1.1M); large up-gap (+31%). Watch level (reference only, +20%): $3.732.  ⚠️ **Finding A — runs hot:** highest-momentum tier; historically the *deepest* drawdowns. Hardest to hold.
-- **MYSE** (tier A, score 98.8) — very high relative volume (967×); large up-gap (+83%). Watch level (reference only, +20%): $1.488.  ⚠️ **Finding A — runs hot:** highest-momentum tier; historically the *deepest* drawdowns. Hardest to hold.
-- **MWG** (tier A, score 90.8) — elevated relative volume (8.8×); large up-gap (+16%). Watch level (reference only, +20%): $1.728.  ⚠️ **Finding A — runs hot:** highest-momentum tier; historically the *deepest* drawdowns. Hardest to hold.
+- **MOBX** (tier A, score 100.0) — very high relative volume (253×); thin float (1.6M); large up-gap (+91%). Watch level (reference only, +20%): $2.148.  ⚠️ **Finding A — runs hot:** highest-momentum tier; historically the *deepest* drawdowns. Hardest to hold.
+- **CODX** (tier A, score 97.8) — very high relative volume (404×); thin float (0.4M); large up-gap (+18%). Watch level (reference only, +20%): $1.632.  ⚠️ **Finding A — runs hot:** highest-momentum tier; historically the *deepest* drawdowns. Hardest to hold.
+- **DTSS** (tier A, score 96.4) — very high relative volume (25×); large up-gap (+77%). Watch level (reference only, +20%): $1.182.  ⚠️ **Finding A — runs hot:** highest-momentum tier; historically the *deepest* drawdowns. Hardest to hold.
+- **BLIN** (tier A, score 90.3) — elevated relative volume (8.5×); large up-gap (+30%). Watch level (reference only, +20%): $0.828.  ⚠️ **Finding A — runs hot:** highest-momentum tier; historically the *deepest* drawdowns. Hardest to hold.
+- **CETY** (tier A, score 87.6) — very high relative volume (13×). Watch level (reference only, +20%): $1.2486.  ⚠️ **Finding A — runs hot:** highest-momentum tier; historically the *deepest* drawdowns. Hardest to hold.
 
 ## Risk area — read before anything
-- **MYND**: already extended pre-market — chasing buys the top.
-- **MYND**: ultra-thin float — spreads and slippage can be severe.
-- **SPWR**: already extended pre-market — chasing buys the top.
-- **CRE**: already extended pre-market — chasing buys the top.
-- **MYSE**: already extended pre-market — chasing buys the top.
-- **ENLV**: already extended pre-market — chasing buys the top.
-- **ENLV**: ultra-thin float — spreads and slippage can be severe.
-- **ENLV**: sub-$1 — heightened manipulation / delisting risk.
-- **LANV**: already extended pre-market — chasing buys the top.
-- **LANV**: sub-$1 — heightened manipulation / delisting risk.
-- **CIGL**: already extended pre-market — chasing buys the top.
-- **SMX**: high short interest (22% of float) — squeeze-prone and violent both ways.
-- **SMX**: already extended pre-market — chasing buys the top.
-- **SMX**: ultra-thin float — spreads and slippage can be severe.
-- **CUPR**: already extended pre-market — chasing buys the top.
-- **IOTR**: ultra-thin float — spreads and slippage can be severe.
-- **VMAR**: ultra-thin float — spreads and slippage can be severe.
+- **MOBX**: already extended pre-market — chasing buys the top.
+- **CODX**: high short interest (23% of float) — squeeze-prone and violent both ways.
+- **CODX**: ultra-thin float — spreads and slippage can be severe.
+- **DTSS**: already extended pre-market — chasing buys the top.
+- **DTSS**: sub-$1 — heightened manipulation / delisting risk.
+- **BLIN**: already extended pre-market — chasing buys the top.
+- **BLIN**: sub-$1 — heightened manipulation / delisting risk.
+- **AXG**: ultra-thin float — spreads and slippage can be severe.
+- **AXG**: sub-$1 — heightened manipulation / delisting risk.
+- **XHG**: already extended pre-market — chasing buys the top.
+- **RENX**: already extended pre-market — chasing buys the top.
+- **RENX**: sub-$1 — heightened manipulation / delisting risk.
+- **BNKK**: already extended pre-market — chasing buys the top.
+- **BNKK**: sub-$1 — heightened manipulation / delisting risk.
+- **NUS**: already extended pre-market — chasing buys the top.
 - **NCT**: ultra-thin float — spreads and slippage can be severe.
+- **ATPC**: ultra-thin float — spreads and slippage can be severe.
 - **PW**: ultra-thin float — spreads and slippage can be severe.
 - **JAGX**: ultra-thin float — spreads and slippage can be severe.
-- **ATPC**: ultra-thin float — spreads and slippage can be severe.
-- **CODX**: ultra-thin float — spreads and slippage can be severe.
-- **MASK**: ultra-thin float — spreads and slippage can be severe.
 - **SUGP**: sub-$1 — heightened manipulation / delisting risk.
+- **IOTR**: ultra-thin float — spreads and slippage can be severe.
+- **VMAR**: ultra-thin float — spreads and slippage can be severe.
+- **MASK**: ultra-thin float — spreads and slippage can be severe.
 
 ## Finding A — the one edge that holds (from your own log)
 - Across **2314** graded picks, the **hottest momentum tier (A/B) draws down deeper**: median worst-dip **-22%** (rug rate 31%) vs **-11%** (rug 13%) for C/D.
