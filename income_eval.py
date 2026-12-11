@@ -26,9 +26,10 @@ IMPLEMENTATION CHOICES (not spelled out in the registration; stated here for rev
        share the same start session, end session and number of sessions for that week.
     3. A week is graded only once QQQ has a bar in a LATER week, so a live Friday bar can never
        be frozen into the record (the calendar_eval amendment-A lesson).
-    4. Beta needs at least 100 of its 104 weeks to have a valid fund and QQQ return; otherwise
-       that week is not scored. (Requiring all 104 would let one Yahoo data hole stop an arm
-       for two years.)
+    4. A week is scored only once 104 weeks of fund and QQQ history exist before it (the
+       history-run plan's words), and at least 100 of those 104 weeks must have a valid fund
+       and QQQ return; otherwise that week is not scored. (Requiring all 104 to be valid would
+       let one Yahoo data hole stop an arm for two years.)
     5. Total return uses Yahoo's Close with auto_adjust=False (split-adjusted, NOT adjusted for
        distributions) plus the Dividends column: each day's gross return is
        (close + distribution) / previous close, which is reinvestment at that day's close on
@@ -260,6 +261,9 @@ def clip01(b):
 def rolling_beta(fw, qw, m):
     """Slope of fund on QQQ over the 104 ISO weeks ending with the week BEFORE m. Past weeks
     only: week m itself can never enter its own beta."""
+    first = week_shift(m, -BETA_WEEKS)
+    if not fw or not qw or min(fw) > first or min(qw) > first:
+        return None, 0                    # 104 weeks of history must exist before week m
     ys, xs = [], []
     for k in range(1, BETA_WEEKS + 1):
         p = week_shift(m, -k)
@@ -819,6 +823,11 @@ def _selftest():
     fw2[m] = dict(fw[m], tr=fw[m]["tr"] + 50.0)              # shock the scored week itself
     assert rolling_beta(fw2, qw, m)[0] == beta               # no look-ahead
     assert rolling_beta(fw, qw, ms[50])[0] is None           # too little history
+    # 104 weeks of history must EXIST: a series starting 103 weeks back is too short even
+    # though it has more than BETA_MIN_VALID valid weeks
+    m104 = week_shift(min(fw), BETA_WEEKS)
+    assert rolling_beta(fw, qw, week_shift(m104, -1))[0] is None
+    assert rolling_beta(fw, qw, m104)[0] is not None
     row = score_week("14A", "TEST", m, fw, qw, bw, "")
     ctrl = beta * qw[m]["tr"] + (1 - beta) * bw[m]["tr"]
     assert abs(float(row["excess"]) - (fw[m]["tr"] - ctrl)) < 1e-5
