@@ -350,6 +350,15 @@ jobs:
         continue-on-error: true
         run: python calendar_eval.py grade || echo "calendar grade skipped (non-fatal)"
 
+      # EXPERIMENT 14 (income funds vs QQQ at matched risk, batch #13, frozen 2026-12-10).
+      # Weeks are derived from prices after the fact and only COMPLETE weeks are graded, so
+      # running on every grade day scores each week once, after its last close. Locks the
+      # SESOI first if it is missing (pre-freeze prices only). Non-fatal.
+      - name: Experiment 14 (income funds vs QQQ) — grade
+        if: steps.cmd.outputs.cmd == 'grade'
+        continue-on-error: true
+        run: python income_eval.py grade || echo "income grade skipped (non-fatal)"
+
       - name: Refresh Finding-A-aware brief
         run: python ignitionscan.py brief || true
       - name: Rebuild Test-mode leaderboard (house + user rules)
@@ -409,6 +418,7 @@ jobs:
           [ -f reports/experiments-LATEST.md ] && git add reports/experiments-LATEST.md || true
           [ -f reports/family-verdict-LATEST.md ] && git add reports/family-verdict-LATEST.md || true
           [ -f reports/calendar-experiments-LATEST.md ] && git add reports/calendar-experiments-LATEST.md || true
+          [ -f reports/income-experiment-LATEST.md ] && git add reports/income-experiment-LATEST.md || true
           [ -f risk_snapshots.csv ] && git add risk_snapshots.csv || true
           [ -f reports/risk-eval-LATEST.md ] && git add reports/risk-eval-LATEST.md || true
           [ -f outcomes.csv ] && git add outcomes.csv || true
