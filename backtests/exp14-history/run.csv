@@ -1,7 +1,7 @@
 key,value
 label,"EXPLORATORY history run, not a verdict (HYPOTHESES.md, History run for Experiment 14)"
-run_at,2026-12-11T02:05:01+00:00
-git_sha,237c56b85e4c7c4caee087fa946e81d61c6d2975
+run_at,2026-12-11T02:06:33+00:00
+git_sha,e04ca5fa1f9b06df93d56909228c8ec459c01964
 freeze_date,2026-12-10
 freeze_commit,c1aa184835467edc064401062a95215f9675ba92
 last_week_monday,2026-11-30
