@@ -1470,3 +1470,12 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-11T06:47:55+00:00,arm,50ca23b2-a747-4bd7-bc78-f13fff378553,RENX,entry_status,,,,expired,not filled yet — will retry next run
 2026-12-11T06:47:55+00:00,arm,3d4c10fd-8fed-49d6-9d6b-b673fa796cad,BNKK,entry_status,,,,expired,not filled yet — will retry next run
 2026-12-11T06:47:55+00:00,arm,0a1689da-8985-41b5-abe9-ac3a259fdba7,NUS,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-11T09:52:30+00:00,manage,4e76ea66-3933-4570-9aba-8e3cad0d533e,FGL,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-11T09:52:30+00:00,manage,3baa9abc-bac3-44f2-bc20-495aecae137d,LICN,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-11T09:52:30+00:00,manage,57d4ccc1-7c3e-48df-91e0-61f28b91e34b,GIXI,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-11T09:52:30+00:00,manage,2d7e7515-e4ca-4957-bbf3-66c9c1a9580e,LINK,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-11T09:52:30+00:00,manage,d1c409cc-52bc-44d0-ad7b-3fc1488247bd,QXL,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-11T09:52:30+00:00,manage,fb4ab3a1-2f41-49f5-9679-bb301578edcf,CYAB,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-11T09:52:30+00:00,manage,a96dee33-4303-4469-b3ff-db276041877c,SMX,time_exit,34,,,,session 5 time exit
+2026-12-11T09:52:30+00:00,manage,43d747c4-d7dc-4ccd-baae-61e41bbb2307,EDBL,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-11T09:52:30+00:00,manage,a9da1826-6224-4de6-bf18-f99f67c98ff5,HMR,time_exit,,,,,session 5: no position left (target filled or entry never filled)
