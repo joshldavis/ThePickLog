@@ -1,0 +1,20 @@
+key,value
+label,"EXPLORATORY history run, not a verdict (HYPOTHESES.md, History run for Experiment 14)"
+run_at,2026-12-11T02:05:01+00:00
+git_sha,237c56b85e4c7c4caee087fa946e81d61c6d2975
+freeze_date,2026-12-10
+freeze_commit,c1aa184835467edc064401062a95215f9675ba92
+last_week_monday,2026-11-30
+data_source,"Yahoo via yfinance, auto_adjust=False + Dividends"
+yfinance_version,1.7.0
+boot,10000
+block_weeks,4
+seed,14
+beta_weeks,104
+beta_min_valid,100
+prices_sha256,92d9aae8530903585b1a20591ea8dedfb1c58250cfa6d896528c6826c7f7e9b5
+BIL_bars,2013-01-02..2026-12-09 (3506)
+JEPQ_bars,2022-05-04..2026-12-09 (1155)
+QQQ_bars,2013-01-02..2026-12-09 (3506)
+QQQI_bars,2024-01-30..2026-12-09 (719)
+QYLD_bars,2013-12-12..2026-12-09 (3267)
