@@ -1,5 +1,76 @@
 # ThePickLog — Audit Log
 
+## 2026-12-12 — Weekly verifiability audit — **⚠️ Issues found (1)**
+
+*Snapshot: live build `72f49ec` ("data: scan 2026-12-12"; build stamp `2026-12-12 06:02 ET · 72f49ec`). All four served CSVs match `origin/main@72f49ec` byte for byte (SHA-256 `95a13206…` picks, 447,210 B; `7ed1dcf9…` outcomes, 310,216 B; `2f5bd364…` skipped_sessions; `45fc8719…` scale_preflight). Latest cohort is 12-11.*
+
+Every Track-record number, chip, tier row, CI, calibration band and exclusion note re-derives from the CSVs. An independent Python recompute, the page's own `aggregateReal()` run in Node, and the rendered page all agree. **The one failure is a prose claim: the watch item from last week has tripped.** Method §9 says "the tiers' confidence intervals overlap one another". That is now false. Tier A's lower bound (−2.500) sits above tier B's upper bound (−2.533), so the two don't overlap, by 0.03 pp. Both bounds display as "−2.5%", so a reader can't see the gap in the table, but anyone who recomputes from the CSVs will find it. **Run note:** the local clone has moved. It is now at `~/Documents/10 AMD Ventures/AMD Ventures/ThePickLog/thepicklog-LIVE`, and the `~/Documents/AMD Ventures/...` path in the task file no longer exists. Update the task file.
+
+- **⚠️ Validity-claim backing, structural (8a-iii): FAIL.**
+  - Method §9 (method.html L234) is hardcoded: "the tiers' confidence intervals overlap one another, so no tier is demonstrably better or worse than the next in either direction."
+  - The clustered CIs reproduce exactly (double-emulated LCG, 1,200 iterations): A [−2.5003, +0.1280], B [−6.1747, −2.5334], C [−3.3096, +3.4512], D [−2.9144, −1.9547].
+  - The adjacent pair A–B no longer overlaps. The gap is +0.033 pp, and A has the higher mean net. B–C, C–D and the other pairs still overlap.
+  - The separation is marginal and could flip back next week. But a hardcoded sentence that a stranger can falsify from the CSVs is the failure the North Star test exists to catch (the 08-29 tier-ordering-sentence lesson again).
+  - **Fix:**
+    - Compute this sentence from `tierStats`, as `tierOrderingSentence()` already does on the Track record.
+    - Or reword it so it holds whatever the margin, e.g. "the intervals overlap or separate by a hair, so no ordering is established".
+    - If it is computed, also print bounds to 2 dp whenever two adjacent bounds round to the same 1-dp value, so the table shows the separation directly.
+  - The other §9 claims hold:
+    - Mean MAE is monotone and deepest at A: A −25.00, B −22.36, C −16.35, D −14.33.
+    - Mean MFE: A 41.46 and B 42.70 vs C 22.04 and D 14.12, so min(A, B) > max(C, D).
+    - Tiers are still framed as a heat scale, not a quality grade.
+- **Validity backing (b, c).** The "unvalidated" label is present on index and method (the Gate-1 verdict is left to its own task). The Messick Framework, Domain-Coverage Spec and Structural Justification docs return 200 and are linked from method.html.
+- **Primary trigger health.** One successful `workflow_dispatch` run every day from 12-01 through 12-12, all at 11:00:25–11:00:26 UTC (06:00 ET). No weekday missed. There are **no open issues** on the repo: #39 and #29 were closed on 12-08, and there is no "Primary scan trigger did not fire" or "token expires soon" issue.
+- **Data served.**
+  - `/picks.csv` 200 (2,522 rows), `/outcomes.csv` 200 (2,391 rows), `skipped_sessions.csv` 200 (8 rows), `scale_preflight.csv` 200 (664 rows).
+  - All 28 sitemap pages return 200. 75 same-origin link targets were checked. The only non-200s are JS template and concatenation fragments (`/r/'+…`, `/u/'+…`, `/${co}` and similar), not links.
+  - The receipt `/r/p-<latest pick_id>` returns 200.
+- **Real data shown.** `getTrackRecord().real === true`. The page reads "2326 picks across 115 trading days (2026-06-09 → 2026-12-11)": 116 distinct logged dates, minus the void 06-19. There is no "sample" badge; the only hits are "out-of-sample" and "the real sample is closer to…".
+- **No silent gaps.** 123 distinct `trading_date`s, 06-09 → 12-11. Both weeks since the last audit (12-07 → 12-11) are complete at 21 picks each.
+  - Missing sessions are only the closed history: 08-27 → 09-03, 09-14 and 10-19. All 8 are in `skipped_sessions.csv` and named in the Track-record sentence.
+  - 06-19 is still the only non-session cohort (VOID).
+  - Every cohort from 11-30 through 12-11 published at 06:00–06:01 ET.
+- **Claims == data** (independent Python = in-page `aggregateReal()` = rendered page).
+  - Logged **2,326** (2,522 − 128 late − 31 frozen − 37 scale).
+  - Graded **2,184**. Win rate **34%** (34.20: 747 W / 1,437 M). Median **−2.6%** (−2.625). Mean **−1.8%** (−1.781) †. Avg worst dip **−19.7%** (−19.675). 5-day swing −7.06 (n 2,183).
+  - † JAGX 2026-09-22 (+1116%): "Without it: −2.3%" (−2.293).
+  - Tier table (n / tickers / mean / median / CI):
+    - A 866 / 536 / −1.40 / −2.63 / [−2.5, +0.1] ns
+    - B 161 / 84 / −4.33 / −5.11 / [−6.2, −2.5]
+    - C 565 / 21 / −0.97† ("−2.9% without JAGX") / −2.39 / [−3.3, +3.5] ns
+    - D 592 / 16 / −2.43 / −2.40 / [−2.9, −2.0]
+  - Win rate by tier: A 40 / B 27 / C 35 / D 27%.
+  - All 6 calibration bands match (n / %pos / mean), including their † notes: 45–55 JAGX −2.9% and 75–85 VCIG 11-02 −2.9%.
+  - Tier A's CI now spans zero again (it excluded zero last week). The computed sentence correctly updated to "Only B and D separate from zero".
+  - No "best pick" figure is published, which is correct.
+- **Exclusions reproduce from scratch.**
+  - Late: **128 across 7 cohorts**, unchanged.
+  - Frozen-quote: **31** = rule A 14 + rule B only 17. That is BNZI 12, HKIT 7, PBK 5, MASK 2, PHGE 2, and ATPC, GLMD and HWH 1 each. It equals `quote_integrity.py report` (31 across 8). **No new frozen ticker this week**, the first week since the v0.3 guard (58310fd) went in.
+  - Scale-mismatch: **37** across 15 tickers, unchanged. The on-site notes match every per-ticker tally.
+- **Honest grading.**
+  - All **2,354** rows carrying data reproduce (close/open − 1) − 2% within 0.01 pp. `win` agrees with the sign on every one.
+  - 0 duplicate `pick_id`s, 0 orphans, 0 non-finite 5-day values.
+  - All 37 ungradeable rows carry a note: 14 VOID Juneteenth, 12 no entry bar, 6 HKIT unpriceable, 4 "only n of 6 sessions", and 1 "price feed never filled".
+  - `fix_window5d_2026_10_25.py --find` reports exactly the 2 known windows (HKIT and IPW 2026-09-16).
+  - Paths: `fix_paths5d_2026_11_23.py` reports 2,289 graded rows with 6 bars, 0 failing to recompute, and 0 rows changed. It notes the same 4 NCT rows holding NCT's all-NaN 11-16 bar.
+  - **Overdue:** 2 A-tier picks, NCT 11-16 and **YFOR 11-25** (new; the rest of its cohort graded on 12-04). Both are in Pending and disclosed on-page ("2 picks… (A: 2)").
+- **Chips reconcile.** Graded 2,184 + Pending 107 + Void 35 = All 2,326 ✓. Wins 747 + Misses 1,437 = Graded ✓.
+- **Disclaimers.** Educational / not investment advice / not a registered investment adviser / not a broker-dealer: present on index, method and disclaimer.
+- **Scale pre-flight (shadow).** 664 checks, 551 scored, 113 ungraded, 0 with no reference close.
+  - TP 0 / FP 7 (NUWE 10-28, VCIG 11-02, PLCE 11-12, NCT 11-17, and CYAB, SRTM and RIME 11-23) / FN 13 (BJDX ×6, MASK ×5, ONCO 10-29, SVRE 11-19) / TN 531.
+  - Coverage: all 664 picks since 10-26 have exactly one row; none missing, none duplicated.
+  - All 7 would-refuse picks are still in picks.csv.
+  - Promotion rule **not met** (FP 7 > 0, TP 0 < 10).
+- **Grading in the coming week** (evening after the 5th session following the trading date; the grade commit often lands overnight UTC, and it can slip a day if Yahoo is missing a session):
+  - 12-07 (21) → Mon 12-14
+  - 12-08 (21) → Tue 12-15
+  - 12-09 (21) → Wed 12-16
+  - 12-10 (21) → Thu 12-17
+  - 12-11 (21) → Fri 12-18
+  - The 12-14 cohort grades Mon 12-21.
+  - The overdue NCT 11-16 reaches the 20-session terminal state about 12-15, and YFOR 11-25 about 12-24.
+- **Housekeeping.** An untracked `gemini_filing_bench.py` from another session is in the clone. It was left alone and not staged.
+
 ## 2026-12-08 — Change: follow-ups to the 2026-12-05 audit (58310fd)
 
 - **Trigger alarm (issue #39, closed as a false alarm).** Two workflow bugs caused it:
