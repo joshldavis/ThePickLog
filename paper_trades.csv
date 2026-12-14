@@ -1532,3 +1532,13 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-12T10:18:23+00:00,manage,,,noop,,,,,nothing due
 2026-12-12T11:00:44+00:00,enter,,,noop,,,,,no new v0.3 picks today
 2026-12-13T11:00:49+00:00,enter,,,noop,,,,,no new v0.3 picks today
+2026-12-14T11:02:14+00:00,enter,e973ad62-b38a-4006-be5d-0195583d5c48,GMHS,entry_reject,44,,,,"HTTP 422: {""code"":42210000,""message"":""market order rejected due to trading halt on symbol: \""GMHS\"", please place a limit order instead""}"
+2026-12-14T11:02:14+00:00,enter,dcedcdff-8473-4310-aec4-64490658024e,GNLN,entry_submitted,109,,674e530d-37ab-49f1-b2e4-088b0728592b,pending_new,
+2026-12-14T11:02:14+00:00,enter,b8832377-ea5a-48de-9d5c-e9e1d477baeb,PASW,entry_submitted,172,,fc0934f7-8a3f-4317-9ad7-a69a97515230,pending_new,
+2026-12-14T11:02:14+00:00,enter,f44daa47-9f0f-4a82-b4c6-4626b9cdcbc1,XTLB,entry_submitted,113,,c73ce4d8-b7c5-41ce-b8d4-3a2a1cc7e43b,pending_new,
+2026-12-14T11:02:14+00:00,enter,96a9cf64-51e0-426d-82da-54290babe42f,GVH,entry_submitted,194,,b42a2e4f-940b-44f7-b5b8-1160416dd72c,pending_new,
+2026-12-14T11:02:14+00:00,enter,b93de2a2-4fb8-487c-a76d-92e3e67b2837,CABO,entry_submitted,52,,bf784b87-4d94-4c79-9884-f439fe93f576,pending_new,
+2026-12-14T11:02:14+00:00,enter,e3f6203f-f117-48d9-9f22-439052a00f7d,YAAS,entry_submitted,117,,ac2ade46-d9a5-4723-8caa-1525fecfec6b,pending_new,
+2026-12-14T11:02:14+00:00,enter,ef8e72b3-4fb2-452d-aa07-caed0d31438a,ELPW,entry_submitted,217,,556f84a6-2273-440c-bb00-1301047c2b7c,pending_new,
+2026-12-14T11:02:14+00:00,enter,2dfb9549-b7fb-4265-a297-0c6d84d0a47e,AUC,entry_submitted,35,,25c8a831-8af9-4b63-8e50-fb3a5e735743,pending_new,
+2026-12-14T11:02:14+00:00,enter,5927969f-f85d-4c17-bf72-61253303a9cc,ANNA,entry_submitted,83,,a1379540-6259-41cd-a9c4-1c1e11c400b0,pending_new,
