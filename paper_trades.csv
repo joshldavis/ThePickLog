@@ -1603,3 +1603,18 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-15T11:02:48+00:00,enter,490a39c7-8932-4555-b356-367f5e80621b,YTRA,entry_submitted,203,,17224905-9309-449d-b8a0-5f19f8eda953,pending_new,
 2026-12-15T11:02:48+00:00,enter,22596a9c-9dbf-429f-9325-7588a3424bf5,LIVE,entry_submitted,31,,3061120a-cc36-4433-ba37-709655f415a6,pending_new,
 2026-12-15T11:02:48+00:00,enter,df6aff85-5685-43af-a526-9582a2e6bcfe,LIMN,entry_submitted,39,,6da5dd80-f152-4306-8114-f2ff9f9de17b,pending_new,
+2026-12-15T14:49:16+00:00,manage,2edd6b00-7afe-4f8b-9f79-669308c39f21,EHGO,time_exit,,,,,session 6: no position left (target filled or entry never filled)
+2026-12-15T14:49:16+00:00,manage,3c8275e4-6cc6-4f1b-9312-57882fdb9447,JAGX,time_exit,21,,,,session 6 time exit
+2026-12-15T14:49:16+00:00,manage,a1bb7c0f-5289-44e9-8a07-79b64a0dba02,SPWR,time_exit,26,,,,session 6 time exit
+2026-12-15T14:49:16+00:00,manage,d76320c6-4165-4b15-8329-2bdf0f608988,SXTC,time_exit,10,,,,session 6 time exit
+2026-12-15T14:49:16+00:00,manage,fc91f5d3-0037-49bb-b036-1c662f62a079,ELPW,time_exit,,,,,session 6: no position left (target filled or entry never filled)
+2026-12-15T14:49:16+00:00,manage,ccfa5d1c-3119-432e-aba1-ff38ad5eec25,GUER,time_exit,,,,,session 6: no position left (target filled or entry never filled)
+2026-12-15T14:49:16+00:00,manage,75ffc9c1-b4c6-4632-a599-cbb783889a48,CHGA,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-15T14:49:16+00:00,manage,93c9c25b-d6dc-42ec-a7e5-fa5a97779b8c,WFF,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-15T14:49:16+00:00,manage,1387389b-dda7-42c3-bde1-b16c4f29797d,POAS,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-15T14:49:16+00:00,manage,07ca27d4-91d2-4f58-adec-cdf53d55e1bb,TWG,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-15T14:49:16+00:00,manage,5f1be315-94ae-4b38-9d05-445cb80508a4,UPLD,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-15T14:49:16+00:00,manage,17363127-f3fc-4c4a-bc4f-4b9c47af044b,MWG,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-15T14:49:16+00:00,manage,6c60a14a-8c28-4b5c-8393-ac040766748e,ICCM,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-15T14:49:16+00:00,manage,5a52c9d4-d656-4e0f-a7a3-f1940049b34e,XBP,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-15T14:49:16+00:00,manage,dcdb8eb2-6985-49c6-904c-47fcad898cef,PLYX,time_exit,,,,,session 5: no position left (target filled or entry never filled)
