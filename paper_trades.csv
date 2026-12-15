@@ -1593,3 +1593,13 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-15T10:58:48+00:00,arm,ef8e72b3-4fb2-452d-aa07-caed0d31438a,ELPW,entry_status,,,,expired,not filled yet — will retry next run
 2026-12-15T10:58:48+00:00,arm,2dfb9549-b7fb-4265-a297-0c6d84d0a47e,AUC,entry_status,,,,expired,not filled yet — will retry next run
 2026-12-15T10:58:48+00:00,arm,5927969f-f85d-4c17-bf72-61253303a9cc,ANNA,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-15T11:02:48+00:00,enter,641c2b7e-1c50-4824-9dc3-3fea6bde6061,ESYN,entry_submitted,79,,8333629c-a085-4ef4-b841-af6fef548a0f,pending_new,
+2026-12-15T11:02:48+00:00,enter,2145c36c-6523-4178-8a6c-f8446add7cde,GNLN,entry_submitted,106,,9332ac7d-2a50-4188-9c65-fd8bbbd00a85,pending_new,
+2026-12-15T11:02:48+00:00,enter,7c304a32-61bb-4401-889f-363a427586e1,MSAI,entry_submitted,53,,fe8cbb0a-858d-4f8e-92fb-f659235c412c,pending_new,
+2026-12-15T11:02:48+00:00,enter,ff3e3a5a-43a6-481e-a7c2-c9a157ac410d,PSQL,entry_submitted,32,,c19246c9-4d9f-42e8-a8e7-282810d395c0,pending_new,
+2026-12-15T11:02:48+00:00,enter,14cfe67b-a100-4e3c-8682-29fe025e23cf,DLHC,entry_submitted,114,,2ce02177-054f-4034-89cf-eecab81721cf,pending_new,
+2026-12-15T11:02:48+00:00,enter,f3a32196-f296-48bd-98b2-1e595167dab0,AERT,entry_submitted,25,,cfe58a75-d2f1-47b7-92d4-0a4f3763af18,pending_new,
+2026-12-15T11:02:48+00:00,enter,0d3fe928-cd59-452a-a2e0-7117894d63a6,DFSC,entry_submitted,36,,395943c0-2b2e-4be0-9bcd-2b1104fadb3f,pending_new,
+2026-12-15T11:02:48+00:00,enter,490a39c7-8932-4555-b356-367f5e80621b,YTRA,entry_submitted,203,,17224905-9309-449d-b8a0-5f19f8eda953,pending_new,
+2026-12-15T11:02:48+00:00,enter,22596a9c-9dbf-429f-9325-7588a3424bf5,LIVE,entry_submitted,31,,3061120a-cc36-4433-ba37-709655f415a6,pending_new,
+2026-12-15T11:02:48+00:00,enter,df6aff85-5685-43af-a526-9582a2e6bcfe,LIMN,entry_submitted,39,,6da5dd80-f152-4306-8114-f2ff9f9de17b,pending_new,
