@@ -60,12 +60,20 @@ jobs:
           ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: python paper_trader.py ${{ steps.mode.outputs.mode }}
+      - name: Locate check for H-SHORT1 (read-only, arm run only)
+        # 13:40 UTC on the entry day (around the open). Reads Alpaca's asset flags; places no order. Non-fatal.
+        if: steps.mode.outputs.mode == 'arm'
+        env:
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python locate_capture.py || echo "locate capture skipped (non-fatal)"
       - name: Commit event log
         run: |
           # Commit as the repo owner so Vercel authorizes the auto-deploy.
           git config user.name "joshldavis"
           git config user.email "davis1163@gmail.com"
           [ -f paper_trades.csv ] && git add paper_trades.csv || true
+          [ -f locate_log.csv ] && git add locate_log.csv || true
           if git diff --cached --quiet; then
             echo "No event-log changes to commit."
           else
