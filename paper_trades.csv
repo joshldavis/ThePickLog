@@ -1661,3 +1661,13 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-16T06:47:00+00:00,arm,490a39c7-8932-4555-b356-367f5e80621b,YTRA,entry_status,,,,expired,not filled yet — will retry next run
 2026-12-16T06:47:00+00:00,arm,22596a9c-9dbf-429f-9325-7588a3424bf5,LIVE,entry_status,,,,expired,not filled yet — will retry next run
 2026-12-16T06:47:00+00:00,arm,df6aff85-5685-43af-a526-9582a2e6bcfe,LIMN,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T08:59:35+00:00,manage,a0e178d7-5df1-4584-a514-e3b7f972c81d,MYND,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-16T08:59:35+00:00,manage,26beb64b-14d7-41a8-9243-ea55d62159ad,SPWR,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-16T08:59:35+00:00,manage,ff7d7034-cb8c-4e8a-a8f3-589277f3d78f,CRE,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-16T08:59:35+00:00,manage,89424430-2ef2-41fb-bd0f-1b99104b9556,MYSE,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-16T08:59:35+00:00,manage,dc283d2b-eca0-41e7-966f-225b18d4bddc,MWG,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-16T08:59:35+00:00,manage,8c410f1b-4179-43cd-b6f8-a39c887f4dd1,NTHI,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-16T08:59:35+00:00,manage,417ce521-85ea-4417-93a4-10358be2e39e,ENLV,time_exit,235,,,,"session 5 time exit | close error: HTTP 403: {""available"":""0"",""code"":40310000,""existing_qty"":""235"",""held_for_orders"":""235"",""message"":""insufficient qty available for order (requested: 235, available: 0)"",""symbol"":""ENLV""}"
+2026-12-16T08:59:35+00:00,manage,a4b7a447-051f-4e2d-beef-8c8afca766e1,LANV,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-16T08:59:35+00:00,manage,1069330a-7c69-4a08-9a84-2f576b99ccea,CIGL,time_exit,37,,,,session 5 time exit
+2026-12-16T08:59:35+00:00,manage,4e570a20-e56d-423e-8dba-ae1f6140beb1,DTSS,tp_filled,203,1.23,,,
