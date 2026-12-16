@@ -1681,3 +1681,47 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-16T11:02:06+00:00,enter,4abacdee-c155-4438-bdd6-12f740c76d78,RNTZ,entry_submitted,55,,103a23dc-4bf6-4c56-9cfa-3b831a22486c,pending_new,
 2026-12-16T11:02:06+00:00,enter,46667efb-3fbb-4451-89fe-c157c5b4d9ff,SPWH,entry_submitted,74,,96b504d0-4d84-4806-adb3-be1a36981797,pending_new,
 2026-12-16T11:02:06+00:00,enter,1655e23f-8bd5-4611-b734-e924237a290f,SMHI,entry_submitted,21,,9e8b6590-7ee4-4548-8513-7794bc7aa56f,pending_new,
+2026-12-16T21:55:14+00:00,arm,0a66fe0c-9849-4e6d-851c-32169656901e,BLIN,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,f7165f36-cc00-49f7-95e5-63d3cd455594,CETY,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,dfc585ca-cd3a-4b61-b67e-f52ef9abfe9f,FEBO,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,babc0aa0-de3c-4afc-b99c-f9707957ff59,AXG,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,0ff3eeb5-d7b6-4e4b-8a4c-e73bf49f95c9,XHG,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,50ca23b2-a747-4bd7-bc78-f13fff378553,RENX,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,3d4c10fd-8fed-49d6-9d6b-b673fa796cad,BNKK,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,0a1689da-8985-41b5-abe9-ac3a259fdba7,NUS,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,272b575c-8bb6-4d95-9415-590f5c3c04d7,JUNS,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,5ff6e5b3-458e-4cfa-a2b3-85089856139e,NXL,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,b9e763b0-cd9e-4aa7-86f2-1cddaddff60e,PDC,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,6941af09-7e0f-4cb7-bb27-fbf73e8687fb,YDKG,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,41ba190b-04b1-41c2-a5f4-09b8be99e9b9,YSXT,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,1c86fc83-3c94-4f0e-88a0-0ffacebb1835,LICN,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,d8d8144b-e37a-4648-9ba8-e52517398642,CNEY,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,54adfe51-a6f1-4f27-8a1c-65ce0e0ed0eb,AURE,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,dcedcdff-8473-4310-aec4-64490658024e,GNLN,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,b8832377-ea5a-48de-9d5c-e9e1d477baeb,PASW,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,f44daa47-9f0f-4a82-b4c6-4626b9cdcbc1,XTLB,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,96a9cf64-51e0-426d-82da-54290babe42f,GVH,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,b93de2a2-4fb8-487c-a76d-92e3e67b2837,CABO,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,e3f6203f-f117-48d9-9f22-439052a00f7d,YAAS,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,ef8e72b3-4fb2-452d-aa07-caed0d31438a,ELPW,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,2dfb9549-b7fb-4265-a297-0c6d84d0a47e,AUC,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,5927969f-f85d-4c17-bf72-61253303a9cc,ANNA,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,641c2b7e-1c50-4824-9dc3-3fea6bde6061,ESYN,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,2145c36c-6523-4178-8a6c-f8446add7cde,GNLN,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,7c304a32-61bb-4401-889f-363a427586e1,MSAI,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,ff3e3a5a-43a6-481e-a7c2-c9a157ac410d,PSQL,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,14cfe67b-a100-4e3c-8682-29fe025e23cf,DLHC,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,0d3fe928-cd59-452a-a2e0-7117894d63a6,DFSC,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,490a39c7-8932-4555-b356-367f5e80621b,YTRA,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,22596a9c-9dbf-429f-9325-7588a3424bf5,LIVE,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,df6aff85-5685-43af-a526-9582a2e6bcfe,LIMN,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,9b6de4a2-6510-4fdf-8559-07bd5d30f1c4,NWGL,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,0c6e4b3c-cf4a-4bb9-b40f-3a6a6ba5bbe9,PPCB,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,28e00707-e0d5-4456-83d1-1cecd8f49d4c,YAAS,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,b3ffde7f-5706-4d3b-a65a-f8fa53946242,TRUG,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,6aa82bf6-407c-4b57-b0cb-d325390dc742,ATPC,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,919f7a32-e4b6-4c5e-a0af-104ca2a5f633,KYNB,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,5a4ece1c-301a-4e13-9f0c-c6d3f43f98c6,SVRE,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,4abacdee-c155-4438-bdd6-12f740c76d78,RNTZ,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,46667efb-3fbb-4451-89fe-c157c5b4d9ff,SPWH,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-16T21:55:14+00:00,arm,1655e23f-8bd5-4611-b734-e924237a290f,SMHI,entry_status,,,,expired,not filled yet — will retry next run
