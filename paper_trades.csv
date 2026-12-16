@@ -1671,3 +1671,13 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-16T08:59:35+00:00,manage,a4b7a447-051f-4e2d-beef-8c8afca766e1,LANV,time_exit,,,,,session 5: no position left (target filled or entry never filled)
 2026-12-16T08:59:35+00:00,manage,1069330a-7c69-4a08-9a84-2f576b99ccea,CIGL,time_exit,37,,,,session 5 time exit
 2026-12-16T08:59:35+00:00,manage,4e570a20-e56d-423e-8dba-ae1f6140beb1,DTSS,tp_filled,203,1.23,,,
+2026-12-16T11:02:06+00:00,enter,9b6de4a2-6510-4fdf-8559-07bd5d30f1c4,NWGL,entry_submitted,54,,a943a271-9512-47a2-b45e-5cdb2d033ef8,pending_new,
+2026-12-16T11:02:06+00:00,enter,0c6e4b3c-cf4a-4bb9-b40f-3a6a6ba5bbe9,PPCB,entry_submitted,63,,9fc25348-7155-4706-8bc3-4e138d4b274c,pending_new,
+2026-12-16T11:02:06+00:00,enter,28e00707-e0d5-4456-83d1-1cecd8f49d4c,YAAS,entry_submitted,50,,9a141e08-019e-4420-8543-2cd1b1e89f54,pending_new,
+2026-12-16T11:02:06+00:00,enter,b3ffde7f-5706-4d3b-a65a-f8fa53946242,TRUG,entry_submitted,270,,6ff05c10-4b2f-4546-97e6-169b767d188b,pending_new,
+2026-12-16T11:02:06+00:00,enter,6aa82bf6-407c-4b57-b0cb-d325390dc742,ATPC,entry_submitted,130,,66dc9c84-36f2-4aca-98f6-516b067e4b9c,pending_new,
+2026-12-16T11:02:06+00:00,enter,919f7a32-e4b6-4c5e-a0af-104ca2a5f633,KYNB,entry_submitted,76,,73b9a6fa-33c0-4a24-9154-9d1b2f891a14,pending_new,
+2026-12-16T11:02:06+00:00,enter,5a4ece1c-301a-4e13-9f0c-c6d3f43f98c6,SVRE,entry_submitted,246,,91b5b6cf-b3c6-46d4-9198-43e26c2f48a4,pending_new,
+2026-12-16T11:02:06+00:00,enter,4abacdee-c155-4438-bdd6-12f740c76d78,RNTZ,entry_submitted,55,,103a23dc-4bf6-4c56-9cfa-3b831a22486c,pending_new,
+2026-12-16T11:02:06+00:00,enter,46667efb-3fbb-4451-89fe-c157c5b4d9ff,SPWH,entry_submitted,74,,96b504d0-4d84-4806-adb3-be1a36981797,pending_new,
+2026-12-16T11:02:06+00:00,enter,1655e23f-8bd5-4611-b734-e924237a290f,SMHI,entry_submitted,21,,9e8b6590-7ee4-4548-8513-7794bc7aa56f,pending_new,
