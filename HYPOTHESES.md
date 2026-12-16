@@ -1761,3 +1761,65 @@ SHA-256 of the prices used), so every published number can be re-derived.
 **Known limits, stated now.** In-sample by definition; only three funds, all of which survived to
 today; the 2022 drawdown and the 2023–2026 rally weigh heavily in a short history; Yahoo data errors;
 the rebalancing and tax simplifications above.
+
+## Amendment to batch #5 — H-SHORT1 gets its evaluator, a borrow rate and one look, 2026-12-16
+
+**What was wrong.** H-SHORT1 was registered on 2026-07-29 with a frozen rule and a pass bar, and
+`ROADMAP.md` lists it as accruing, but no code in this repository ever scored it. Nothing was
+reported, so no short-side number has ever been published or, to our knowledge, computed. The
+owner chose on 2026-12-16 to have it scored.
+
+**Written before any short-side number existed.** `short_eval.py` was written and selftested on
+synthetic rows only. When this amendment was committed it had never been run on `picks.csv`,
+`outcomes.csv` or `paths.csv`; the commit order on the branch is the proof. One fact was already
+public and is disclosed rather than hidden: the long-side record shows these names falling over
+five sessions (median 5-day net about −7% in `reports/LATEST.md`). That is the motivation the
+registration itself states. What was never seen is the short-side result after the stop, the
+gap-throughs, the haircut and borrow, which is what the test is about.
+
+**The frozen rule is unchanged.** Cohort, entry, exit, the −25% adverse stop, the 2% haircut,
+the pass criteria and the "research measurement only, no short placed anywhere" scope stand as
+registered. This amendment fixes only what the registration left open:
+
+- **Borrow rate.** The registration says "a disclosed annualized rate" and never named one.
+  Primary: **100% per year**, accrued per session held at 100/252 pp a session (entry session
+  through cover session, 1 to 6 sessions; about 2.4 pp on a full hold). It is a round planning
+  figure, not an estimate of what these names cost to borrow, which is not observable on the
+  project's free data. Sensitivity rows at 25%, 200% and 500% are reported beside the verdict
+  and cannot change it.
+- **Window.** Bar 0 open to bar 5 close, the same 6-bar window as the long-side
+  `ret_open_5dclose_net`, so the two read on the same sessions.
+- **Stop fills.** On bar 0 the stop fills at the level. On bars 1–5 a bar that opens at or
+  above the level fills at its open, so a gap through the stop is charged in full. Otherwise a
+  bar whose high reaches the level fills at the level. The rule has no target, so the "stop
+  fills first" convention has nothing to rank against.
+- **Which picks.** v0.3-yf, trading date after 2026-07-29, logged before their own session's
+  open (`market_time.split_timely`), not VOID. A pick missing any of its six bars, or holding a
+  non-finite bar, is not graded and is counted on the report, because a halt or delisting can
+  cut either way for a short.
+- **Direction stability.** On each of the last 3 Saturdays up to the read, rows graded by that
+  date must show mean, trimmed mean and median all positive (the same three statistics as the
+  pass bar).
+- **Locate feasibility.** The registration requires a stated rate and nothing recorded one.
+  `locate_capture.py` now logs, once per v0.3 pick on its trading date, Alpaca's own
+  `tradable`, `shortable` and `easy_to_borrow` flags, read-only from the paper endpoint during
+  the paper-trader arm run (13:40 UTC). These are one broker's flags, not a street-wide locate,
+  and they carry no fee. The log is forward-only from merge, so the rate describes later picks
+  than most of the return sample; that mismatch is disclosed on the report. The rule asks only
+  that the rate be stated, so it is reported, not thresholded. A read with no locate rows is
+  INSUFFICIENT DATA.
+- **One look.** Before **2027-03-31** the report (`reports/short-fade-LATEST.md`) shows counts
+  only. At the first weekly run on or after that date, the verdict is computed once, appended to
+  `experiments/H-SHORT1-verdict.csv`, and only ever read back from there. Outcomes: CLEARS THE
+  BAR (every registered criterion met), SIGNIFICANTLY NEGATIVE (the ticker-clustered 95% CI of
+  the mean is below zero), NOT ESTABLISHED (neither), INSUFFICIENT DATA (fewer than 30 graded
+  trades, or no locate rows).
+
+**Planning note.** By the look there should be well over a thousand graded trades, so sample
+size is not the constraint. The right tail is: the registration's own worst case is a short that
+lost 665% over five sessions, and one such name can move a mean by points. That is why the bar
+requires the trimmed mean and median as well as the mean, and why the stop and the gap-through
+fill matter more than n.
+
+**Also found, not fixed here.** H-STR3 (registered the same day) has no evaluator either. It is
+a structural diagnostic, not a trading claim, and is left for a separate change.
