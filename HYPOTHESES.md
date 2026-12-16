@@ -1823,3 +1823,85 @@ fill matter more than n.
 
 **Also found, not fixed here.** H-STR3 (registered the same day) has no evaluator either. It is
 a structural diagnostic, not a trading claim, and is left for a separate change.
+
+## Power note on Experiments 04 and 05, 2026-12-16 (reporting only; nothing changes)
+
+Written so the 2027 reads are not taken for more than they are. Using the registrations' own
+1999–2026 figures: Experiment 04's turn-of-month effect has t = 1.41 on QQQ over about 330
+monthly cycles, so at its 12-cycle floor the expected test statistic is about 0.27 and the
+chance of detecting an effect of that size is about 5%. Reaching 80% power would take about
+1,300 cycles (over a century), or about 440 cycles (about 36 years) at SPY's t = 2.43.
+Experiment 05's overnight gap has t = 2.71 over about 27 years; at its 20-week floor the
+chance of detecting it is also about 5%, and 80% power would take about 29 years. Both forward
+tests stay as registered and will report their one look on their dates. A null at either date
+means the test could not see an effect of the historical size, not that the effect is absent.
+Experiment 15 below is the test that can answer.
+
+## Registration batch #14 — EXPERIMENT 15, the two calendar claims on markets never looked at, frozen on merge
+
+**What this is.** A one-run test of the two calendar claims behind Experiments 04 and 05 on
+national markets this project has never fetched or inspected. It uses past prices, so it is a
+**replication on untouched data**, not a forward test: the labels are REPLICATES, DOES NOT
+REPLICATE and REVERSES, never the forward-test verdict words. It does not change, extend or stand
+in for Experiments 04 and 05. The owner chose it on 2026-12-16.
+
+**Why it can count for something.** The 25-test calendar sweep that produced Experiments 04 and
+05 used QQQ and SPY only. No file in this repository has ever held a price for any market
+below. This text, `backtest_exp15.py`, `universes/exp15-markets.csv` and the workflow were
+committed before the script had ever fetched a price, and the workflow runs only by hand, so the
+plan is merged before the one run (the commit order is the proof). **Untouched by this project
+is not untouched by the literature:** turn-of-month returns outside the US were studied by
+McConnell and Xu (2008, Financial Analysts Journal) on data through 2005. The window here starts
+in 2006 so that it does not overlap that sample. No published per-country result was consulted
+in choosing the markets, which are simply the main index of each of 15 developed and large
+emerging markets.
+
+**Claims.**
+- **15A, turn-of-month.** On each market's own trading calendar, the mean close-to-close return
+  on the last 4 plus first 3 trading days of each month exceeds the mean on that cycle's other
+  sessions. Per market and cycle, d = mean(turn-of-month returns) − mean(other returns), where a
+  cycle runs from the session after one turn-of-month window through the end of the next.
+  Only complete windows count; each series' first and last months are dropped. 15 national
+  indices (index closes are reliable; dividends are excluded from both arms).
+- **15B, overnight beats intraday.** Per session, (open ÷ previous close − 1) − (close ÷ open − 1).
+  11 home-listed index ETFs, not the indices: an index's own opening level is often built from
+  stale previous closes of stocks that have not traded yet, which would bias the overnight leg
+  toward zero. Quality gate, fixed now: a session is dropped if any price is missing or not
+  positive, the open lies outside the day's range, volume is zero, or the open equals the
+  previous close exactly; a market-year with more than 5% of sessions dropped is removed whole.
+- **Universe.** `universes/exp15-markets.csv`, frozen. A symbol Yahoo does not serve, or that
+  leaves no sessions after the gate, is dropped and listed in `markets.csv`, never replaced.
+
+**Window and data.** Sessions 2006-01-03 to 2025-12-31. Yahoo daily bars via yfinance 1.7.0,
+`auto_adjust=False`, fetched once in GitHub Actions. Free; nothing on Vercel.
+
+**Statistics, per claim.** Primary: the pooled mean over all market-cycles (15A) or
+market-sessions (15B), with a cluster-robust standard error (CR1) clustered on the calendar
+unit that all markets share: the cycle's month for 15A, the ISO week for 15B, because a global
+shock hits every market in the same week. Two claims, Bonferroni: each is judged on its
+**97.5%** interval. Also reported, never deciding: each market's own mean, the two halves
+(2006–2015, 2016–2025), and the same mean with the standard error clustered by market.
+
+**Labels (fixed now).**
+1. **REPLICATES:** the 97.5% interval is above zero, more than half of markets have a positive
+   own mean, and both halves' pooled means are positive.
+2. **REVERSES:** the 97.5% interval is below zero.
+3. **DOES NOT REPLICATE:** neither.
+
+**Power (assumptions stated; the run reports what it finds).** Taking the US effect sizes as the
+benchmark (per-cycle signal-to-noise 1.41/√330 for QQQ, 2.43/√330 for SPY; per-week 2.71/√1,400
+for overnight) and assuming a same-period correlation between markets of 0.3 to 0.6:
+- 15A at a QQQ-sized effect: power about 23% to 42%. At an SPY-sized effect: about 64% to 90%.
+- 15B at the US overnight effect: about 75% to 95%.
+So 15B should give a clear answer if the effect is real at anything like US size. 15A gives a
+clear answer only if the effect is SPY-sized or larger; a DOES NOT REPLICATE on 15A rules out
+only large effects, and that is said now rather than after.
+
+**Scope limits.** A label describes these markets over 2006–2025. A REPLICATES on 15B is an
+attribution finding, as Experiment 05's is: it is not a tradeable strategy (capturing the
+overnight leg costs a round trip every session, and the NightShares funds that tried closed in
+2023). Nothing here is advice and no trade is executed.
+
+**Outputs** (written once to `backtests/exp15-history/`): `summary.csv`, `by_market.csv`,
+`markets.csv` (what was used, dropped, and which years the gate removed). The workflow refuses a
+second run once `summary.csv` exists.

@@ -1,0 +1,50 @@
+# Experiment 15 — the two calendar claims on markets this project never looked at.
+# Plan fixed in HYPOTHESES.md ("Registration batch #14 — EXPERIMENT 15"), committed before this
+# workflow or backtest_exp15.py had ever fetched a price. Runs ONLY by hand (workflow_dispatch):
+# opening or updating a pull request cannot run it, so the plan is merged before the one run.
+# Runs on GitHub's servers because Yahoo is only reachable from here. Free; nothing on Vercel.
+name: EXP15 calendar claims on new markets (one run)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backtest-exp15-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      BRANCH: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refuse a second run (the first run's outputs stand)
+        run: |
+          if [ -f backtests/exp15-history/summary.csv ]; then
+            echo "::error::backtests/exp15-history/summary.csv exists; Experiment 15 has had its one run"; exit 1
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps (same pins as the other workflows)
+        run: pip install "yfinance==1.7.0" "pandas==3.0.6" "numpy==2.4.6"
+      - name: Selftest
+        run: python backtest_exp15.py selftest
+      - name: Run 2006-2025
+        run: python backtest_exp15.py run
+      - name: Commit outputs
+        run: |
+          git config user.name "joshldavis"
+          git config user.email "davis1163@gmail.com"
+          git add backtests/exp15-history
+          if git diff --cached --quiet; then echo "no outputs"; exit 0; fi
+          git commit -m "backtest: EXP15 one run outputs $(date -u +%F)"
+          for i in 1 2 3; do
+            git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH" && break
+            echo "push attempt $i failed; retrying"; sleep 5
+          done

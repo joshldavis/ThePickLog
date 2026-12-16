@@ -1,0 +1,27 @@
+claim,market,symbol,what
+15A,UK,^FTSE,FTSE 100 index
+15A,Germany,^GDAXI,DAX index
+15A,France,^FCHI,CAC 40 index
+15A,Netherlands,^AEX,AEX index
+15A,Spain,^IBEX,IBEX 35 index
+15A,Switzerland,^SSMI,SMI index
+15A,Japan,^N225,Nikkei 225 index
+15A,Hong Kong,^HSI,Hang Seng index
+15A,Australia,^AXJO,S&P/ASX 200 index
+15A,Canada,^GSPTSE,S&P/TSX Composite index
+15A,South Korea,^KS11,KOSPI index
+15A,Taiwan,^TWII,TAIEX index
+15A,India,^BSESN,BSE Sensex index
+15A,Brazil,^BVSP,Ibovespa index
+15A,Mexico,^MXX,IPC index
+15B,UK,ISF.L,iShares Core FTSE 100 (London)
+15B,Germany,EXS1.DE,iShares Core DAX (Xetra)
+15B,Netherlands,IAEX.AS,iShares AEX (Amsterdam)
+15B,Switzerland,CSSMI.SW,iShares SMI (SIX)
+15B,Japan,1321.T,Nikkei 225 ETF (Tokyo)
+15B,Hong Kong,2800.HK,Tracker Fund of Hong Kong
+15B,Australia,STW.AX,SPDR S&P/ASX 200 (ASX)
+15B,Canada,XIU.TO,iShares S&P/TSX 60 (Toronto)
+15B,South Korea,069500.KS,KODEX 200 (Seoul)
+15B,Taiwan,0050.TW,Yuanta Taiwan 50 (Taipei)
+15B,India,NIFTYBEES.NS,Nifty 50 ETF (NSE)
