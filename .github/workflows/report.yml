@@ -37,6 +37,9 @@ jobs:
         run: pip install "yfinance==1.7.0" "pandas==3.0.6" "numpy==2.4.6"   # pinned 2026-10-07 (versions CI ran through Sept–Oct)
       - name: Run exit-rule study (daily-resolution, in-sample)
         run: python exit_sim.py || true   # network/data hiccup must not block the report commit
+      - name: H-SHORT1 short-side fade (counts only until the 2027-03-31 look)
+        # stdlib only; selftest first so a broken evaluator can never write a verdict
+        run: python short_eval.py selftest && python short_eval.py || echo "H-SHORT1 evaluator skipped (non-fatal)"
       - name: Seal integrity ledger (tamper-evident hash chain)
         # Weekly seal of the forward log; chained to the daily seals. Non-fatal.
         run: python log_integrity.py --event=report || echo "integrity seal skipped (non-fatal)"
@@ -48,6 +51,7 @@ jobs:
           git config user.email "davis1163@gmail.com"
           git add reports/ leaderboard.json
           [ -f hypotheses/snapshots.json ] && git add hypotheses/snapshots.json || true
+          [ -f experiments/H-SHORT1-verdict.csv ] && git add experiments/H-SHORT1-verdict.csv || true
           [ -f integrity_ledger.csv ] && git add integrity_ledger.csv || true
           if git diff --cached --quiet; then
             echo "No report changes."
