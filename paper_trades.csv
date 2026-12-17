@@ -1725,3 +1725,13 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-16T21:55:14+00:00,arm,4abacdee-c155-4438-bdd6-12f740c76d78,RNTZ,entry_status,,,,expired,not filled yet — will retry next run
 2026-12-16T21:55:14+00:00,arm,46667efb-3fbb-4451-89fe-c157c5b4d9ff,SPWH,entry_status,,,,expired,not filled yet — will retry next run
 2026-12-16T21:55:14+00:00,arm,1655e23f-8bd5-4611-b734-e924237a290f,SMHI,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-17T01:05:59+00:00,manage,2e7667b0-2dcb-49e7-814f-e081f1e3b1a3,MOBX,time_exit,111,,,,"session 5 time exit | close error: HTTP 403: {""available"":""0"",""code"":40310000,""existing_qty"":""111"",""held_for_orders"":""111"",""message"":""insufficient qty available for order (requested: 111, available: 0)"",""symbol"":""MOBX""}"
+2026-12-17T01:05:59+00:00,manage,4e570a20-e56d-423e-8dba-ae1f6140beb1,DTSS,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-17T01:05:59+00:00,manage,0a66fe0c-9849-4e6d-851c-32169656901e,BLIN,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-17T01:05:59+00:00,manage,f7165f36-cc00-49f7-95e5-63d3cd455594,CETY,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-17T01:05:59+00:00,manage,dfc585ca-cd3a-4b61-b67e-f52ef9abfe9f,FEBO,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-17T01:05:59+00:00,manage,babc0aa0-de3c-4afc-b99c-f9707957ff59,AXG,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-17T01:05:59+00:00,manage,0ff3eeb5-d7b6-4e4b-8a4c-e73bf49f95c9,XHG,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-17T01:05:59+00:00,manage,50ca23b2-a747-4bd7-bc78-f13fff378553,RENX,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-17T01:05:59+00:00,manage,3d4c10fd-8fed-49d6-9d6b-b673fa796cad,BNKK,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-17T01:05:59+00:00,manage,0a1689da-8985-41b5-abe9-ac3a259fdba7,NUS,time_exit,,,,,session 5: no position left (target filled or entry never filled)
