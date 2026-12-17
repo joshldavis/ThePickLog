@@ -1905,3 +1905,11 @@ overnight leg costs a round trip every session, and the NightShares funds that t
 **Outputs** (written once to `backtests/exp15-history/`): `summary.csv`, `by_market.csv`,
 `markets.csv` (what was used, dropped, and which years the gate removed). The workflow refuses a
 second run once `summary.csv` exists.
+
+### EXPERIMENT 15 RESULT — one run 2026-12-17, labels computed once
+
+15A turn-of-month: **DOES NOT REPLICATE** (+0.057 pp, 97.5% interval [−0.016, +0.130], 15/15 markets
+positive, nothing in 2016–2025). 15B overnight: **REPLICATES** (+0.152 pp, [+0.122, +0.183], 10/10
+markets positive). India's ETF shows +1.40 pp a session, very likely bad data the gate missed; it
+carries about 69% of the pooled 15B figure, and the other nine markets average about +0.05 pp. The
+labels stand; nothing was re-run. Full write-up: `RESULT-EXP15.md`.
