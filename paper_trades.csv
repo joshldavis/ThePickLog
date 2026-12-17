@@ -1791,3 +1791,4 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-17T18:37:58+00:00,arm,8504b7e5-24ab-4d74-801f-c1d8fa79aace,TMCR,entry_status,,,,expired,not filled yet — will retry next run
 2026-12-17T18:37:58+00:00,arm,c31584ca-9e9e-45c3-8378-1073fd5a971a,LIDR,entry_status,,,,expired,not filled yet — will retry next run
 2026-12-17T18:37:58+00:00,arm,fa352158-f926-4faf-8ba9-0050e4ccbcf0,CANG,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-17T23:06:02+00:00,manage,,,noop,,,,,nothing due
