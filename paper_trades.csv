@@ -1792,3 +1792,13 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-17T18:37:58+00:00,arm,c31584ca-9e9e-45c3-8378-1073fd5a971a,LIDR,entry_status,,,,expired,not filled yet — will retry next run
 2026-12-17T18:37:58+00:00,arm,fa352158-f926-4faf-8ba9-0050e4ccbcf0,CANG,entry_status,,,,expired,not filled yet — will retry next run
 2026-12-17T23:06:02+00:00,manage,,,noop,,,,,nothing due
+2026-12-18T11:02:12+00:00,enter,2ea5d91b-7991-469d-a13c-f9fe9eff2e69,VBIO,entry_submitted,116,,36c203b5-1b26-4627-985e-3fa48da82bc3,pending_new,
+2026-12-18T11:02:12+00:00,enter,66ab73cd-c743-4b31-8651-1a52f74f1cd2,XPON,entry_submitted,131,,84691610-0bd5-4b09-b420-c03f679af53e,pending_new,
+2026-12-18T11:02:12+00:00,enter,f9e31aba-2c54-4bb7-b961-20b3efdae4b4,EUDA,entry_submitted,95,,43548fee-763f-4d89-8ea8-3226edee99d9,pending_new,
+2026-12-18T11:02:12+00:00,enter,63edcdaf-6bfe-48be-946c-72eaa4e86aae,STG,entry_submitted,110,,4afa4d93-d0b3-4a83-bb99-1c62e56c4fd3,pending_new,
+2026-12-18T11:02:12+00:00,enter,cb3bd03a-f66f-45ce-b06a-daf025e43278,MLGO,entry_reject,82,,,,"HTTP 422: {""code"":42210000,""message"":""asset \""MLGO\"" is not tradable""}"
+2026-12-18T11:02:12+00:00,enter,e2bd79fc-eca8-418c-905b-183edd855324,DLHC,entry_submitted,99,,8b404f03-eac8-4ab9-8fc1-44e4e0a12b07,pending_new,
+2026-12-18T11:02:12+00:00,enter,1df5c5ff-99bd-4adc-b066-b95b41386ff1,BNKK,entry_submitted,172,,169a2b29-91e6-45f9-9b1f-96d8b7473524,pending_new,
+2026-12-18T11:02:12+00:00,enter,cf547ec8-ed20-4823-8d81-5f820d26d691,NHTC,entry_submitted,370,,58b9b03c-bcc9-4e68-aa1b-0a0307ee95b7,pending_new,
+2026-12-18T11:02:12+00:00,enter,ce9d88bf-01b4-4d98-a154-5f8d5bab50f9,SKIL,entry_submitted,37,,919468b6-61de-415b-83a9-6cddd9ef37b7,pending_new,
+2026-12-18T11:02:12+00:00,enter,535b0969-fc27-4949-9d0e-45458823ff14,WIMI,entry_reject,91,,,,"HTTP 422: {""code"":42210000,""message"":""asset \""WIMI\"" is not tradable""}"
