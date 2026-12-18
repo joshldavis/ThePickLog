@@ -1,4 +1,4 @@
-# ThePickLog — Experiment 14, income funds vs QQQ at matched risk · 2026-12-17
+# ThePickLog — Experiment 14, income funds vs QQQ at matched risk · 2026-12-18
 
 Registered in HYPOTHESES.md (batch #13), frozen 2026-12-10 by the merge of PR #40. Each week a fund's total return (distributions reinvested) is compared with `beta × QQQ + (1 − beta) × BIL`, beta measured from the previous 104 weeks. Only weeks that start after the freeze count. **Win rate is reported only at the verdict and is never a criterion.**
 
