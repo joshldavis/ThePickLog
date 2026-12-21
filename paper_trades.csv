@@ -1868,3 +1868,13 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-18T23:06:29+00:00,manage,f3a32196-f296-48bd-98b2-1e595167dab0,AERT,tp_filled,25,8.8,,,
 2026-12-19T11:00:48+00:00,enter,,,noop,,,,,no new v0.3 picks today
 2026-12-20T11:00:47+00:00,enter,,,noop,,,,,no new v0.3 picks today
+2026-12-21T11:02:05+00:00,enter,28f4c681-a1f2-4e4e-a182-2c4883d03eac,SXTC,entry_reject,317,,,,"HTTP 422: {""code"":42210000,""message"":""market order rejected due to trading halt on symbol: \""SXTC\"", please place a limit order instead""}"
+2026-12-21T11:02:05+00:00,enter,a2093f22-3a79-4aee-a731-c5466e438c0d,TRNR,entry_reject,115,,,,"HTTP 422: {""code"":42210000,""message"":""market order rejected due to trading halt on symbol: \""TRNR\"", please place a limit order instead""}"
+2026-12-21T11:02:05+00:00,enter,c2ab52a1-7385-4a66-8709-b63498d68faf,MTEK,entry_reject,121,,,,"HTTP 422: {""code"":42210000,""message"":""market order rejected due to trading halt on symbol: \""MTEK\"", please place a limit order instead""}"
+2026-12-21T11:02:05+00:00,enter,3e4d281e-9f8b-4fb5-8850-0522af40b180,APVO,entry_reject,81,,,,"HTTP 422: {""code"":42210000,""message"":""market order rejected due to trading halt on symbol: \""APVO\"", please place a limit order instead""}"
+2026-12-21T11:02:05+00:00,enter,ee0a4a43-a7b4-4ded-9aff-d4a6c4f8a4d4,JUNS,entry_submitted,111,,4db18ad4-d44d-433d-bff0-fa3e0c539d60,pending_new,
+2026-12-21T11:02:05+00:00,enter,39bb1505-acbe-4b28-94f6-45fb805940ab,BDRX,entry_submitted,119,,96f0537b-8442-4bb7-9ee1-ff0ead08e7ed,pending_new,
+2026-12-21T11:02:05+00:00,enter,0f69fae9-d24d-4e37-99f9-d91875c250aa,BGLC,entry_submitted,207,,af3940a3-5bc2-431e-9cd0-b3b200ba2140,pending_new,
+2026-12-21T11:02:05+00:00,enter,a5b60896-31ac-4223-92b1-e3c4bd27c507,TKLF,entry_submitted,102,,8c2a89dd-ef7b-4584-851a-28763e375902,pending_new,
+2026-12-21T11:02:05+00:00,enter,1dd24d13-370d-4791-ac3f-5151407dc16c,CGTL,entry_submitted,110,,efcd5fdc-4e7d-4613-8671-fdcaff734dad,pending_new,
+2026-12-21T11:02:05+00:00,enter,66791059-5085-42dc-aa67-8b083c824ee2,WFF,entry_submitted,317,,49a450b8-379f-4dd9-a061-2ce224fb3456,pending_new,
