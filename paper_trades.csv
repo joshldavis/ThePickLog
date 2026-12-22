@@ -2002,3 +2002,4 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-22T20:00:46+00:00,arm,e8a604a8-b0f0-4173-9f2a-8ba674a54bdd,DOGZ,entry_status,,,,expired,not filled yet — will retry next run
 2026-12-22T20:00:46+00:00,arm,19ef515a-0022-4e0f-9b30-3f9acf3addae,MODD,entry_status,,,,expired,not filled yet — will retry next run
 2026-12-22T20:00:46+00:00,arm,556f46b7-f39b-4b7c-a80a-df38d7b29f96,CSAI,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-22T23:57:55+00:00,manage,,,noop,,,,,nothing due
