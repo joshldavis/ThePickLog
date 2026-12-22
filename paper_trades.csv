@@ -1930,3 +1930,22 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-21T21:50:24+00:00,arm,a5b60896-31ac-4223-92b1-e3c4bd27c507,TKLF,tp_submitted,102,2.35,a12bfcdb-0d7a-4150-aa6e-fc5c6ed3ab6d,accepted,entry fill 2.14
 2026-12-21T21:50:24+00:00,arm,1dd24d13-370d-4791-ac3f-5151407dc16c,CGTL,entry_status,,,,expired,not filled yet — will retry next run
 2026-12-21T21:50:24+00:00,arm,66791059-5085-42dc-aa67-8b083c824ee2,WFF,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-22T01:53:07+00:00,manage,dcedcdff-8473-4310-aec4-64490658024e,GNLN,time_exit,,,,,session 6: no position left (target filled or entry never filled)
+2026-12-22T01:53:07+00:00,manage,b8832377-ea5a-48de-9d5c-e9e1d477baeb,PASW,time_exit,,,,,session 6: no position left (target filled or entry never filled)
+2026-12-22T01:53:07+00:00,manage,f44daa47-9f0f-4a82-b4c6-4626b9cdcbc1,XTLB,time_exit,,,,,session 6: no position left (target filled or entry never filled)
+2026-12-22T01:53:07+00:00,manage,96a9cf64-51e0-426d-82da-54290babe42f,GVH,time_exit,,,,,session 6: no position left (target filled or entry never filled)
+2026-12-22T01:53:07+00:00,manage,b93de2a2-4fb8-487c-a76d-92e3e67b2837,CABO,time_exit,,,,,session 6: no position left (target filled or entry never filled)
+2026-12-22T01:53:07+00:00,manage,e3f6203f-f117-48d9-9f22-439052a00f7d,YAAS,time_exit,33,,,,session 6 time exit
+2026-12-22T01:53:07+00:00,manage,ef8e72b3-4fb2-452d-aa07-caed0d31438a,ELPW,time_exit,,,,,session 6: no position left (target filled or entry never filled)
+2026-12-22T01:53:07+00:00,manage,2dfb9549-b7fb-4265-a297-0c6d84d0a47e,AUC,time_exit,,,,,session 6: no position left (target filled or entry never filled)
+2026-12-22T01:53:07+00:00,manage,5927969f-f85d-4c17-bf72-61253303a9cc,ANNA,time_exit,,,,,session 6: no position left (target filled or entry never filled)
+2026-12-22T01:53:07+00:00,manage,641c2b7e-1c50-4824-9dc3-3fea6bde6061,ESYN,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-22T01:53:07+00:00,manage,2145c36c-6523-4178-8a6c-f8446add7cde,GNLN,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-22T01:53:07+00:00,manage,7c304a32-61bb-4401-889f-363a427586e1,MSAI,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-22T01:53:07+00:00,manage,ff3e3a5a-43a6-481e-a7c2-c9a157ac410d,PSQL,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-22T01:53:07+00:00,manage,14cfe67b-a100-4e3c-8682-29fe025e23cf,DLHC,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-22T01:53:07+00:00,manage,f3a32196-f296-48bd-98b2-1e595167dab0,AERT,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-22T01:53:07+00:00,manage,0d3fe928-cd59-452a-a2e0-7117894d63a6,DFSC,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-22T01:53:07+00:00,manage,490a39c7-8932-4555-b356-367f5e80621b,YTRA,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-22T01:53:07+00:00,manage,22596a9c-9dbf-429f-9325-7588a3424bf5,LIVE,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-22T01:53:07+00:00,manage,df6aff85-5685-43af-a526-9582a2e6bcfe,LIMN,time_exit,,,,,session 5: no position left (target filled or entry never filled)
