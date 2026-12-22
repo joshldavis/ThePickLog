@@ -1949,3 +1949,13 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-22T01:53:07+00:00,manage,490a39c7-8932-4555-b356-367f5e80621b,YTRA,time_exit,,,,,session 5: no position left (target filled or entry never filled)
 2026-12-22T01:53:07+00:00,manage,22596a9c-9dbf-429f-9325-7588a3424bf5,LIVE,time_exit,,,,,session 5: no position left (target filled or entry never filled)
 2026-12-22T01:53:07+00:00,manage,df6aff85-5685-43af-a526-9582a2e6bcfe,LIMN,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-22T11:02:17+00:00,enter,a5cce666-64ba-47b1-962f-0b8085c4a90a,DGNX,entry_submitted,26,,1e6dedc3-74b2-4c4a-9eca-9606fd922087,pending_new,
+2026-12-22T11:02:17+00:00,enter,2ccf7057-eda4-4ef4-ade2-4549841d4bf6,MYND,entry_submitted,172,,425d7532-41a8-461f-9cae-3e4295cb04fe,pending_new,
+2026-12-22T11:02:17+00:00,enter,2a6ab4ea-2df8-4e90-b3b6-9d664c1112b4,EUDA,entry_submitted,34,,3eaa7cd7-8235-456a-8d31-03f1406a43b6,pending_new,
+2026-12-22T11:02:17+00:00,enter,d134fa4b-6695-4f05-a6cf-49674790c5b3,ATPC,entry_submitted,121,,d4ca61dd-2d02-4b97-b29f-4c4895c046e6,pending_new,
+2026-12-22T11:02:17+00:00,enter,2f8a746d-3a52-4cb4-8969-561995991ef2,KITT,entry_submitted,223,,a1cbc60a-c898-47f0-9a5f-5cf44ffe1e96,pending_new,
+2026-12-22T11:02:17+00:00,enter,429a46ec-c89b-4690-9abe-dfdf488abb95,CURX,entry_submitted,36,,a57bf863-f4e3-440e-a5b5-8dd148f7627e,pending_new,
+2026-12-22T11:02:17+00:00,enter,a5519f9e-a389-423e-93e1-d0e66ba5baed,JOB,entry_submitted,27,,fe6a2335-a11a-4f8f-97f7-840c5076879f,pending_new,
+2026-12-22T11:02:17+00:00,enter,e8a604a8-b0f0-4173-9f2a-8ba674a54bdd,DOGZ,entry_submitted,244,,55ae69d6-ad33-4eeb-b411-ee6700593b6f,pending_new,
+2026-12-22T11:02:17+00:00,enter,19ef515a-0022-4e0f-9b30-3f9acf3addae,MODD,entry_submitted,206,,c2bff145-d539-4057-a7ff-daa2d66aab77,pending_new,
+2026-12-22T11:02:17+00:00,enter,556f46b7-f39b-4b7c-a80a-df38d7b29f96,CSAI,entry_submitted,138,,763b384d-73d3-465b-a004-f42fc3344d31,pending_new,
