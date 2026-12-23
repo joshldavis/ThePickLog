@@ -2065,3 +2065,13 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-23T19:42:00+00:00,arm,baaabce4-3a61-4803-a004-1403090f889d,DAVA,entry_status,,,,expired,not filled yet — will retry next run
 2026-12-23T19:42:00+00:00,arm,025184b3-1d90-4218-bb9b-4c83210f5b1e,MDXH,entry_status,,,,expired,not filled yet — will retry next run
 2026-12-23T19:42:00+00:00,arm,8778fbd5-14e2-42ac-abe8-27f0a9641a02,ATCX,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-23T23:51:36+00:00,manage,9b6de4a2-6510-4fdf-8559-07bd5d30f1c4,NWGL,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-23T23:51:36+00:00,manage,0c6e4b3c-cf4a-4bb9-b40f-3a6a6ba5bbe9,PPCB,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-23T23:51:36+00:00,manage,28e00707-e0d5-4456-83d1-1cecd8f49d4c,YAAS,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-23T23:51:36+00:00,manage,b3ffde7f-5706-4d3b-a65a-f8fa53946242,TRUG,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-23T23:51:36+00:00,manage,6aa82bf6-407c-4b57-b0cb-d325390dc742,ATPC,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-23T23:51:36+00:00,manage,919f7a32-e4b6-4c5e-a0af-104ca2a5f633,KYNB,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-23T23:51:36+00:00,manage,5a4ece1c-301a-4e13-9f0c-c6d3f43f98c6,SVRE,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-23T23:51:36+00:00,manage,4abacdee-c155-4438-bdd6-12f740c76d78,RNTZ,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-23T23:51:36+00:00,manage,46667efb-3fbb-4451-89fe-c157c5b4d9ff,SPWH,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-23T23:51:36+00:00,manage,1655e23f-8bd5-4611-b734-e924237a290f,SMHI,time_exit,,,,,session 5: no position left (target filled or entry never filled)
