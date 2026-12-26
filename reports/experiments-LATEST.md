@@ -1,4 +1,4 @@
-# ThePickLog — experiments under test · 2026-12-25
+# ThePickLog — experiments under test · 2026-12-26
 
 Every experiment below is forward-only from its registration date, scored as an **excess over a day-matched control** (the equal-weight return of its own frozen universe over the identical window), net of a declared cost. Mean, median and a ticker-clustered 95% CI are reported together, because a mean on financial data can be a single lucky trade. **Win rate is reported but is never a pass criterion.**
 
@@ -19,11 +19,11 @@ Every experiment below is forward-only from its registration date, scored as an 
 ## EXP06-SUPERTREND — The Supertrend flip
 
 - status: **registered**, registered 2026-08-06, universe 40 names, hold 5 sessions, cost 0.1% round trip
-- graded signals: **37** (need 30) over **31** distinct names (need 20); single pre-declared verdict date **2026-11-02**
-- day-matched excess, 1 session: mean **-0.263%**, median **-0.068%**, 10% trimmed **-0.159%**, clustered 95% CI [-0.687, +0.125] over 31 names
-- same, date-clustered 95% CI [-0.685, +0.160] over 24 dates *(reported beside the registered interval; no verdict reads it)*
-- day-matched excess, 5 sessions: mean **-0.951%**, median **-0.676%**
-- win rate 41% *(reported only — not a pass criterion)*
+- graded signals: **38** (need 30) over **31** distinct names (need 20); single pre-declared verdict date **2026-11-02**
+- day-matched excess, 1 session: mean **-0.161%**, median **-0.054%**, 10% trimmed **-0.115%**, clustered 95% CI [-0.615, +0.221] over 31 names
+- same, date-clustered 95% CI [-0.618, +0.296] over 25 dates *(reported beside the registered interval; no verdict reads it)*
+- day-matched excess, 5 sessions: mean **-0.853%**, median **-0.522%**
+- win rate 42% *(reported only — not a pass criterion)*
 - **read: **NO EDGE DETECTED — the excess is indistinguishable from zero** *(locked 2026-11-11 at n=30 over 27 names — computed once, at the pre-declared verdict date, and never recomputed)***
 
 > Registered prior: Currently the most heavily marketed single indicator in retail video content, almost always at exactly these default settings (10, 3). It is a mechanically sane ATR trailing band, which is why it demos well — and why, on forty of the most liquid names on earth, it should already be arbitraged flat. Deliberately tested with NO trend filter because the claim as sold has none. Registered expectation: excess indistinguishable from zero; ~1 in 6 it clears.
@@ -31,10 +31,10 @@ Every experiment below is forward-only from its registration date, scored as an 
 ## EXP07-SMAPULL — The moving-average pullback (buy the dip in an uptrend)
 
 - status: **registered**, registered 2026-08-06, universe 40 names, hold 5 sessions, cost 0.1% round trip
-- graded signals: **226** (need 30) over **35** distinct names (need 20); single pre-declared verdict date **2026-11-02**
-- day-matched excess, 1 session: mean **-0.021%**, median **+0.039%**, 10% trimmed **+0.007%**, clustered 95% CI [-0.200, +0.149] over 35 names
-- same, date-clustered 95% CI [-0.232, +0.190] over 74 dates *(reported beside the registered interval; no verdict reads it)*
-- day-matched excess, 5 sessions: mean **+0.204%**, median **+0.445%**
+- graded signals: **227** (need 30) over **35** distinct names (need 20); single pre-declared verdict date **2026-11-02**
+- day-matched excess, 1 session: mean **-0.025%**, median **+0.039%**, 10% trimmed **+0.003%**, clustered 95% CI [-0.200, +0.141] over 35 names
+- same, date-clustered 95% CI [-0.235, +0.185] over 75 dates *(reported beside the registered interval; no verdict reads it)*
+- day-matched excess, 5 sessions: mean **+0.195%**, median **+0.437%**
 - win rate 44% *(reported only — not a pass criterion)*
 - **read: **NO EDGE DETECTED — the excess is indistinguishable from zero** *(locked 2026-11-02 at n=138 over 31 names — computed once, at the pre-declared verdict date, and never recomputed)***
 
@@ -43,11 +43,11 @@ Every experiment below is forward-only from its registration date, scored as an 
 ## EXP08-BOLLREVERT — Bollinger Band mean reversion
 
 - status: **registered**, registered 2026-08-06, universe 40 names, hold 5 sessions, cost 0.1% round trip
-- graded signals: **70** (need 30) over **23** distinct names (need 20); single pre-declared verdict date **2026-11-02**
-- day-matched excess, 1 session: mean **-0.275%**, median **-0.044%**, 10% trimmed **-0.194%**, clustered 95% CI [-0.615, +0.017] over 23 names
-- same, date-clustered 95% CI [-0.663, +0.113] over 36 dates *(reported beside the registered interval; no verdict reads it)*
-- day-matched excess, 5 sessions: mean **-0.817%**, median **-0.559%**
-- win rate 30% *(reported only — not a pass criterion)*
+- graded signals: **74** (need 30) over **24** distinct names (need 20); single pre-declared verdict date **2026-11-02**
+- day-matched excess, 1 session: mean **-0.299%**, median **-0.054%**, 10% trimmed **-0.228%**, clustered 95% CI [-0.627, -0.015] over 24 names
+- same, date-clustered 95% CI [-0.667, +0.070] over 37 dates *(reported beside the registered interval; no verdict reads it)*
+- day-matched excess, 5 sessions: mean **-0.802%**, median **-0.559%**
+- win rate 34% *(reported only — not a pass criterion)*
 - **read: **NO EDGE DETECTED — the excess is indistinguishable from zero** *(locked 2026-11-17 at n=47 over 20 names — computed once, at the pre-declared verdict date, and never recomputed)***
 
 > Registered prior: The same high-win-rate sales pitch as Experiment 02's RSI(2), through a different mechanism: the band adapts to volatility. Win-rate-flattering by construction — many small reverts punctuated by occasional large losses — which is precisely the shape the mean/median/clustered-CI reporting exists to expose. Registered expectation: excess indistinguishable from zero; ~1 in 6 it clears.
@@ -55,10 +55,10 @@ Every experiment below is forward-only from its registration date, scored as an 
 ## EXP09-NR7 — Volatility contraction (NR7) in an uptrend
 
 - status: **registered**, registered 2026-08-06, universe 40 names, hold 5 sessions, cost 0.1% round trip
-- graded signals: **242** (need 30) over **36** distinct names (need 20); single pre-declared verdict date **2026-11-02**
-- day-matched excess, 1 session: mean **-0.039%**, median **-0.013%**, 10% trimmed **-0.020%**, clustered 95% CI [-0.216, +0.125] over 36 names
-- same, date-clustered 95% CI [-0.218, +0.139] over 75 dates *(reported beside the registered interval; no verdict reads it)*
-- day-matched excess, 5 sessions: mean **+0.394%**, median **+0.429%**
+- graded signals: **244** (need 30) over **36** distinct names (need 20); single pre-declared verdict date **2026-11-02**
+- day-matched excess, 1 session: mean **-0.044%**, median **-0.018%**, 10% trimmed **-0.026%**, clustered 95% CI [-0.220, +0.118] over 36 names
+- same, date-clustered 95% CI [-0.221, +0.133] over 76 dates *(reported beside the registered interval; no verdict reads it)*
+- day-matched excess, 5 sessions: mean **+0.382%**, median **+0.429%**
 - win rate 43% *(reported only — not a pass criterion)*
 - **read: **NO EDGE DETECTED — the excess is indistinguishable from zero** *(locked 2026-11-02 at n=140 over 33 names — computed once, at the pre-declared verdict date, and never recomputed)***
 
@@ -67,48 +67,48 @@ Every experiment below is forward-only from its registration date, scored as an 
 ## EXP13A-MACD — Relaunch: the MACD bullish crossover (S&P 500)
 
 - status: **registered**, registered 2026-11-27, universe 503 names (frozen S&P 500 list), primary = 5-session excess, cost 0.1% on the trade only, control excludes the traded name, SESOI ±0.75 pp
-- floors: **83**/1000 graded trades, **79**/100 names, **11**/150 signal sessions. *Design v2 shows counts only until the floors are met — no running mean or interval is published, so no one watches the number.*
-- **read: accruing — 83/1000 graded trades, 79/100 names, 11/150 signal sessions. No verdict is computed until all three floors are met.**
+- floors: **90**/1000 graded trades, **82**/100 names, **12**/150 signal sessions. *Design v2 shows counts only until the floors are met — no running mean or interval is published, so no one watches the number.*
+- **read: accruing — 90/1000 graded trades, 82/100 names, 12/150 signal sessions. No verdict is computed until all three floors are met.**
 
 > Registered prior: Re-run of a rule that ended INCONCLUSIVE on 40 names. Registered expectation: equivalent to zero at the ±0.75 pp bound; no arm is expected to clear the bar.
 
 ## EXP13B-RSI2 — Relaunch: the 2-period RSI trade (S&P 500)
 
 - status: **registered**, registered 2026-11-27, universe 503 names (frozen S&P 500 list), primary = 5-session excess, cost 0.1% on the trade only, control excludes the traded name, SESOI ±0.75 pp
-- floors: **57**/1000 graded trades, **38**/100 names, **10**/150 signal sessions. *Design v2 shows counts only until the floors are met — no running mean or interval is published, so no one watches the number.*
-- **read: accruing — 57/1000 graded trades, 38/100 names, 10/150 signal sessions. No verdict is computed until all three floors are met.**
+- floors: **67**/1000 graded trades, **44**/100 names, **11**/150 signal sessions. *Design v2 shows counts only until the floors are met — no running mean or interval is published, so no one watches the number.*
+- **read: accruing — 67/1000 graded trades, 44/100 names, 11/150 signal sessions. No verdict is computed until all three floors are met.**
 
 > Registered prior: Re-run of a rule that ended INCONCLUSIVE on 40 names. Registered expectation: equivalent to zero at the ±0.75 pp bound; no arm is expected to clear the bar.
 
 ## EXP13C-SUPERTREND — Relaunch: the Supertrend flip (S&P 500)
 
 - status: **registered**, registered 2026-11-27, universe 503 names (frozen S&P 500 list), primary = 5-session excess, cost 0.1% on the trade only, control excludes the traded name, SESOI ±0.75 pp
-- floors: **48**/1000 graded trades, **48**/100 names, **9**/150 signal sessions. *Design v2 shows counts only until the floors are met — no running mean or interval is published, so no one watches the number.*
-- **read: accruing — 48/1000 graded trades, 48/100 names, 9/150 signal sessions. No verdict is computed until all three floors are met.**
+- floors: **53**/1000 graded trades, **53**/100 names, **10**/150 signal sessions. *Design v2 shows counts only until the floors are met — no running mean or interval is published, so no one watches the number.*
+- **read: accruing — 53/1000 graded trades, 53/100 names, 10/150 signal sessions. No verdict is computed until all three floors are met.**
 
 > Registered prior: Re-run of a rule that ended INCONCLUSIVE on 40 names. Registered expectation: equivalent to zero at the ±0.75 pp bound; no arm is expected to clear the bar.
 
 ## EXP13D-SMAPULL — Relaunch: the moving-average pullback (S&P 500)
 
 - status: **registered**, registered 2026-11-27, universe 503 names (frozen S&P 500 list), primary = 5-session excess, cost 0.1% on the trade only, control excludes the traded name, SESOI ±0.75 pp
-- floors: **109**/1000 graded trades, **80**/100 names, **11**/150 signal sessions. *Design v2 shows counts only until the floors are met — no running mean or interval is published, so no one watches the number.*
-- **read: accruing — 109/1000 graded trades, 80/100 names, 11/150 signal sessions. No verdict is computed until all three floors are met.**
+- floors: **119**/1000 graded trades, **84**/100 names, **12**/150 signal sessions. *Design v2 shows counts only until the floors are met — no running mean or interval is published, so no one watches the number.*
+- **read: accruing — 119/1000 graded trades, 84/100 names, 12/150 signal sessions. No verdict is computed until all three floors are met.**
 
 > Registered prior: Re-run of a rule that ended INCONCLUSIVE on 40 names. Registered expectation: equivalent to zero at the ±0.75 pp bound; no arm is expected to clear the bar.
 
 ## EXP13E-BOLLREVERT — Relaunch: the Bollinger reversion (S&P 500)
 
 - status: **registered**, registered 2026-11-27, universe 503 names (frozen S&P 500 list), primary = 5-session excess, cost 0.1% on the trade only, control excludes the traded name, SESOI ±0.75 pp
-- floors: **48**/1000 graded trades, **34**/100 names, **10**/150 signal sessions. *Design v2 shows counts only until the floors are met — no running mean or interval is published, so no one watches the number.*
-- **read: accruing — 48/1000 graded trades, 34/100 names, 10/150 signal sessions. No verdict is computed until all three floors are met.**
+- floors: **58**/1000 graded trades, **43**/100 names, **11**/150 signal sessions. *Design v2 shows counts only until the floors are met — no running mean or interval is published, so no one watches the number.*
+- **read: accruing — 58/1000 graded trades, 43/100 names, 11/150 signal sessions. No verdict is computed until all three floors are met.**
 
 > Registered prior: Re-run of a rule that ended INCONCLUSIVE on 40 names. Registered expectation: equivalent to zero at the ±0.75 pp bound; no arm is expected to clear the bar.
 
 ## EXP13F-NR7 — Relaunch: the NR7 uptrend squeeze (S&P 500)
 
 - status: **registered**, registered 2026-11-27, universe 503 names (frozen S&P 500 list), primary = 5-session excess, cost 0.1% on the trade only, control excludes the traded name, SESOI ±0.75 pp
-- floors: **109**/1000 graded trades, **90**/100 names, **11**/150 signal sessions. *Design v2 shows counts only until the floors are met — no running mean or interval is published, so no one watches the number.*
-- **read: accruing — 109/1000 graded trades, 90/100 names, 11/150 signal sessions. No verdict is computed until all three floors are met.**
+- floors: **119**/1000 graded trades, **96**/100 names, **12**/150 signal sessions. *Design v2 shows counts only until the floors are met — no running mean or interval is published, so no one watches the number.*
+- **read: accruing — 119/1000 graded trades, 96/100 names, 12/150 signal sessions. No verdict is computed until all three floors are met.**
 
 > Registered prior: Re-run of a rule that ended INCONCLUSIVE on 40 names. Registered expectation: equivalent to zero at the ±0.75 pp bound; no arm is expected to clear the bar.
 
