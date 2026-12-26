@@ -1,6 +1,6 @@
 # Bayesian read-out — H-EX1 +10% touch rate
 
-_Generated 2026-12-19 18:08Z by `bayes_h_ex1.py` (selftest passed). Priors frozen 2026-07-02 — see the
+_Generated 2026-12-26 18:39Z by `bayes_h_ex1.py` (selftest passed). Priors frozen 2026-07-02 — see the
 script docstring. This is a read-out, **not** the registered pass/fail judge —
 that remains `reports/LATEST.md` §4d. Slippage caveat (HYPOTHESES.md H-EX1) applies._
 
@@ -12,27 +12,27 @@ propagated — roadmap R3).
 
 ## all-time (in-sample context)
 
-n = **1370** evaluable graded picks, hits (mfe_5d ≥ 10) = **649** (47.4%). Plug-ins:
-m (mean 5d-close net of misses) = **-15.81%**, baseline EV (same-day close) = **-2.06%**.
-Breakeven touch rates: beat-baseline p\* = **57.8%** · absolute-profit p\* = **66.4%**.
+n = **1425** evaluable graded picks, hits (mfe_5d ≥ 10) = **693** (48.6%). Plug-ins:
+m (mean 5d-close net of misses) = **-15.79%**, baseline EV (same-day close) = **-2.00%**.
+Breakeven touch rates: beat-baseline p\* = **58.0%** · absolute-profit p\* = **66.4%**.
 
 | prior | posterior mean | 90% credible interval | P(p > beat-baseline p\*) | P(p > absolute p\*) |
 |---|---|---|---|---|
-| flat Beta(1,1) — headline | 47.4% | 45.2% – 49.6% | 0.0% | 0.0% |
-| Jeffreys Beta(0.5,0.5) | 47.4% | 45.2% – 49.6% | 0.0% | 0.0% |
-| skeptical Beta(10,10) | 47.4% | 45.2% – 49.6% | 0.0% | 0.0% |
+| flat Beta(1,1) — headline | 48.6% | 46.5% – 50.8% | 0.0% | 0.0% |
+| Jeffreys Beta(0.5,0.5) | 48.6% | 46.5% – 50.8% | 0.0% | 0.0% |
+| skeptical Beta(10,10) | 48.7% | 46.5% – 50.8% | 0.0% | 0.0% |
 
 ## post-2026-06-23 (the honest OOS test)
 
-n = **1248** evaluable graded picks, hits (mfe_5d ≥ 10) = **578** (46.3%). Plug-ins:
-m (mean 5d-close net of misses) = **-15.40%**, baseline EV (same-day close) = **-2.00%**.
-Breakeven touch rates: beat-baseline p\* = **57.3%** · absolute-profit p\* = **65.8%**.
+n = **1303** evaluable graded picks, hits (mfe_5d ≥ 10) = **622** (47.7%). Plug-ins:
+m (mean 5d-close net of misses) = **-15.39%**, baseline EV (same-day close) = **-1.94%**.
+Breakeven touch rates: beat-baseline p\* = **57.5%** · absolute-profit p\* = **65.8%**.
 
 | prior | posterior mean | 90% credible interval | P(p > beat-baseline p\*) | P(p > absolute p\*) |
 |---|---|---|---|---|
-| flat Beta(1,1) — headline | 46.3% | 44.0% – 48.6% | 0.0% | 0.0% |
-| Jeffreys Beta(0.5,0.5) | 46.3% | 44.0% – 48.6% | 0.0% | 0.0% |
-| skeptical Beta(10,10) | 46.4% | 44.1% – 48.7% | 0.0% | 0.0% |
+| flat Beta(1,1) — headline | 47.7% | 45.5% – 50.0% | 0.0% | 0.0% |
+| Jeffreys Beta(0.5,0.5) | 47.7% | 45.5% – 50.0% | 0.0% | 0.0% |
+| skeptical Beta(10,10) | 47.8% | 45.5% – 50.0% | 0.0% | 0.0% |
 
 **How to read it.** P(p > p\*) near 50% = the log genuinely doesn't know yet;
 near 0% or 100% = the log is speaking. If the three priors disagree materially,

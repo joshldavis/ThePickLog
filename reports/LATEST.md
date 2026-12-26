@@ -1,4 +1,4 @@
-# ThePickLog — forward-log report · 2026-12-19
+# ThePickLog — forward-log report · 2026-12-26
 
 Auto-generated weekly from the immutable pick log (picks.csv / outcomes.csv). No predictions; this is the public record summarized. Not investment advice.
 
@@ -6,40 +6,40 @@ Auto-generated weekly from the immutable pick log (picks.csv / outcomes.csv). No
 
 ## 1. Maturation
 
-- **1481 picks** logged across **121 scan days** (2026-06-09 → 2026-12-18); ~27.4 weeks live.
-- **1370 graded**, **84 pending**, **14 voided** (phantom/holiday rows — excluded from every stat below) (grading runs at 5 trading days).
+- **1525 picks** logged across **125 scan days** (2026-06-09 → 2026-12-24); ~28.3 weeks live.
+- **1425 graded**, **73 pending**, **14 voided** (phantom/holiday rows — excluded from every stat below) (grading runs at 5 trading days).
 - Toward the pre-billing gate (~8 wks of graded record): **~8.0 / 8 weeks**.
 
 ## ⚠️ One-stock sensitivity
 
 Some averages below are carried by a single pick. The pick is real and stays in every figure; each such mean is marked with a numbered † and the figure without it is given here. Read the median, which one pick cannot move, as the headline.
 
-- †1 **JAGX 2026-09-22** (+1116%) carries 20 averages marked †1, including all picks, open→close: **-2.1%** with it, **-2.9%** without. Across all 20, the figure without it runs -3.0% to -2.5%.
-- †2 **NCT 2026-11-12** (+687%) carries the Only A/B (the hot names) average: **-6.2%** with it, **-10.7%** without.
-- †3 **one pick** (+1116%) carries 2 averages marked †3, including exit batch #2 arm: **-2.0%** with it, **-2.9%** without. Across all 2, the figure without it runs -2.9% to -2.9%.
-- †4 **one pick** (+1145%) carries 2 averages marked †4, including exit batch #2 arm: **-2.7%** with it, **-3.6%** without. Across all 2, the figure without it runs -3.6% to -3.5%.
+- †1 **JAGX 2026-09-22** (+1116%) carries 20 averages marked †1, including all picks, open→close: **-2.0%** with it, **-2.8%** without. Across all 20, the figure without it runs -2.8% to -2.4%.
+- †2 **NCT 2026-11-12** (+687%) carries the Only A/B (the hot names) average: **-6.1%** with it, **-10.5%** without.
+- †3 **one pick** (+1116%) carries 2 averages marked †3, including exit batch #2 arm: **-2.0%** with it, **-2.8%** without. Across all 2, the figure without it runs -2.8% to -2.8%.
+- †4 **one pick** (+1145%) carries 2 averages marked †4, including exit batch #2 arm: **-2.4%** with it, **-3.2%** without. Across all 2, the figure without it runs -3.2% to -3.2%.
 
 ## 2. Realized performance (graded picks)
 
-- **Win rate:** 31%  (429/1370 positive net, open→close).
-- **Open→close net:** median -2.5%, mean -2.1% †1.
-- **5-day net:** median -7.0%, mean -6.7%.
+- **Win rate:** 32%  (450/1425 positive net, open→close).
+- **Open→close net:** median -2.5%, mean -2.0% †1.
+- **5-day net:** median -6.8%, mean -6.4%.
 - **Drawdown (MAE 5d):** median -12.4%, worst -84.9%.
-- **Catastrophic-rug rate (MAE < -30%):** 15%.
+- **Catastrophic-rug rate (MAE < -30%):** 14%.
 
 ## 3. By momentum tier (forward, out-of-sample)
 
 | tier | n | win% | median net | median MAE |
 |---|---|---|---|---|
-| A | 61 | 41% | -3.8% | -26.6% |
-| B | 97 | 28% | -5.6% | -19.6% |
-| C | 611 | 35% | -2.3% | -12.1% |
-| D | 628 | 27% | -2.4% | -10.5% |
+| A | 63 | 41% | -3.8% | -26.6% |
+| B | 103 | 27% | -5.6% | -19.5% |
+| C | 638 | 36% | -2.1% | -12.1% |
+| D | 648 | 27% | -2.4% | -10.7% |
 
 ## 4. Finding A check — does hotter momentum = deeper drawdown? (live log)
 
-- High tier (A+B): n=153, median MAE -23.3%, rug 33%.
-- Low tier (C+D): n=1217, median MAE -11.4%, rug 12%.
+- High tier (A+B): n=161, median MAE -22.6%, rug 34%.
+- Low tier (C+D): n=1264, median MAE -11.5%, rug 12%.
 - Backtest said A/B draw down deeper. Live log so far: **HOLDS (A+B deeper)** (small N — directional only).
 
 ## 4b. Would following the screen have paid? (personal reality check)
@@ -48,11 +48,11 @@ Equal-weight, every graded pick held to the 5-day close, net of the 2% cost hair
 
 | strategy | n | avg net/trade | median | win% |
 |---|---|---|---|---|
-| Take every pick | 1370 | -6.7% | -7.0% | 27% |
-| Skip A/B (Finding-A rule) | 1217 | -6.8% | -6.4% | 27% |
-| Only A/B (the hot names) | 153 | -6.2% †2 | -15.7% | 24% |
+| Take every pick | 1425 | -6.4% | -6.8% | 28% |
+| Skip A/B (Finding-A rule) | 1264 | -6.4% | -6.3% | 28% |
+| Only A/B (the hot names) | 161 | -6.1% †2 | -15.0% | 25% |
 
-Skipping the hot A/B names changes avg net/trade by **-0.1pp** vs taking everything — no edge from the filter yet (small N, directional).
+Skipping the hot A/B names changes avg net/trade by **-0.0pp** vs taking everything — no edge from the filter yet (small N, directional).
 
 ## 4c. Pre-registered filters (tracking vs HYPOTHESES.md)
 
@@ -61,15 +61,15 @@ Each filter **skips** some picks; we want the kept subset to beat baseline on av
 | filter | all-time | | | post-reg (out-of-sample) | | |
 |---|---|---|---|---|---|---|
 | | n | win% | avg net | n | win% | avg net |
-| Baseline (all picks) | n=1370 | 31% | -2.1% †1 | n=1263 | 31% | -2.0% †1 |
-| H-F1 skip <$1 | n=1110 | 31% | -1.9% †1 | n=1021 | 31% | -1.9% †1 |
-| H-F2 skip float≥3M | n=1197 | 32% | -1.7% †1 | n=1106 | 32% | -1.7% †1 |
-| H-F3 skip gap≥+20% | n=1340 | 31% | -2.0% †1 | n=1239 | 31% | -2.0% †1 |
-| H-F4 skip A/B (Finding A) | n=1217 | 31% | -1.8% †1 | n=1131 | 31% | -1.7% †1 |
-| H-CLEAN (all filters) | n=918 | 32% | -1.3% †1 | n=853 | 32% | -1.3% †1 |
+| Baseline (all picks) | n=1425 | 32% | -2.0% †1 | n=1318 | 31% | -1.9% †1 |
+| H-F1 skip <$1 | n=1155 | 31% | -1.8% †1 | n=1066 | 31% | -1.8% †1 |
+| H-F2 skip float≥3M | n=1252 | 33% | -1.7% †1 | n=1161 | 32% | -1.6% †1 |
+| H-F3 skip gap≥+20% | n=1393 | 31% | -2.0% †1 | n=1292 | 31% | -2.0% †1 |
+| H-F4 skip A/B (Finding A) | n=1264 | 31% | -1.7% †1 | n=1178 | 31% | -1.6% †1 |
+| H-CLEAN (all filters) | n=958 | 32% | -1.3% †1 | n=893 | 32% | -1.2% †1 |
 
 **H-SI — short-interest cut (open question, two-sided):**
-- SI ≥ 20%: n=111, win 35%, avg -2.4%   ·   SI < 20%: n=1207, win 30%, avg -2.0% †1  (graded picks carrying short interest: 1318)
+- SI ≥ 20%: n=116, win 34%, avg -2.5%   ·   SI < 20%: n=1257, win 31%, avg -1.9% †1  (graded picks carrying short interest: 1373)
 
 _Exit-rule study: see reports/exit-study-LATEST.md (in-sample, exploratory)._
 
@@ -80,13 +80,13 @@ Registered 2026-06-23. The screen finds names that **spike then fade**; H-EX1 te
 | arm | n | win% | avg net | median |
 |---|---|---|---|---|
 | _all-time (in-sample context, NOT the test)_ |  |  |  |  |
-| Same-day close (baseline) | n=1370 | 31% | -2.1% †1 | -2.5% |
-| H-EX1 +10% target | n=1370 | 50% | -4.5% | -0.1% |
+| Same-day close (baseline) | n=1425 | 32% | -2.0% †1 | -2.5% |
+| H-EX1 +10% target | n=1425 | 51% | -4.2% | +1.4% |
 | _post-registration (the honest test)_ |  |  |  |  |
-| Same-day close (baseline) | n=1248 | 31% | -2.0% †1 | -2.5% |
-| H-EX1 +10% target | n=1248 | 49% | -4.6% | -0.6% |
+| Same-day close (baseline) | n=1303 | 31% | -1.9% †1 | -2.5% |
+| H-EX1 +10% target | n=1303 | 50% | -4.2% | +0.2% |
 
-- Post-registration expectancy delta (H-EX1 − baseline): **-2.6pp** on n=1248. ⚠️ **One stock drives this:** without JAGX 2026-09-22 (+1116%) the delta is **-1.7pp**.
+- Post-registration expectancy delta (H-EX1 − baseline): **-2.3pp** on n=1303. ⚠️ **One stock drives this:** without JAGX 2026-09-22 (+1116%) the delta is **-1.4pp**.
 - ⚠️ Fills assumed exactly at +10%; thin-float gap-through means real fills are worse (see HYPOTHESES.md H-EX1 slippage caveat). `exit_sim.py` walks the daily path as the rigorous cross-check.
 
 ## 4e. Pre-registered exit rule — H-EX2 (does a stop add value?)
@@ -96,15 +96,15 @@ Registered 2026-06-24. H-EX1 monetizes the spike but ignores the fat left tail (
 | arm | n | win% | avg net | median |
 |---|---|---|---|---|
 | _all-time, path-bearing (in-sample context, NOT the test)_ |  |  |  |  |
-| Same-day close (baseline) | n=1318 | 31% | -2.0% †1 | -2.5% |
-| H-EX1 +10% target | n=1318 | 49% | -4.8% | -0.7% |
-| H-EX2 +10% target / −20% stop | n=1318 | 46% | -4.2% | -2.8% |
+| Same-day close (baseline) | n=1373 | 31% | -2.0% †1 | -2.5% |
+| H-EX1 +10% target | n=1373 | 50% | -4.4% | +0.2% |
+| H-EX2 +10% target / −20% stop | n=1373 | 47% | -4.0% | -2.2% |
 | _post-registration, path-bearing (the honest test)_ |  |  |  |  |
-| Same-day close (baseline) | n=1233 | 31% | -2.0% †1 | -2.5% |
-| H-EX1 +10% target | n=1233 | 49% | -4.6% | -0.7% |
-| H-EX2 +10% target / −20% stop | n=1233 | 46% | -4.1% | -2.8% |
+| Same-day close (baseline) | n=1288 | 31% | -1.9% †1 | -2.5% |
+| H-EX1 +10% target | n=1288 | 50% | -4.2% | +0.2% |
+| H-EX2 +10% target / −20% stop | n=1288 | 47% | -3.9% | -2.1% |
 
-- Post-registration expectancy delta (H-EX2 − H-EX1): **+0.4pp** on n=1233 path-bearing picks. Positive ⇒ the stop earns its keep; a null/negative keeps H-EX1 stop-less.
+- Post-registration expectancy delta (H-EX2 − H-EX1): **+0.3pp** on n=1288 path-bearing picks. Positive ⇒ the stop earns its keep; a null/negative keeps H-EX1 stop-less.
 - ⚠️ Thin-float names **gap through stops**; the 2% haircut doesn't model gap-through, so realized H-EX2 (esp. the stop arm) would be **worse** than shown (HYPOTHESES.md H-EX2 caveat).
 
 ## 4f. Pre-registered exit batch #2 — H-EX3..H-EX9
@@ -116,29 +116,29 @@ Registered 2026-07-02 (HYPOTHESES.md, seven hypotheses frozen together). **Famil
 | arm | all-time | | | post-reg (the test) | | |
 |---|---|---|---|---|---|---|
 | | n | win% | avg net | n | win% | avg net |
-| Same-day close (baseline) | n=1370 | 31% | -2.1% †1 | n=1144 | 30% | -2.0% †1 |
-| 5-day close (baseline) | n=1370 | 27% | -6.7% | n=1144 | 27% | -6.8% |
-| H-EX1 +10% target (reference) | n=1370 | 50% | -4.5% | n=1144 | 48% | -4.8% |
-| H-EX3 +5% target | n=1370 | 69% | -3.8% | n=1144 | 67% | -4.1% |
-| H-EX3 +15% target | n=1370 | 39% | -5.4% | n=1144 | 38% | -5.8% |
-| H-EX3 +20% target | n=1370 | 35% | -5.6% | n=1144 | 34% | -6.0% |
-| H-EX6 half at +10%, half to 5d close | n=1370 | 37% | -5.6% | n=1144 | 37% | -5.8% |
-| H-EX8 tier target (A/B +20%, C/D +10%) | n=1370 | 48% | -4.6% | n=1144 | 47% | -5.0% |
+| Same-day close (baseline) | n=1425 | 32% | -2.0% †1 | n=1199 | 30% | -1.9% †1 |
+| 5-day close (baseline) | n=1425 | 28% | -6.4% | n=1199 | 27% | -6.4% |
+| H-EX1 +10% target (reference) | n=1425 | 51% | -4.2% | n=1199 | 50% | -4.4% |
+| H-EX3 +5% target | n=1425 | 69% | -3.7% | n=1199 | 68% | -3.8% |
+| H-EX3 +15% target | n=1425 | 41% | -5.0% | n=1199 | 40% | -5.3% |
+| H-EX3 +20% target | n=1425 | 36% | -5.1% | n=1199 | 35% | -5.5% |
+| H-EX6 half at +10%, half to 5d close | n=1425 | 38% | -5.3% | n=1199 | 38% | -5.4% |
+| H-EX8 tier target (A/B +20%, C/D +10%) | n=1425 | 49% | -4.3% | n=1199 | 48% | -4.6% |
 
 **(ii) Arms needing touch order (scored from the committed daily path, `paths.csv`):**
 
 | arm | all-time path-bearing | | | post-reg (the test) | | |
 |---|---|---|---|---|---|---|
 | | n | win% | avg net | n | win% | avg net |
-| Same-day close (baseline) | n=1318 | 31% | -2.0% †3 | n=1144 | 30% | -2.0% †3 |
-| H-EX1 +10% target (reference) | n=1318 | 49% | -4.8% | n=1144 | 48% | -4.8% |
-| H-EX2 +10% / −20% stop (reference) | n=1318 | 46% | -4.2% | n=1144 | 45% | -4.3% |
-| H-EX4 +10% target, day-2 time stop | n=1318 | 42% | -3.5% | n=1144 | 42% | -3.5% |
-| H-EX5a day-1 close | n=1318 | 29% | +nan% | n=1144 | 29% | +nan% |
-| H-EX5b day-2 close | n=1318 | 30% | +nan% | n=1144 | 30% | +nan% |
-| H-EX7 trail 15% after +10% touch | n=1318 | 30% | -2.7% †4 | n=1144 | 30% | -2.5% †4 |
-| H-EX9a +10% / −10% stop | n=1318 | 40% | -3.3% | n=1144 | 39% | -3.4% |
-| H-EX9b +10% / −30% stop | n=1318 | 48% | -4.3% | n=1144 | 48% | -4.4% |
+| Same-day close (baseline) | n=1373 | 31% | -2.0% †3 | n=1199 | 30% | -1.9% †3 |
+| H-EX1 +10% target (reference) | n=1373 | 50% | -4.4% | n=1199 | 50% | -4.4% |
+| H-EX2 +10% / −20% stop (reference) | n=1373 | 47% | -4.0% | n=1199 | 47% | -4.1% |
+| H-EX4 +10% target, day-2 time stop | n=1373 | 43% | -3.3% | n=1199 | 43% | -3.3% |
+| H-EX5a day-1 close | n=1373 | 30% | +nan% | n=1199 | 30% | +nan% |
+| H-EX5b day-2 close | n=1373 | 30% | +nan% | n=1199 | 30% | +nan% |
+| H-EX7 trail 15% after +10% touch | n=1373 | 31% | -2.4% †4 | n=1199 | 31% | -2.2% †4 |
+| H-EX9a +10% / −10% stop | n=1373 | 40% | -3.2% | n=1199 | 40% | -3.3% |
+| H-EX9b +10% / −30% stop | n=1373 | 50% | -4.0% | n=1199 | 49% | -4.0% |
 
 _All-time columns are in-sample context, NOT the test. Post-reg columns fill as picks logged after 2026-07-02 reach the 5-day grade (first land ~2026-07-10)._
 
@@ -150,10 +150,10 @@ _All-time columns are in-sample context, NOT the test. Post-reg columns fill as 
 
 ## 6. v0.3 market-wide cohort (H-UNIV1 — registered 2026-07-08)
 
-- **1041 picks** across **107 scan days** (2026-07-09 → 2026-12-18); **631 unique tickers** (the H-IND1 effective-N readout the v0.2 cohort lacked).
-- Graded: n=964, win 38%, median net -3.0%, mean -1.5%.
+- **1081 picks** across **111 scan days** (2026-07-09 → 2026-12-24); **648 unique tickers** (the H-IND1 effective-N readout the v0.2 cohort lacked).
+- Graded: n=1015, win 38%, median net -3.0%, mean -1.6%.
 - Candidate pool + non-published eligibles: `candidates.csv` (forward-only control pool for H-CTRL).
 - Young cohort — directional only; no v0.3 rule is registered yet, so nothing here feeds any verdict.
 
 ---
-*Generated by weekly_report.py on 2026-12-19T18:08:01.932876Z. Forward log is the canonical record; backtest CSVs are gitignored and exploratory.*
+*Generated by weekly_report.py on 2026-12-26T18:39:08.510087Z. Forward log is the canonical record; backtest CSVs are gitignored and exploratory.*
