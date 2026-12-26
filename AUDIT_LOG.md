@@ -1,5 +1,68 @@
 # ThePickLog — Audit Log
 
+## 2026-12-26 — Weekly verifiability audit — **⚠️ Issues found (2)**
+
+*Snapshot: live build `d83e512` ("data: scan 2026-12-26"; build stamp `2026-12-26 06:02 ET · d83e512`). All five served CSVs match `origin/main@d83e512` (byte counts, plus the first 5 bytes of each SHA-256 compared in-page: `2680ef43…` picks, 480,929 B; `c71acc7c…` outcomes, 333,881 B; `97dac2ff…` paths; `2f5bd364…` skipped_sessions; `32116dc5…` scale_preflight). Latest cohort is 12-24.*
+
+Every Track-record figure re-derives from the CSVs: an independent Python recompute, the page's own `aggregateReal()` and the rendered page agree. The headline (open→close) figures are sound. **One published figure is right arithmetic on wrong prices:** four NCT rows were graded across a reverse split, which makes the 5-day swing look about 1.3 pp better than it was. **Last week's `win`-flag defect (#46) is still unfixed.**
+
+- **⚠️ Honest grading, 5-day window graded across an unadjusted reverse split: FAIL (4 rows, new finding).**
+  - NCT did a **1-for-8 reverse split on 2026-11-16**. The stored windows hold pre-split bars (11-13 close 0.778) next to post-split bars (11-17 open 8.82), so the entry and the 5-day close are on different scales.
+  - **Checkable from our own files:** `scale_preflight.csv` recorded NCT's 11-13 close as **6.2248** on 11-16, and as 0.778 on 11-17. 6.2248 ÷ 0.778 = 8.0. Yahoo's split record also lists 11-16 at 0.125, yet its daily history still serves the earlier bars unadjusted.
+  - Published → corrected (pre-split prices × 8):
+
+    | pick | tier | 5-day net | MFE | MAE |
+    |---|---|---|---|---|
+    | 11-10 `64516751` | C | +1126.05 → **+51.51** | 1209.76 → 63.72 | unchanged |
+    | 11-12 `7fd95150` (v0.2) | A | +686.67 → **−3.42** | 1383.43 → 85.43 | unchanged |
+    | 11-12 `a9ad8871` (v0.3) | A | +686.67 → **−3.42** | 1383.43 → 85.43 | unchanged |
+    | 11-13 `a4be780f` | B | +532.36 → **−22.71** | 1217.79 → 64.72 | unchanged |
+
+  - **Impact, in our favour:** the page says the 5-day-swing return averaged **−6.7%**. Corrected, it is **−8.0%** (−7.992). The 5-day-close baselines on the dashboard and in the reports read the same column and are affected too; they were not re-run here.
+  - **Not affected:** picks logged, win rate, median, mean, worst dip, the tier table, its CIs and the calibration bands. All use the entry session only, or MAE, which doesn't change.
+  - Earlier audits looked at these rows only for the empty 11-16 bar. They recompute from `paths.csv`, so the formula check passed them.
+  - **Scope:** Yahoo's split history was checked for all 627 tickers in `paths.csv` (4 returned no data: BNRG, GLMD, HKIT, UUU). Only NCT 11-16 and AMTD 10-19 break a stored window. AMTD 10-15 has one bar about 60× too low (stored MAE −98.69), but it is already excluded as a scale mismatch. The other 21 pick windows that span a split are consistent.
+  - **Unconfirmed:** VRME 09-22 jumps 0.99 → 8.36 on about 1/12 of the volume (stored MFE 740%, 5-day net already blank). Yahoo lists no split, so it isn't counted here.
+  - **Fix:**
+    - Correct the 4 NCT rows in `outcomes.csv` and `paths.csv` with a dated script and a `note`, as `fix_window5d_2026_10_25.py` did. Fix the AMTD bar in the same pass.
+    - Add a grader guard: if a split's ex-date falls inside the window, check that the prices on each side are on one scale. If they aren't, adjust or defer.
+    - Add the same check to this audit.
+- **⚠️ Honest grading, `win` flag vs net sign: FAIL (1 row, carried from 12-19, #46).** NCT 2026-12-08 (`3bda1858…`) still has `ret_open_close_net` 0.0 with `win` 1. `ignitionscan.py` L880 still tests the unrounded `roc`. The site is unaffected because it derives WIN from the net. **Fix:** as in #46: round `roc` once and use it for both columns, correct the row, and add a self-check.
+- **Primary trigger health.** One successful `workflow_dispatch` run every day from 12-19 through 12-26, all at 11:00:25 UTC. No weekday missed. There is no "Primary scan trigger did not fire" or "token expires soon" issue. Open issues: #42 and #46, both from earlier audits.
+- **Data served.** `/picks.csv` 200 (2,711 rows), `/outcomes.csv` 200 (2,582 rows). All 28 sitemap pages return 200. All 67 distinct same-site link targets in the static HTML return 200. The receipt for the latest pick returns 200.
+- **Real data shown.** `getTrackRecord().real === true`. The page reads "2513 picks across 124 trading days (2026-06-09 → 2026-12-24)". No sample badge.
+- **No silent gaps.** 132 distinct `trading_date`s. 12-21 → 12-24 are complete at 21 picks a day, published 06:00–06:01 ET. 12-25 was a market holiday: the scanner ran and correctly logged nothing. The missing sessions are exactly the 8 in `skipped_sessions.csv`, all named on the page. 06-19 is still the only non-session cohort. The integrity ledger verifies: 318 sealed rows, unbroken.
+- **Claims == data.**
+  - Logged **2,513** (2,711 − 128 late − 31 frozen − 39 scale). Graded **2,372**. Win rate **34%** (34.36: 815 W). Median **−2.65** (page: −2.6%). Mean **−1.8%** (−1.835). Avg worst dip **−19.8%** (−19.764). 5-day swing **−6.7%** (−6.723, n 2,371): this matches the CSV, but see the first failure.
+  - Tier table (n / tickers / mean / median / CI):
+    - A 958 / 583 / −1.70 / −2.72 / [−2.9, −1.0]
+    - B 177 / 89 / −4.03 / −5.11 / [−5.4, −2.5]
+    - C 614 / 21 / −0.84† ("−2.7% without JAGX 2026-09-22") / −2.26 / [−2.9, +3.1] ns
+    - D 623 / 16 / −2.40 / −2.44 / [−2.9, −2.0]
+  - Win rate by tier: A 40 / B 27 / C 36 / D 27%.
+  - The one-stock ranking note (C > A > D > B → A > D > C > B) and all 6 calibration bands match, including the † marks on 45–54 and 75–84.
+  - No "best pick" figure is published, which is correct.
+- **Exclusions reproduce from scratch.** Late **128** across 7 cohorts. Frozen-quote **31** (rule A 14 + rule B only 17), equal to `quote_integrity.py report`. Scale-mismatch **39** across 17 tickers. All unchanged this week, and every per-ticker tally matches the page.
+- **Honest grading, apart from the failures above.**
+  - All **2,544** rows carrying data reproduce (close/open − 1) − 2%. 0 duplicates, 0 orphans, 0 non-finite 5-day values. All 38 ungradeable rows carry a note.
+  - `fix_window5d_2026_10_25.py --find`: exactly the 2 known windows. `fix_paths5d_2026_11_23.py --check`: 2,479 rows, 0 failing to recompute.
+  - **YFOR 11-25 has graded** (−14.48%). Nothing is overdue.
+- **Chips reconcile.** Graded 2,372 + Pending 105 + Void 36 = All 2,513 ✓. Wins 815 + Misses 1,557 = Graded ✓.
+- **Validity backing.**
+  - (a) §9's wording is unchanged and its claims hold. Mean MAE is monotone: A −25.42, B −21.86, C −15.86, D −14.32. Mean MFE: A 41.29 and B 41.70 vs C 22.57 and D 14.63. With NCT corrected it is A 38.58 / B 35.18 / C 20.70 / D 14.63, so the claim still holds. Every pair of tier CIs overlaps; A–B by 0.41 pp (0.73 last week). That sentence is still hardcoded, so #42 stays open as a watch item. Tiers are framed as a heat scale.
+  - (b) The "unvalidated" label is present on index and method.
+  - (c) The three validity docs return 200 and are linked from method.html.
+- **Disclaimers.** Present on index, method and disclaimer.
+- **Scale pre-flight (shadow).** 853 checks, 741 scored, 112 ungraded, 0 with no reference close. TP 0 / FP 7 (NUWE 10-28, VCIG 11-02, PLCE 11-12, NCT 11-17, and CYAB, SRTM and RIME 11-23) / FN 15 (BJDX ×6, MASK ×5, ONCO 10-29, SVRE 11-19, WFF 12-08, CODX 12-09) / TN 719. All 853 picks since 10-26 have exactly one row, and all 7 would-refuse picks are still in picks.csv. Promotion rule **not met**.
+- **Grading in the coming week.** A cohort grades on the first evening run dated after its 5th session following the pick. That run also fires on holidays: 12-17 graded on 12-25, not 12-28 as last week's list said.
+  - 12-18 (21) → Tue 12-29
+  - 12-21 (21) → Wed 12-30
+  - 12-22 (21) → Thu 12-31
+  - 12-23 (21) → Fri 01-01
+  - 12-24 (21) → Tue 01-05
+  - Any cohort can slip a day if Yahoo's history is missing a session.
+- **Run notes.** The task file still points at the old clone path; the clone is at `~/Documents/10 AMD Ventures/AMD Ventures/ThePickLog/thepicklog-LIVE`. The clone's `picks.csv` had an uncommitted change that blocked the fast-forward. It was byte-identical to the version committed in `6561a88`, so it was restored and the clone fast-forwarded with nothing lost. The untracked `gemini_filing_bench.py` was left alone.
+
 ## 2026-12-19 — Weekly verifiability audit — **⚠️ Issues found (1)**
 
 *Snapshot: live build `9202c7f` ("data: scan 2026-12-19"; build stamp `2026-12-19 06:03 ET · 9202c7f`). The served CSVs match `origin/main@9202c7f` byte for byte (SHA-256 `153c179a…` picks, 465,917 B; `28c3980b…` outcomes, 320,734 B; `57952739…` scale_preflight, 95,907 B; `skipped_sessions.csv` matches locally at `2f5bd364…`, and the in-page hash read was blocked by the tool's content guard). Latest cohort is 12-18. The Saturday 12-19 scan added no picks, which is correct.*
