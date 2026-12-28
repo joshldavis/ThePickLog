@@ -2195,3 +2195,13 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-25T23:34:15+00:00,manage,,,noop,,,,,nothing due
 2026-12-26T11:00:46+00:00,enter,,,noop,,,,,no new v0.3 picks today
 2026-12-27T11:00:49+00:00,enter,,,noop,,,,,no new v0.3 picks today
+2026-12-28T11:02:33+00:00,enter,17494dc5-9ca3-4543-8abf-ffbc5a1864ed,ENLV,entry_skip,,,,,symbol already held (no overlapping holds)
+2026-12-28T11:02:33+00:00,enter,ebcdf6ae-bb7e-43b6-9985-6f5f1e2118a6,SGLY,entry_submitted,53,,7ddad950-5c61-42d1-843d-2330afe57bfc,pending_new,
+2026-12-28T11:02:33+00:00,enter,b7700d5f-a7e1-41a3-82fd-2beeb4538598,AXNX,entry_submitted,168,,8232f66e-579e-413e-92f5-61bb625dfe2a,pending_new,
+2026-12-28T11:02:33+00:00,enter,382d9ec4-f915-4dbb-8881-67cd32d11e5f,SRTM,entry_reject,232,,,,"HTTP 422: {""code"":42210000,""message"":""market order rejected due to trading halt on symbol: \""SRTM\"", please place a limit order instead""}"
+2026-12-28T11:02:33+00:00,enter,dc8f7d56-d880-4321-bf22-9784ba6ba952,LIMN,entry_submitted,38,,29010a13-dadf-4d38-b229-37e7137a91e5,pending_new,
+2026-12-28T11:02:33+00:00,enter,a69cbabc-4185-4e85-8bc4-a4e1af93f6d0,CLRB,entry_submitted,178,,afff9e56-e00e-4c28-8b6b-73a03d970d3b,pending_new,
+2026-12-28T11:02:33+00:00,enter,6cafb98c-2e90-489a-bb67-836d0a3d5a5b,TRAW,entry_reject,74,,,,"HTTP 422: {""code"":42210000,""message"":""market order rejected due to trading halt on symbol: \""TRAW\"", please place a limit order instead""}"
+2026-12-28T11:02:33+00:00,enter,e907bd98-13e0-448b-9ea0-248163758c0d,NUCL,entry_submitted,57,,e6f1f740-b6be-4d57-a319-72242f503fa0,pending_new,
+2026-12-28T11:02:33+00:00,enter,b1ce9313-dc88-4d5f-9c3e-82342c917e8a,EHGO,entry_submitted,47,,51734352-7ad9-4f98-8713-929c8f1260a1,pending_new,
+2026-12-28T11:02:33+00:00,enter,812077c9-854d-4b7a-b826-3ae3c00aeddd,JUNS,entry_skip,,,,,symbol already held (no overlapping holds)
