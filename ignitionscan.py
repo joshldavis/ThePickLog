@@ -760,6 +760,31 @@ def _expected_sessions(start, n):
     return out
 
 
+def _split_note(window, p):
+    """Mark a 5-day window that mixes pre-split and post-split prices (NCT 2026-11-16, 1-for-8).
+
+    Yahoo can list a split and still serve the bars before it unadjusted. price_at_screen was
+    recorded before the split, so it says which scale the entry bar is on: near 1x means Yahoo
+    has not adjusted it, near 1/ratio means it has. Only writes a note and a log line; changes
+    no number, because rescaling belongs in a reviewed corrections/ file. Never raises.
+    """
+    try:
+        ratio, days = 1.0, []
+        for i in range(1, len(window)):
+            s = float(window.iloc[i].get("Stock Splits") or 0)
+            if math.isfinite(s) and s > 0 and s != 1:
+                ratio *= s; days.append(str(window.iloc[i]["d"]))
+        x = float(window.iloc[0]["Open"]) / float(p["price_at_screen"])
+        if not days or abs(math.log(x)) >= abs(math.log(x * ratio)):
+            return ""
+        note = (f"SPLIT INSIDE WINDOW: {','.join(days)} (x{ratio:g}) and earlier bars look unadjusted; "
+                f"5-day net/MFE/MAE may mix price scales, headline open->close unaffected")
+        print(f"  WARNING {p['ticker']} {p['trading_date']}: {note}")
+        return note
+    except Exception:
+        return ""
+
+
 def cmd_grade():
     yf = _yf()
     picks = read_rows(PICKS_CSV)
@@ -849,6 +874,7 @@ def cmd_grade():
                     continue
                 window_note = (f"5-DAY WINDOW DEFECT: Yahoo history skips real session(s) {missing}; "
                                f"5-day net/MFE/MAE span the wrong window, headline open->close unaffected")
+            window_note = "; ".join(n for n in (window_note, _split_note(window, p)) if n)
             o = float(window.iloc[0]["Open"]); c = float(window.iloc[0]["Close"])
             close_5d = float(window.iloc[GRADE]["Close"])
             hi = float(window["High"].max()); lo = float(window["Low"].min())
@@ -869,13 +895,15 @@ def cmd_grade():
                 print(f"  non-finite bar for {p['ticker']} {start} — deferring (INCIDENT 2026-10-07 guard)")
                 failed_by_ticker[p["ticker"]].append((p, tds))
                 continue
-            roc = (c-o)/o*100 - haircut
+            # Round once, then use the rounded net for both columns: an exact +2.00% day nets
+            # 0.00, but its unrounded float residue (+1.8e-15) once wrote win=1 (audit 12-19).
+            roc = round((c-o)/o*100 - haircut, 2)
             r5d = (close_5d-o)/o*100 - haircut
             append_row(OUTCOMES_CSV, OUTCOME_FIELDS, {
                 "pick_id":p["pick_id"], "ticker":p["ticker"], "trading_date":start,
                 "graded_at":datetime.now(timezone.utc).isoformat(),
                 "entry_open":round(o,4), "same_day_close":round(c,4),
-                "ret_open_close_net":round(roc,2), "ret_open_5dclose_net":round(r5d,2),
+                "ret_open_close_net":roc, "ret_open_5dclose_net":round(r5d,2),
                 "mfe_5d":round((hi-o)/o*100,2), "mae_5d":round((lo-o)/o*100,2),
                 "win": "1" if roc>0 else "0", "note":window_note,
             })

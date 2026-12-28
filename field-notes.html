@@ -122,6 +122,13 @@ function toggleMenu(f){const m=document.getElementById("mobileMenu"),b=document.
   <p class="strip">Found in public data &nbsp;•&nbsp; Corrected, not quietly restated &nbsp;•&nbsp; The fix is in the write-up</p>
 
   <a class="card" href="AUDIT_LOG.md" style="border-color:#5a2a3355">
+    <span class="no">FIELD NOTE · 2026-12-28</span><span class="pill v-fail">CORRECTION</span>
+    <h2>A stock split inflated four of our five-day returns</h2>
+    <p>On 2026-11-16 NCT swapped every eight old shares for one new share, so each new share was worth about eight old ones. Our price feed left the older prices as they were, and four of our five-day results compared a new price with an old one. They read +1,126%, +687% (twice) and +532%. The real figures are +51.5%, −3.4% (twice) and −22.7%. Separately, an NCT pick from 2026-12-08 that made exactly 0.00% after costs was marked a win. It is a miss. Our weekly audit caught both, but six weekly reports, 2026-11-21 to 2026-12-26, went out with the wrong five-day averages.</p>
+    <div class="meta">5 rows corrected · average 5-day return −6.7% → −8.0% · win rate and every verdict unchanged</div>
+  </a>
+
+  <a class="card" href="AUDIT_LOG.md" style="border-color:#5a2a3355">
     <span class="no">FIELD NOTE · 2026-11-23</span><span class="pill v-fail">CORRECTION</span>
     <h2>Our own correction left 11 rows you couldn't check</h2>
     <p>On 2026-10-07 we fixed 125 five-day grades that had been written as NaN. That fix swapped in the final price bars, but on 7 rows it kept a worst-dip or best-run figure from the unfinished bar. On 4 GCDT rows it took the return from a re-downloaded price series and left the blank bar in the public file. Our weekly audit flagged it four weeks running. Every one of those rows now rebuilds from paths.csv alone, using only bars the grader had already stored. Most of the errors made drawdowns look a hair shallower than they were; the values move by 0.01 to 0.1 points.</p>
