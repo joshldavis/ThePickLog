@@ -1,5 +1,40 @@
 # ThePickLog — Audit Log
 
+## 2026-12-28 — Correction: a reverse split inflated four NCT five-day returns, and one zero return was flagged a win (closes #46)
+
+Both issues in the 2026-12-26 audit are real. All five rows are NCT. Figures below were recomputed on `6699a08`, the 2026-12-29 grade run; the last cohort graded is 12-17.
+
+- **1. The split.** NCT did a 1-for-8 reverse split effective 2026-11-16 (Nasdaq alert ECA2026-820). Yahoo served the bars before it on the old scale and the bars after it on the new one, so the grader compared a post-split close with a pre-split entry and read an 8x price change that never happened.
+  - **Checkable from our own files:** `scale_preflight.csv` holds NCT's 2026-11-13 close twice, 6.2248 (checked 11-16) and 0.778 (checked 11-17). 6.2248 ÷ 0.778 = 8.0.
+  - The 2026-11-23 entry looked at three of these rows for the empty 11-16 bar and said they don't change. It missed the scale. This entry supersedes that line; the empty bar still counts as a no-trade session.
+- **2. The win flag.** NCT 2026-12-08 opened at 5.50 and closed at 5.61, exactly +2%, so its net after the 2% haircut is 0.00. A win needs more than 0. The grader tested the unrounded value, which carried a rounding residue of +1.8e-15, and wrote `win` = 1.
+- **The correction** (`corrections/nct-split-2026-12-28.csv`, applied by `fix_nct_split_2026_12_28.py`):
+
+  | pick | tier | 5-day net | MFE |
+  |---|---|---|---|
+  | 11-10 `64516751` | C | +1126.05 → **+51.51** | 1209.76 → **63.72** |
+  | 11-12 `7fd95150` (v0.2) | A | +686.67 → **−3.42** | 1383.43 → **85.43** |
+  | 11-12 `a9ad8871` (v0.3) | A | +686.67 → **−3.42** | 1383.43 → **85.43** |
+  | 11-13 `a4be780f` | B | +532.36 → **−22.71** | 1217.79 → **64.72** |
+  | 12-08 `3bda1858` | B | unchanged; `win` 1 → **0** | unchanged |
+
+  - Post-split bars in `paths.csv` are put on the entry day's scale: price ÷ 8, volume × 8, kept exact. Nothing was re-downloaded. MAE doesn't change, because every window's low is before the split.
+  - The entry bar is untouched, so `entry_open`, `same_day_close` and `ret_open_close_net` don't change on any row.
+  - Every cell is checked against its old value; 5 outcome lines and 11 path lines change, every other line is byte-identical, and re-running is a no-op. Each corrected row carries a `note`.
+  - `python fix_nct_split_2026_12_28.py --check`: 2,479 graded rows with 6 bars, 0 that don't recompute; 0 rows where `win` disagrees with the net.
+- **Effect on published figures.** The error ran in our favour.
+  - **Track record:** 5-day swing −6.72 → −7.99 (shown −6.7% → **−8.0%**). Picks, graded count, win rate, median, mean, worst dip, the tier table and its intervals, and the calibration bands don't change: the page derives a win from the net and never read the wrong flag.
+  - **Receipts:** the four split rows showed the inflated peak and 5-day figures. The 12-08 receipt reads the `win` column, so it showed WIN on a 0.0% return; it now shows MISS. The 12-26 audit called the site unaffected by the flag, which was wrong here and on the dashboard's "WIN flag matches return sign" check.
+  - **Weekly report (v0.2, 1,425 graded):** 5-day mean −6.4% → **−8.0%**, median −6.8% → −6.9%. Wins 450 → 449 (32%, unchanged); tier B 27% → 26%. "Only A/B" held 5 days −6.1% → **−13.9%**, so the "Skip A/B" line moves from −0.0pp to **+0.7pp** and its wording changes from "no edge from the filter yet" to "pays as a filter here". It is a small-n, directional line, not a registered verdict.
+  - **Exit study:** hold to 5-day close −6.7% → **−8.4%**; H-EX6 −5.5% → −6.4%; H-EX7 −2.4% → −3.1%. All were already worse than the same-day close, and still are.
+  - **Verdicts:** none change. H-RISK1, H-RISK2, H-EX1 and its Bayesian read-out, and every leaderboard rule were re-run on the corrected files. H-JEV2 reads MAE, which doesn't move.
+  - The weekly reports from 2026-11-21 to 2026-12-26 were published with the inflated 5-day figures. They stay as published; the next one uses the corrected rows.
+- **Recurrence guard** (`ignitionscan.py` grade).
+  - The net is rounded once and the rounded value sets both columns, so the flag can't disagree with the net again.
+  - If a window contains a split and the entry bar still sits on the scale the screen saw, the grader writes `SPLIT INSIDE WINDOW` into the row's `note` and the run log. It changes no number: rescaling belongs in a reviewed corrections file. Tested on a mocked feed: unadjusted split → noted; adjusted split and no split → no note. Not replayed over the whole log, which needs Yahoo's split history. It can only fire when Yahoo lists the split by grading time.
+- **Not changed here:** AMTD 2026-10-15 has one bar about 60x too low (stored MAE −98.69). It is already excluded from the Track record as a scale mismatch, and it needs its own check, so #47 stays open for it. #42 stays open too.
+- **Seal.** No separate ledger event: the first scheduled scan or grade after merge seals the corrected files. Until then `log_integrity.py --verify-head` reports a head mismatch for `outcomes.csv` and `paths.csv`; this entry is the record of why.
+
 ## 2026-12-26 — Weekly verifiability audit — **⚠️ Issues found (2)**
 
 *Snapshot: live build `d83e512` ("data: scan 2026-12-26"; build stamp `2026-12-26 06:02 ET · d83e512`). All five served CSVs match `origin/main@d83e512` (byte counts, plus the first 5 bytes of each SHA-256 compared in-page: `2680ef43…` picks, 480,929 B; `c71acc7c…` outcomes, 333,881 B; `97dac2ff…` paths; `2f5bd364…` skipped_sessions; `32116dc5…` scale_preflight). Latest cohort is 12-24.*

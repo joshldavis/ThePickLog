@@ -5,11 +5,19 @@
   <link>https://thepicklog.com/</link>
   <description>We test what's being sold to traders. Rules frozen before the fact, graded forward against a control, verdicts published either way — starting with our own strategy, which failed.</description>
   <language>en-us</language>
-  <lastBuildDate>Fri, 27 Nov 2026 20:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 20:00:00 GMT</lastBuildDate>
   <atom:link href="https://thepicklog.com/feed.xml" rel="self" type="application/rss+xml"/>
 
   <!-- New items go at the TOP. One item per published verdict, field note,
        correction, or experiment registration. Keep guids stable forever. -->
+
+  <item>
+    <title>Correction: a stock split inflated four of our five-day returns</title>
+    <link>https://thepicklog.com/field-notes.html</link>
+    <guid isPermaLink="false">thepicklog-correction-nct-split-2026-12-28</guid>
+    <pubDate>Mon, 28 Dec 2026 20:00:00 GMT</pubDate>
+    <description>NCT did a 1-for-8 reverse split on 2026-11-16 and our price feed left the older prices unadjusted, so four five-day results compared a new price with an old one. They read +1,126%, +687% (twice) and +532%; the real figures are +51.5%, -3.4% (twice) and -22.7%. One NCT pick from 2026-12-08 that made exactly 0.00% after costs was also marked a win and is a miss. The average 5-day return on the Track record goes from -6.7% to -8.0%. The win rate and every verdict are unchanged.</description>
+  </item>
 
   <item>
     <title>Experiment 13: six inconclusive signals, relaunched on the S&amp;P 500</title>
