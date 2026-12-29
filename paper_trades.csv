@@ -2251,3 +2251,17 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-28T23:30:16+00:00,arm,a69cbabc-4185-4e85-8bc4-a4e1af93f6d0,CLRB,entry_status,,,,expired,not filled yet — will retry next run
 2026-12-28T23:30:16+00:00,arm,e907bd98-13e0-448b-9ea0-248163758c0d,NUCL,entry_status,,,,expired,not filled yet — will retry next run
 2026-12-28T23:30:16+00:00,arm,b1ce9313-dc88-4d5f-9c3e-82342c917e8a,EHGO,entry_status,,,,expired,not filled yet — will retry next run
+2026-12-29T02:36:54+00:00,manage,2ea5d91b-7991-469d-a13c-f9fe9eff2e69,VBIO,time_exit,18,,,,session 6 time exit
+2026-12-29T02:36:54+00:00,manage,66ab73cd-c743-4b31-8651-1a52f74f1cd2,XPON,time_exit,,,,,session 6: no position left (target filled or entry never filled)
+2026-12-29T02:36:54+00:00,manage,f9e31aba-2c54-4bb7-b961-20b3efdae4b4,EUDA,time_exit,,,,,session 6: no position left (target filled or entry never filled)
+2026-12-29T02:36:54+00:00,manage,63edcdaf-6bfe-48be-946c-72eaa4e86aae,STG,time_exit,,,,,session 6: no position left (target filled or entry never filled)
+2026-12-29T02:36:54+00:00,manage,e2bd79fc-eca8-418c-905b-183edd855324,DLHC,time_exit,,,,,session 6: no position left (target filled or entry never filled)
+2026-12-29T02:36:54+00:00,manage,1df5c5ff-99bd-4adc-b066-b95b41386ff1,BNKK,time_exit,,,,,session 6: no position left (target filled or entry never filled)
+2026-12-29T02:36:54+00:00,manage,cf547ec8-ed20-4823-8d81-5f820d26d691,NHTC,time_exit,,,,,session 6: no position left (target filled or entry never filled)
+2026-12-29T02:36:54+00:00,manage,ce9d88bf-01b4-4d98-a154-5f8d5bab50f9,SKIL,time_exit,,,,,session 6: no position left (target filled or entry never filled)
+2026-12-29T02:36:54+00:00,manage,ee0a4a43-a7b4-4ded-9aff-d4a6c4f8a4d4,JUNS,time_exit,11,,,,session 5 time exit
+2026-12-29T02:36:54+00:00,manage,39bb1505-acbe-4b28-94f6-45fb805940ab,BDRX,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-29T02:36:54+00:00,manage,0f69fae9-d24d-4e37-99f9-d91875c250aa,BGLC,time_exit,134,,,,session 5 time exit
+2026-12-29T02:36:54+00:00,manage,a5b60896-31ac-4223-92b1-e3c4bd27c507,TKLF,time_exit,102,,,,"session 5 time exit | close error: HTTP 403: {""available"":""0"",""code"":40310000,""existing_qty"":""102"",""held_for_orders"":""102"",""message"":""insufficient qty available for order (requested: 102, available: 0)"",""symbol"":""TKLF""}"
+2026-12-29T02:36:54+00:00,manage,1dd24d13-370d-4791-ac3f-5151407dc16c,CGTL,time_exit,59,,,,session 5 time exit
+2026-12-29T02:36:54+00:00,manage,66791059-5085-42dc-aa67-8b083c824ee2,WFF,time_exit,,,,,session 5: no position left (target filled or entry never filled)
