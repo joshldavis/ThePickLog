@@ -9,7 +9,7 @@ Pre-registered **2026-07-29** (HYPOTHESES.md batch #6). Only picks with `trading
 - score -> |MAE| (drawdown depth): rho=+0.181 CI[+0.060,+0.281] n=1000 tickers=16 SIG
 - score -> range (MFE-MAE): rho=+0.320 CI[+0.201,+0.410] n=1000 tickers=16 SIG
 - score -> same-day return *(must stay ns)*: rho=-0.040 CI[-0.143,+0.056] n=1000 tickers=16 ns
-- score -> 5-day return *(must stay ns)*: rho=-0.055 CI[-0.169,+0.046] n=1000 tickers=16 ns
+- score -> 5-day return *(must stay ns)*: rho=-0.062 CI[-0.173,+0.036] n=1000 tickers=16 ns
 - consecutive weekly snapshots with positive |MAE| rho: **21** (need >= 3)
 
 **v0.2-yf verdict: PASSES all H-RISK1 criteria**
@@ -17,12 +17,12 @@ Pre-registered **2026-07-29** (HYPOTHESES.md batch #6). Only picks with `trading
 ### v0.3-yf — n_post = 882
 
 - score -> |MAE| (drawdown depth): rho=+0.264 CI[+0.201,+0.325] n=882 tickers=563 SIG
-- score -> range (MFE-MAE): rho=+0.337 CI[+0.274,+0.399] n=882 tickers=563 SIG
+- score -> range (MFE-MAE): rho=+0.338 CI[+0.274,+0.399] n=882 tickers=563 SIG
 - score -> same-day return *(must stay ns)*: rho=+0.031 CI[-0.038,+0.101] n=882 tickers=563 ns
-- score -> 5-day return *(must stay ns)*: rho=-0.220 CI[-0.286,-0.151] n=882 tickers=563 SIG
+- score -> 5-day return *(must stay ns)*: rho=-0.219 CI[-0.286,-0.150] n=882 tickers=563 SIG
 - consecutive weekly snapshots with positive |MAE| rho: **21** (need >= 3)
 
-**v0.3-yf verdict: not yet established** — score -> 5-day return is significant (rho -0.220), so the score also carries DIRECTION information; that fails H-RISK1 as registered
+**v0.3-yf verdict: not yet established** — score -> 5-day return is significant (rho -0.219), so the score also carries DIRECTION information; that fails H-RISK1 as registered
 
 ---
 

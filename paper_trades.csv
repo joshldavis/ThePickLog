@@ -2265,3 +2265,9 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-29T02:36:54+00:00,manage,a5b60896-31ac-4223-92b1-e3c4bd27c507,TKLF,time_exit,102,,,,"session 5 time exit | close error: HTTP 403: {""available"":""0"",""code"":40310000,""existing_qty"":""102"",""held_for_orders"":""102"",""message"":""insufficient qty available for order (requested: 102, available: 0)"",""symbol"":""TKLF""}"
 2026-12-29T02:36:54+00:00,manage,1dd24d13-370d-4791-ac3f-5151407dc16c,CGTL,time_exit,59,,,,session 5 time exit
 2026-12-29T02:36:54+00:00,manage,66791059-5085-42dc-aa67-8b083c824ee2,WFF,time_exit,,,,,session 5: no position left (target filled or entry never filled)
+2026-12-29T11:02:30+00:00,enter,4f1e124b-3cb3-4e02-86fa-fc421e47db2c,SXTC,entry_submitted,238,,8a282e6d-7214-4f8d-8aa3-16b670db8dfe,pending_new,
+2026-12-29T11:02:30+00:00,enter,afa3e61e-2442-40d6-8dae-0ac004fd8e7b,BDAI,entry_submitted,77,,c9f61261-3ecb-42a8-a98d-e193c76b9f4e,pending_new,
+2026-12-29T11:02:30+00:00,enter,f97a7025-8d07-41cf-9f83-17f33c4a8210,UCAR,entry_reject,30,,,,"HTTP 422: {""code"":42210000,""message"":""asset \""UCAR\"" is not tradable""}"
+2026-12-29T11:02:30+00:00,enter,769bd2e7-bdd8-4f77-8d74-89d6692f304f,CTW,entry_submitted,129,,83327d57-eb0a-4b26-a871-1c94b88a8281,pending_new,
+2026-12-29T11:02:30+00:00,enter,54f4d5cf-1218-4401-880c-96b0b39090fd,COOT,entry_submitted,115,,c37920af-3e04-4aef-a04f-5e6e220523f8,pending_new,
+2026-12-29T11:02:30+00:00,enter,3b37b0bb-612a-4a34-9f8b-9198ad0f4802,RFL,entry_submitted,179,,57a38b09-f095-4cb0-b0e0-2090965e9d87,pending_new,
