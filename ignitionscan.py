@@ -774,10 +774,23 @@ def _split_note(window, p):
             s = float(window.iloc[i].get("Stock Splits") or 0)
             if math.isfinite(s) and s > 0 and s != 1:
                 ratio *= s; days.append(str(window.iloc[i]["d"]))
-        x = float(window.iloc[0]["Open"]) / float(p["price_at_screen"])
-        if not days or abs(math.log(x)) >= abs(math.log(x * ratio)):
+        if not days:
             return ""
-        note = (f"SPLIT INSIDE WINDOW: {','.join(days)} (x{ratio:g}) and earlier bars look unadjusted; "
+        x = float(window.iloc[0]["Open"]) / float(p["price_at_screen"])
+        what = "" if abs(math.log(x)) >= abs(math.log(x * ratio)) else "earlier bars look"
+        # Yahoo can also adjust every bar but one (AMTD 2026-10-16, 1-for-60): the entry bar is
+        # then on the right scale and a single bar inside the window is not. Look for an
+        # overnight jump more than halfway (in logs) to the split; 3x+ splits only, because
+        # these names really do move 40% overnight.
+        if not what and abs(math.log(ratio)) >= math.log(3):
+            for i in range(1, len(window)):
+                j = float(window.iloc[i]["Open"]) / float(window.iloc[i - 1]["Close"])
+                if math.isfinite(j) and j > 0 and abs(math.log(j)) > abs(math.log(ratio)) / 2:
+                    what = f"the bars either side of {window.iloc[i]['d']} look"
+                    break
+        if not what:
+            return ""
+        note = (f"SPLIT INSIDE WINDOW: {','.join(days)} (x{ratio:g}) and {what} unadjusted; "
                 f"5-day net/MFE/MAE may mix price scales, headline open->close unaffected")
         print(f"  WARNING {p['ticker']} {p['trading_date']}: {note}")
         return note

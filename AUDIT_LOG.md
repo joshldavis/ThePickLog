@@ -1,5 +1,21 @@
 # ThePickLog — Audit Log
 
+## 2026-12-31 — Correction: one AMTD bar was left on its pre-split scale (closes #47)
+
+The last open item in the 2026-12-26 audit is real. It is one bar on one pick, AMTD 2026-10-15 (`8a5827db`, v0.3, tier A). Figures below were recomputed on `5a58d33`, which holds the 2026-12-31 grade run.
+
+- **Cause.** AMTD changed its ADS ratio from 6 to 360 Class A shares effective 2026-10-19 (company 6-K), which acts as a 1-for-60 reverse split. When the pick was graded on 10-23, Yahoo had put every bar in the window on the new scale except 10-16, the last session before the change. Its low (0.455) was read against a post-split entry (34.8), so `mae_5d` said the stock fell 98.69%.
+  - **Checkable from our own files:** `candidates.csv` holds AMTD at 0.54 on the morning of 10-16, the scale of the stored bar (open 0.458). The bars either side of it close at 34.08 and open at 26.21. A second public price history (Quiver Quantitative) shows the same unadjusted 10-16 bar.
+- **The correction** (`corrections/amtd-split-2026-12-31.csv`, applied by `fix_amtd_split_2026_12_31.py`): the 10-16 bar goes on the entry bar's scale, price × 60 and volume ÷ 60, exact. MAE −98.69 → **−31.87** (the low is now 23.71 on 10-20). The same-day net (−4.07), 5-day net (−16.94), MFE (6.9), `entry_open` and `win` don't change. One outcome line and one path line change; every other line is byte-identical, and re-running is a no-op. Nothing was re-downloaded.
+  - `python fix_amtd_split_2026_12_31.py --check`: 2,520 graded rows with 6 bars, 0 that don't recompute; 0 rows where `win` disagrees with the net.
+- **Effect on published figures.** The error ran against us.
+  - **Track record:** none. The pick was already excluded as a scale mismatch, because its screen price (0.5279) is pre-split. It stays excluded.
+  - **Receipt:** the pick's own page and share image showed a worst dip of −98.7%; they now show −31.9%.
+  - **Risk evaluation, v0.3 section:** score → drawdown rho +0.257 → +0.259; score → range +0.340 → +0.343. Both were significant and still are. The v0.3 verdict (not yet established) and the v0.2 verdicts don't change.
+  - **Weekly report, dashboard medians and rug rate, exit study, hypothesis rules and leaderboard:** re-run on the corrected files, no change.
+- **Recurrence guard** (`ignitionscan.py` grade). The note added on 2026-12-28 compares only the entry bar with the screen price, so it would have missed this: the entry bar was right and a later bar was wrong. It now also flags an overnight jump of more than half the split (in logs) inside a window that holds a 3x or larger split. It still changes no number. Tested on the stored AMTD and NCT bars with the split supplied by hand: both are flagged, and the corrected AMTD window is not.
+- **Seal.** As on 2026-12-28, the first scheduled scan or grade after merge seals the corrected files. #42 stays open.
+
 ## 2026-12-28 — Correction: a reverse split inflated four NCT five-day returns, and one zero return was flagged a win (closes #46)
 
 Both issues in the 2026-12-26 audit are real. All five rows are NCT. Figures below were recomputed on `6699a08`, the 2026-12-29 grade run; the last cohort graded is 12-17.

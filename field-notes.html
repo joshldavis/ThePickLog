@@ -118,8 +118,15 @@ function toggleMenu(f){const m=document.getElementById("mobileMenu"),b=document.
 
 <div class="wrap" id="main" tabindex="-1">
   <h1>Field notes</h1>
-  <p class="lead">Errors we found in our own record, written up in full — what broke, what it cost us, and the checks that catch it. Every one of these made our numbers look better than they were.</p>
+  <p class="lead">Errors we found in our own record, written up in full — what broke, what it cost us, and the checks that catch it. Most of these made our numbers look better than they were.</p>
   <p class="strip">Found in public data &nbsp;•&nbsp; Corrected, not quietly restated &nbsp;•&nbsp; The fix is in the write-up</p>
+
+  <a class="card" href="AUDIT_LOG.md" style="border-color:#5a2a3355">
+    <span class="no">FIELD NOTE · 2026-12-31</span><span class="pill v-fail">CORRECTION</span>
+    <h2>One unadjusted price turned a 32% dip into a 99% one</h2>
+    <p>On 2026-10-19 AMTD swapped every 60 old shares for one new share. Our price feed moved every day in our 2026-10-15 pick's window to the new price scale except one, 2026-10-16. That day's low of $0.455 was compared with an entry of $34.80, so the pick's own page said it had fallen 98.7% at worst. The real figure is −31.9%. The same-day and five-day results were right. This pick was already left out of the Track record, because its price when we logged it was on the old scale too, so no headline number moves. Our weekly audit caught it, and our grader now flags this kind of gap as well.</p>
+    <div class="meta">1 row corrected · worst dip −98.7% → −31.9% · Track record and every experiment verdict unchanged</div>
+  </a>
 
   <a class="card" href="AUDIT_LOG.md" style="border-color:#5a2a3355">
     <span class="no">FIELD NOTE · 2026-12-28</span><span class="pill v-fail">CORRECTION</span>
@@ -160,7 +167,7 @@ function toggleMenu(f){const m=document.getElementById("mobileMenu"),b=document.
     <h2>Why these exist</h2>
     <p>Every trading record you have ever been shown was produced by software, and software has bugs. The question is never whether a record contains errors — it is whether anyone would ever tell you.</p>
     <p><b>A track record that has never published a correction is not a careful record. It's an unaudited one.</b> So when we find something, it gets written up properly: the mechanism, the numbers before and after, and enough detail that you could find the same bug in your own work.</p>
-    <p>Both notes here were errors in <i>our</i> favour. That is not a coincidence — errors that make your numbers worse get found immediately, and errors that flatter you can sit there for months. It is exactly why the raw data is public and why we would rather a reader find the next one than nobody find it at all.</p>
+    <p>Most of the errors here were in <i>our</i> favour. That is not a coincidence — errors that make your numbers worse get found immediately, and errors that flatter you can sit there for months. It is exactly why the raw data is public and why we would rather a reader find the next one than nobody find it at all.</p>
   </div>
 
   <p class="lead" style="margin-top:26px">The verdicts themselves live under <a href="experiments.html">Experiments</a>, and every correction is recorded in the <a href="AUDIT_LOG.md">audit log</a>. The raw data is on the <a href="index.html#performance">track record</a> page — <a href="picks.csv" download>picks.csv</a> and <a href="outcomes.csv" download>outcomes.csv</a>.</p>
