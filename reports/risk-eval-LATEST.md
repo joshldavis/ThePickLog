@@ -16,8 +16,8 @@ Pre-registered **2026-07-29** (HYPOTHESES.md batch #6). Only picks with `trading
 
 ### v0.3-yf — n_post = 901
 
-- score -> |MAE| (drawdown depth): rho=+0.257 CI[+0.193,+0.320] n=901 tickers=574 SIG
-- score -> range (MFE-MAE): rho=+0.340 CI[+0.278,+0.401] n=901 tickers=574 SIG
+- score -> |MAE| (drawdown depth): rho=+0.259 CI[+0.196,+0.322] n=901 tickers=574 SIG
+- score -> range (MFE-MAE): rho=+0.343 CI[+0.282,+0.403] n=901 tickers=574 SIG
 - score -> same-day return *(must stay ns)*: rho=+0.036 CI[-0.030,+0.103] n=901 tickers=574 ns
 - score -> 5-day return *(must stay ns)*: rho=-0.209 CI[-0.277,-0.141] n=901 tickers=574 SIG
 - consecutive weekly snapshots with positive |MAE| rho: **21** (need >= 3)
