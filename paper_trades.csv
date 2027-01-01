@@ -2421,3 +2421,4 @@ ts_utc,mode,pick_id,ticker,event,qty,price,order_id,status,note
 2026-12-31T20:41:12+00:00,arm,e9a9ded6-e453-4ad9-877f-74ee152c4b1d,APWC,entry_status,,,,expired,not filled yet — will retry next run
 2026-12-31T20:41:12+00:00,arm,f0be975d-1e54-4e7d-bb7e-12751bd02c29,MWG,entry_status,,,,expired,not filled yet — will retry next run
 2026-12-31T20:41:12+00:00,arm,ada4d94a-8ce7-4b09-9e3a-6887a12b95eb,AUC,entry_status,,,,expired,not filled yet — will retry next run
+2027-01-01T00:56:45+00:00,manage,,,noop,,,,,nothing due
