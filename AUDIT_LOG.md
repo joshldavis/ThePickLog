@@ -1,5 +1,67 @@
 # ThePickLog — Audit Log
 
+## 2027-01-02 — Weekly verifiability audit — **⚠️ Issues found (1)**
+
+*Snapshot: live build `1f17a0b` ("data: scan 2027-01-02"; build stamp `2027-01-02 06:03 ET · 1f17a0b`). All five served CSVs match `origin/main@1f17a0b` (byte counts, plus the first 6 bytes of each SHA-256 compared in-page: `8e79726b…` picks, 494,682 B; `e77b4c48…` outcomes, 344,752 B; `5ebc6e6d…` paths; `2f5bd364…` skipped_sessions; `0184f23a…` scale_preflight). Latest cohort is 12-31.*
+
+Every Track-record figure re-derives from the CSVs: an independent Python recompute, the page's own `aggregateReal()` and the rendered page agree. **The failure is in hardcoded prose:** the note on the 39 scale-mismatch exclusions says removing them makes the record look worse. It makes it look slightly better. Last week's two failures (#46, #47) are fixed.
+
+- **⚠️ Claims == data, scale-mismatch exclusion note: FAIL (new finding; two sentences in one paragraph, `index.html` L2626).**
+  - **1. The direction is wrong.** The page says: "Note the direction: removing them makes our record very slightly *worse*, not better." Every headline figure moves the other way:
+
+    | figure | with the 39 rows | without (published) |
+    |---|---|---|
+    | mean net | −1.840 | **−1.748** |
+    | median net | −2.65 | **−2.62** |
+    | win rate | 34.40% | **34.54%** |
+    | avg worst dip | −19.96 | **−19.70** |
+    | 5-day swing | −8.05 | **−7.77** |
+
+    - The 39 rows average −7.69% net. At the page's precision the mean shows −1.7% instead of −1.8%. Tier A goes −1.68 → −1.57, C −0.98 → −0.78, D −2.37 → −2.35; B has no such rows. The page's own parsed record gives the same means.
+    - **It was not true of the mean when it shipped either** (`af791b8`, 2026-09-12). Rebuilt from today's files, the 10 rows excluded then moved the mean from −2.37 to −2.30. The sentence holds for the 7 VMAR rows alone, not for the 10. The 2026-09-12 entry below makes the same claim and this entry supersedes that line.
+    - Earlier audits checked this note's count and per-ticker tally, not its direction. The exclusion itself is sound: the rule is fixed, public and reproduces exactly. Only the statement about who it favours is false, and it errs in our favour.
+  - **2. The "worst case" is out of date.** The page says: "in the worst case we screened a $0.72 price against a stock that actually opened at $7.56, a factor of ten". That is VMAR 08-26 (10.5×). Two excluded rows are now further off: AMTD 10-15, $0.5279 vs $34.80 (**65.9×**), and NCT 09-15, $0.50 vs $7.725 (**15.5×**).
+  - **Fix:**
+    - Compute both sentences from the same data as the table, as `tierOrderingSentence()` does. For the direction, take the mean net with and without `tr.rescaled` and print both values and whichever way it runs. For the worst case, pick the excluded row with the largest `max(ratio, 1/ratio)`.
+    - Say plainly that the exclusion is currently in our favour, as the rule B note beside it already does.
+    - Add the direction of each exclusion to this audit's check 4.
+- **Primary trigger health.** One successful `workflow_dispatch` run every day from 12-27 through 01-02, all at 11:00 UTC. No weekday missed. There is no open "Primary scan trigger did not fire" or "token expires soon" issue. The only open issue before this audit was #42.
+- **Data served.** `/picks.csv` 200 (2,788 rows), `/outcomes.csv` 200 (2,665 rows). All 28 sitemap pages return 200. All 68 distinct same-site link targets in the static HTML return 200. The receipt for the latest pick returns 200.
+- **Real data shown.** `getTrackRecord().real === true`. The page reads "2590 picks across 128 trading days (2026-06-09 → 2026-12-31)". No sample badge.
+- **No silent gaps.** 136 distinct `trading_date`s. 12-28 → 12-31 are complete at 21, 17, 19 and 20 picks, published 06:00–06:01 ET. 01-01 was a market holiday and nothing was logged. The missing sessions are exactly the 8 in `skipped_sessions.csv`, all named on the page. 06-19 is still the only non-session cohort. The integrity ledger verifies: 336 sealed rows, unbroken, and the current files match the last seal.
+- **Figures == data.**
+  - Logged **2,590** (2,788 − 128 late − 31 frozen − 39 scale). Graded **2,455**. Win rate **35%** (34.54: 848 W). Median **−2.6%** (−2.62). Mean **−1.7%** (−1.748). Avg worst dip **−19.7%** (−19.696). 5-day swing **−7.8%** (−7.775, n 2,454).
+  - Tier table (n / tickers / mean / median / CI):
+    - A 1,000 / 602 / −1.57 / −2.71 / [−2.7, −0.4]
+    - B 182 / 89 / −3.96 / −4.64 / [−5.2, −2.5]
+    - C 633 / 21 / −0.78† ("−2.5% without JAGX 2026-09-22") / −2.13 / [−2.8, +3.0] ns
+    - D 640 / 16 / −2.35 / −2.42 / [−2.8, −1.9]
+  - Win rate by tier: A 40 / B 26 / C 36 / D 28%.
+  - The one-stock ranking note (C > A > D > B → A > D > C > B) and all 6 calibration bands match, including the † marks on 45–54 and 75–84.
+  - No "best pick" figure is published, which is correct.
+- **Exclusions reproduce from scratch.** Late **128** across 7 cohorts. Frozen-quote **31** (rule A 14 + rule B only 17), equal to `quote_integrity.py report`. Scale-mismatch **39** across 17 tickers. All unchanged this week, and every per-ticker tally matches the page.
+- **Honest grading.**
+  - All **2,627** rows carrying data reproduce (close/open − 1) − 2%. 0 duplicates, 0 orphans, 0 non-finite 5-day values, 0 `win` flags that disagree with the net. All 38 ungradeable rows carry a note.
+  - `fix_window5d_2026_10_25.py --find`: exactly the 2 known windows. 2,562 stored windows recompute for 5-day net, MFE and MAE, 0 failing.
+  - **The NCT and AMTD corrections hold.** All 83 rows graded since the last audit were scanned for an overnight jump of 3× or more, up or down, inside the window: none. Yahoo's split history was not re-checked this week. VRME 09-22 is still unconfirmed, as noted on 12-26.
+  - **One pick is overdue:** XPON 12-18 (`66ab73cd…`, v0.3, tier A). The other 20 in its cohort graded on 12-29. The grader has skipped it on every run since without logging why. It is disclosed: the page counts it as "1 pick is more than three sessions past the grading window with no outcome (A: 1)". If Yahoo never fills it, it gets a terminal note around 01-21.
+- **Chips reconcile.** Graded 2,455 + Pending 99 + Void 36 = All 2,590 ✓. Wins 848 + Misses 1,607 = Graded ✓.
+- **Validity backing.**
+  - (a) §9's wording is unchanged and its claims hold. Mean MAE is monotone: A −25.26, B −21.62, C −15.79, D −14.32. Mean MFE: A 38.46 and B 35.00 vs C 20.72 and D 14.82. Every pair of tier CIs overlaps, but **A–B by only 0.22 pp** (0.41 last week, 0.73 the week before). That sentence is still hardcoded and could turn false again within weeks, so #42 stays open. Tiers are framed as a heat scale.
+  - (b) The "unvalidated" label is present on index (on each watchlist pick) and method.
+  - (c) The three validity docs return 200 and are linked from method.html.
+- **Disclaimers.** Present on index, method and disclaimer.
+- **Scale pre-flight (shadow).** 930 checks, 824 scored, 106 ungraded, 0 with no reference close. TP 0 / FP 7 (NUWE 10-28, VCIG 11-02, PLCE 11-12, NCT 11-17, and CYAB, SRTM and RIME 11-23) / FN 15 (BJDX ×6, MASK ×5, ONCO 10-29, SVRE 11-19, WFF 12-08, CODX 12-09) / TN 802. All 930 picks since 10-26 have exactly one row, and all 7 would-refuse picks are still in picks.csv. Promotion rule **not met**.
+- **Grading in the coming week.**
+  - 12-24 (21) → Tue 01-05
+  - 12-28 (21) → Wed 01-06
+  - 12-29 (17) → Thu 01-07
+  - 12-30 (19) → Fri 01-08
+  - 12-31 (20) → Mon 01-11
+  - Overdue: XPON 12-18 (1), whenever Yahoo serves a full window.
+  - Any cohort can slip a day if Yahoo's history is missing a session.
+- **Run notes.** The task file still points at the old clone path; the clone is at `~/Documents/10 AMD Ventures/AMD Ventures/ThePickLog/thepicklog-LIVE`. No site code was changed by this audit. The untracked `gemini_filing_bench.py` was left alone.
+
 ## 2026-12-31 — Correction: one AMTD bar was left on its pre-split scale (closes #47)
 
 The last open item in the 2026-12-26 audit is real. It is one bar on one pick, AMTD 2026-10-15 (`8a5827db`, v0.3, tier A). Figures below were recomputed on `5a58d33`, which holds the 2026-12-31 grade run.
